@@ -1,737 +1,574 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HisabKhata AI Dashboard</title>
-
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
 :root {
-  --primary: #0d9488;
-  --dark: #102a43;
-  --bg: #f4f7fb;
-  --white: #ffffff;
-  --muted: #8291a5;
-  --border: #e8edf3;
+  --primary:#2dd4bf;
+  --primary-dark:#0d9488;
+  --bg:#071321;
+  --panel:rgba(16,35,57,.78);
+  --border:rgba(148,190,220,.13);
+  --muted:#91a6bc;
+  --white:#f1f7fc;
+  --glow:0 0 30px rgba(45,212,191,.09);
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
 
 body {
-  font-family: 'Inter', sans-serif;
-  background: var(--bg);
-  color: var(--dark);
+  font-family:'Inter',sans-serif;
+  color:var(--white);
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse at 12% 8%,rgba(13,148,136,.23),transparent 35%),
+    radial-gradient(ellipse at 88% 90%,rgba(37,99,235,.17),transparent 35%),
+    linear-gradient(135deg,#06111e,#0b1d32 55%,#081525);
+  background-attachment:fixed;
+}
+
+button,input,select,textarea {
+  font-family:inherit;
 }
 
 .app {
-  display: flex;
-  min-height: 100vh;
+  display:flex;
+  min-height:100vh;
 }
 
 /* SIDEBAR */
 .sidebar {
-  width: 255px;
-  background: #102a43;
-  color: white;
-  padding: 28px 18px;
-  position: fixed;
-  height: 100vh;
-  left: 0;
-  top: 0;
+  width:255px;
+  background:rgba(4,14,27,.91);
+  backdrop-filter:blur(24px);
+  border-right:1px solid var(--border);
+  padding:30px 18px;
+  position:fixed;
+  height:100vh;
+  left:0;
+  top:0;
+  z-index:10;
+  box-shadow:10px 0 40px rgba(0,0,0,.12);
 }
 
 .logo {
-  font-size: 23px;
-  font-weight: 800;
-  margin-bottom: 8px;
+  font-size:24px;
+  font-weight:900;
+  letter-spacing:-1px;
+  margin-bottom:9px;
 }
 
-.logo span { color: #2dd4bf; }
+.logo span {
+  color:var(--primary);
+  text-shadow:0 0 20px rgba(45,212,191,.3);
+}
 
 .subtitle {
-  font-size: 11px;
-  color: #a7bacd;
-  margin-bottom: 38px;
+  font-size:9px;
+  color:#8098b1;
+  letter-spacing:2px;
+  margin-bottom:42px;
 }
 
 .menu-title {
-  color: #8da3b8;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  margin: 22px 10px 12px;
+  color:#647f99;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.7px;
+  margin:24px 10px 13px;
 }
 
 .nav-btn {
-  width: 100%;
-  border: none;
-  background: transparent;
-  color: #c5d3df;
-  padding: 13px 14px;
-  margin-bottom: 7px;
-  border-radius: 9px;
-  text-align: left;
-  font-size: 13px;
-  cursor: pointer;
-  transition: .2s;
+  width:100%;
+  border:1px solid transparent;
+  background:transparent;
+  color:#b6c7d8;
+  padding:14px;
+  margin-bottom:7px;
+  border-radius:11px;
+  text-align:left;
+  font-size:12px;
+  font-weight:600;
+  cursor:pointer;
+  transition:.25s;
 }
 
-.nav-btn:hover, .nav-btn.active {
-  background: #17465b;
-  color: #5eead4;
+.nav-btn:hover,
+.nav-btn.active {
+  color:#5eead4;
+  background:linear-gradient(110deg,rgba(13,148,136,.24),rgba(45,212,191,.055));
+  border-color:rgba(45,212,191,.14);
+  box-shadow:inset 3px 0 var(--primary),0 5px 20px rgba(0,0,0,.12);
 }
 
 .sidebar-bottom {
-  position: absolute;
-  bottom: 25px;
-  font-size: 12px;
-  color: #a7bacd;
+  position:absolute;
+  bottom:28px;
+  font-size:11px;
+  color:#8ca3ba;
+  line-height:1.7;
 }
 
 /* MAIN */
 .main {
-  margin-left: 255px;
-  width: calc(100% - 255px);
-  padding: 30px 35px;
+  margin-left:255px;
+  width:calc(100% - 255px);
+  padding:34px 38px;
 }
 
 .topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 32px;
-  gap: 15px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:35px;
+  gap:15px;
 }
 
 .welcome h2 {
-  font-size: 23px;
-  font-weight: 800;
+  font-size:26px;
+  font-weight:800;
+  letter-spacing:-1px;
 }
 
 .welcome p {
-  color: var(--muted);
-  font-size: 12px;
-  margin-top: 7px;
+  color:var(--muted);
+  font-size:12px;
+  margin-top:9px;
 }
 
 .top-actions {
-  display: flex;
-  gap: 10px;
-  align-items: center;
+  display:flex;
+  gap:10px;
+  align-items:center;
+  flex-wrap:wrap;
 }
 
 .btn {
-  border: 0;
-  padding: 11px 16px;
-  border-radius: 9px;
-  cursor: pointer;
-  font-weight: 600;
-  font-size: 12px;
+  border:0;
+  padding:12px 17px;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:700;
+  font-size:11px;
+  transition:.25s;
+}
+
+.btn:hover {
+  transform:translateY(-3px);
 }
 
 .btn-primary {
-  background: var(--primary);
-  color: white;
+  background:linear-gradient(135deg,#0d9488,#2dd4bf);
+  color:#041c20;
+  box-shadow:0 7px 22px rgba(45,212,191,.2);
 }
 
 .btn-light {
-  background: white;
-  border: 1px solid var(--border);
-  color: var(--dark);
+  background:rgba(255,255,255,.06);
+  border:1px solid var(--border);
+  color:#e6f0fa;
 }
 
 /* ALERT */
 .alert {
-  background: #fff8e9;
-  border: 1px solid #f7dfae;
-  border-radius: 12px;
-  padding: 16px 20px;
-  margin-bottom: 25px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
+  background:linear-gradient(110deg,rgba(180,110,20,.16),rgba(180,110,20,.045));
+  border:1px solid rgba(245,181,75,.24);
+  border-radius:16px;
+  padding:19px 22px;
+  margin-bottom:28px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  box-shadow:0 8px 25px rgba(0,0,0,.1);
 }
 
-.alert strong { font-size: 13px; }
-.alert p { font-size: 11px; color: #a77924; margin-top: 5px; }
+.alert strong {
+  font-size:13px;
+}
 
-/* CARDS */
+.alert p {
+  font-size:11px;
+  color:#e5bd7a;
+  margin-top:7px;
+}
+
+/* HEADINGS */
 .section-heading {
-  font-size: 16px;
-  font-weight: 700;
-  margin: 28px 0 16px;
+  font-size:17px;
+  font-weight:800;
+  letter-spacing:-.3px;
+  margin:30px 0 17px;
 }
 
+/* STAT CARDS */
 .stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 17px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
 }
 
 .card {
-  background: white;
-  padding: 21px;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  box-shadow: 0 4px 15px rgba(20,40,70,.025);
+  background:linear-gradient(145deg,rgba(24,48,73,.82),rgba(12,30,49,.86));
+  padding:23px;
+  border:1px solid var(--border);
+  border-radius:17px;
+  box-shadow:0 12px 35px rgba(0,0,0,.16);
+  backdrop-filter:blur(18px);
+  transition:.3s;
+  position:relative;
+  overflow:hidden;
+}
+
+.card::after {
+  content:"";
+  position:absolute;
+  width:100px;
+  height:100px;
+  right:-45px;
+  bottom:-55px;
+  border-radius:50%;
+  background:rgba(45,212,191,.07);
+  filter:blur(15px);
+}
+
+.card:hover {
+  transform:translateY(-5px);
+  border-color:rgba(45,212,191,.35);
+  box-shadow:var(--glow),0 15px 35px rgba(0,0,0,.2);
 }
 
 .stat-label {
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 600;
+  color:#a0b2c5;
+  font-size:11px;
+  font-weight:600;
 }
 
 .stat-value {
-  font-size: 25px;
-  font-weight: 800;
-  margin: 14px 0 9px;
+  font-size:29px;
+  font-weight:900;
+  letter-spacing:-1px;
+  margin:17px 0 9px;
 }
 
 .stat-note {
-  font-size: 10px;
-  color: var(--primary);
+  font-size:10px;
+  color:var(--primary);
 }
 
 .stat-icon {
-  float: right;
-  background: #e6f7f4;
-  color: var(--primary);
-  width: 35px;
-  height: 35px;
-  display: grid;
-  place-items: center;
-  border-radius: 10px;
-  font-size: 17px;
+  float:right;
+  background:rgba(45,212,191,.12);
+  color:#5eead4;
+  width:40px;
+  height:40px;
+  display:grid;
+  place-items:center;
+  border-radius:12px;
+  font-size:18px;
+  border:1px solid rgba(45,212,191,.12);
 }
 
-/* CONTENT */
+/* PANELS */
 .content-grid {
-  display: grid;
-  grid-template-columns: 1.5fr 1fr;
-  gap: 18px;
-  margin-top: 25px;
+  display:grid;
+  grid-template-columns:1.5fr 1fr;
+  gap:19px;
+  margin-top:27px;
 }
 
 .panel {
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 22px;
+  background:linear-gradient(145deg,rgba(22,43,66,.85),rgba(11,29,48,.9));
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:23px;
+  backdrop-filter:blur(18px);
+  box-shadow:0 12px 35px rgba(0,0,0,.13);
 }
 
 .panel h3 {
-  font-size: 15px;
-  margin-bottom: 20px;
+  font-size:15px;
+  font-weight:800;
+  margin-bottom:20px;
 }
 
+/* TABLE */
 table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 11px;
+  width:100%;
+  border-collapse:collapse;
+  font-size:11px;
 }
 
 th {
-  color: var(--muted);
-  text-align: left;
-  padding: 12px 8px;
-  background: #f8fafc;
+  color:#91a6bc;
+  text-align:left;
+  padding:13px 9px;
+  background:rgba(255,255,255,.035);
+  font-size:9px;
+  letter-spacing:.8px;
 }
 
 td {
-  padding: 15px 8px;
-  border-bottom: 1px solid var(--border);
+  padding:16px 9px;
+  border-bottom:1px solid var(--border);
+  color:#dce8f4;
 }
 
 .status {
-  padding: 5px 9px;
-  border-radius: 20px;
-  font-size: 10px;
-  font-weight: 700;
+  padding:6px 10px;
+  border-radius:30px;
+  font-size:9px;
+  font-weight:800;
 }
 
-.overdue { background: #fff0ed; color: #dc594b; }
-.paid { background: #e5f8ef; color: #16965c; }
+.overdue {
+  background:rgba(239,68,68,.14);
+  color:#fca5a5;
+}
 
+.paid {
+  background:rgba(34,197,94,.13);
+  color:#86efac;
+}
+
+/* ACTIVITY */
 .activity {
-  display: flex;
-  gap: 12px;
-  padding: 13px 0;
-  border-bottom: 1px solid var(--border);
-  font-size: 12px;
+  display:flex;
+  gap:13px;
+  padding:14px 0;
+  border-bottom:1px solid var(--border);
+  font-size:12px;
+  color:#e3edf7;
 }
 
 .dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--primary);
-  margin-top: 4px;
-  flex-shrink: 0;
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:var(--primary);
+  margin-top:4px;
+  flex-shrink:0;
+  box-shadow:0 0 12px rgba(45,212,191,.4);
 }
 
 .activity small {
-  display: block;
-  color: var(--muted);
-  margin-top: 5px;
+  display:block;
+  color:#8fa5bb;
+  margin-top:6px;
 }
 
-/* MODULES */
+/* BUSINESS MODULES */
 .modules {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  margin-top: 18px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
+  margin-top:19px;
 }
 
 .module {
-  background: white;
-  padding: 20px;
-  border-radius: 13px;
-  border: 1px solid var(--border);
-  cursor: pointer;
-  transition: .2s;
+  background:linear-gradient(145deg,rgba(24,48,73,.83),rgba(11,29,48,.9));
+  padding:23px;
+  border-radius:16px;
+  border:1px solid var(--border);
+  cursor:pointer;
+  transition:.3s;
+  backdrop-filter:blur(15px);
 }
 
 .module:hover {
-  transform: translateY(-3px);
-  border-color: var(--primary);
+  transform:translateY(-6px);
+  border-color:rgba(45,212,191,.45);
+  background:linear-gradient(145deg,rgba(20,77,79,.55),rgba(11,35,53,.95));
+  box-shadow:var(--glow);
 }
 
-.module h4 { font-size: 13px; margin: 12px 0 7px; }
-.module p { font-size: 11px; color: var(--muted); }
-.module-icon { font-size: 25px; }
+.module h4 {
+  font-size:13px;
+  margin:14px 0 8px;
+  font-weight:800;
+}
 
-.page { display: none; }
-.page.active { display: block; }
+.module p {
+  font-size:11px;
+  color:#9aafc3;
+  line-height:1.7;
+}
 
+.module-icon {
+  font-size:27px;
+  background:rgba(45,212,191,.1);
+  width:49px;
+  height:49px;
+  display:grid;
+  place-items:center;
+  border-radius:14px;
+}
+
+/* FORMS */
 .input {
-  padding: 11px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  width: 100%;
-  margin: 8px 0;
-  font-family: inherit;
+  padding:13px 14px;
+  background:rgba(255,255,255,.045);
+  border:1px solid var(--border);
+  border-radius:10px;
+  width:100%;
+  margin:8px 0;
+  color:#f1f5f9;
+  outline:none;
+  font-size:12px;
+  transition:.2s;
+}
+
+.input::placeholder {
+  color:#8297ad;
+}
+
+.input:focus {
+  border-color:var(--primary);
+  box-shadow:0 0 0 3px rgba(45,212,191,.09);
+}
+
+.input option {
+  background:#10243a;
+  color:white;
+}
+
+textarea.input {
+  min-height:100px;
+  resize:vertical;
 }
 
 .form-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
 }
 
-@media(max-width: 1000px) {
-  .stats { grid-template-columns: repeat(2,1fr); }
-  .content-grid { grid-template-columns: 1fr; }
+/* PAGES */
+.page {
+  display:none;
+  animation:fadeIn .35s ease;
 }
 
-@media(max-width: 700px) {
+.page.active {
+  display:block;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity:0;
+    transform:translateY(8px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar {
+  width:7px;
+  height:7px;
+}
+
+::-webkit-scrollbar-track {
+  background:#091625;
+}
+
+::-webkit-scrollbar-thumb {
+  background:#28546a;
+  border-radius:20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background:#2dd4bf;
+}
+
+/* RESPONSIVE */
+@media(max-width:1100px) {
+  .stats {
+    grid-template-columns:repeat(2,1fr);
+  }
+  .content-grid {
+    grid-template-columns:1fr;
+  }
+}
+
+@media(max-width:700px) {
   .sidebar {
-    width: 65px;
-    padding: 20px 7px;
+    width:65px;
+    padding:20px 7px;
   }
-  .logo { font-size: 11px; }
-  .subtitle, .menu-title, .sidebar-bottom { display: none; }
+
+  .logo {
+    font-size:11px;
+    overflow:hidden;
+  }
+
+  .subtitle,
+  .menu-title,
+  .sidebar-bottom {
+    display:none;
+  }
+
   .nav-btn {
-    font-size: 0;
-    text-align: center;
-    padding: 14px 5px;
+    font-size:0;
+    text-align:center;
+    padding:14px 5px;
   }
+
   .main {
-    margin-left: 65px;
-    width: calc(100% - 65px);
-    padding: 20px 12px;
+    margin-left:65px;
+    width:calc(100% - 65px);
+    padding:20px 12px;
   }
-  .welcome h2 { font-size: 17px; }
-  .stats { grid-template-columns: 1fr 1fr; gap: 9px; }
-  .card { padding: 13px; }
-  .stat-value { font-size: 19px; }
-  .modules { grid-template-columns: 1fr; }
-  .topbar { align-items: flex-start; }
-  .top-actions { flex-wrap: wrap; }
-  table { min-width: 440px; }
-  .panel { overflow-x: auto; }
+
+  .welcome h2 {
+    font-size:17px;
+  }
+
+  .welcome p {
+    font-size:10px;
+  }
+
+  .stats {
+    grid-template-columns:1fr 1fr;
+    gap:9px;
+  }
+
+  .card {
+    padding:14px;
+  }
+
+  .stat-value {
+    font-size:19px;
+  }
+
+  .modules {
+    grid-template-columns:1fr;
+  }
+
+  .topbar {
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .top-actions {
+    width:100%;
+  }
+
+  .form-row {
+    grid-template-columns:1fr;
+  }
+
+  table {
+    min-width:440px;
+  }
+
+  .panel {
+    overflow-x:auto;
+    padding:16px;
+  }
 }
 </style>
-</head>
-
-<body>
-
-<div class="app">
-
-<!-- SIDEBAR -->
-<aside class="sidebar">
-  <div class="logo">Hisab<span>Khata</span> AI</div>
-  <div class="subtitle">SMART SME OPERATIONS HUB</div>
-
-  <div class="menu-title">MAIN MENU</div>
-
-  <button class="nav-btn active" onclick="showPage('dashboard',this)">🏠 Dashboard</button>
-  <button class="nav-btn" onclick="showPage('cash',this)">💰 Cash Flow</button>
-  <button class="nav-btn" onclick="showPage('inventory',this)">📦 Inventory</button>
-  <button class="nav-btn" onclick="showPage('pricing',this)">📊 Pricing</button>
-  <button class="nav-btn" onclick="showPage('sales',this)">👥 Sales Leads</button>
-  <button class="nav-btn" onclick="showPage('support',this)">🎧 Customer Support</button>
-
-  <div class="menu-title">SETTINGS</div>
-  <button class="nav-btn" onclick="alert('Settings coming soon')">⚙️ Settings</button>
-
-  <div class="sidebar-bottom">● System Online<br><br>Version 2.0</div>
-</aside>
-
-<!-- MAIN -->
-<main class="main">
-
-<header class="topbar">
-  <div class="welcome">
-    <h2 id="pageTitle">Business Overview 👋</h2>
-    <p>Welcome back! Here's what's happening with your business.</p>
-  </div>
-
-  <div class="top-actions">
-    <button class="btn btn-light" onclick="toggleLanguage()">বাংলা / EN</button>
-    <button class="btn btn-primary" onclick="alert('Welcome to HisabKhata AI!')">＋ New Entry</button>
-  </div>
-</header>
-
-<!-- DASHBOARD -->
-<section class="page active" id="dashboard">
-
-<div class="alert">
-  <div>
-    <strong>⚠️ Overdue Payment Alert</strong>
-    <p>You have outstanding customer payments. Follow up today.</p>
-  </div>
-  <strong style="color:#bd8420">Tk 12,000</strong>
-</div>
-
-<h3 class="section-heading">Business Overview</h3>
-
-<div class="stats">
-  <div class="card">
-    <span class="stat-icon">💰</span>
-    <div class="stat-label">Total Outstanding</div>
-    <div class="stat-value">৳12,000</div>
-    <div class="stat-note">Customer receivables</div>
-  </div>
-
-  <div class="card">
-    <span class="stat-icon">📦</span>
-    <div class="stat-label">Low Stock Items</div>
-    <div class="stat-value">01</div>
-    <div class="stat-note">Needs restocking</div>
-  </div>
-
-  <div class="card">
-    <span class="stat-icon">👥</span>
-    <div class="stat-label">Pending Follow-ups</div>
-    <div class="stat-value">00</div>
-    <div class="stat-note">Sales opportunities</div>
-  </div>
-
-  <div class="card">
-    <span class="stat-icon">🎧</span>
-    <div class="stat-label">Open Complaints</div>
-    <div class="stat-value">00</div>
-    <div class="stat-note">Customer support</div>
-  </div>
-</div>
-
-<div class="content-grid">
-
-  <div class="panel">
-    <h3>Recent Invoices</h3>
-    <table>
-      <thead>
-        <tr>
-          <th>INVOICE</th>
-          <th>CUSTOMER</th>
-          <th>AMOUNT</th>
-          <th>STATUS</th>
-        </tr>
-      </thead>
-      <tbody id="invoiceTable">
-        <tr>
-          <td>#101</td>
-          <td>Delta Traders</td>
-          <td>৳5,000</td>
-          <td><span class="status overdue">OVERDUE</span></td>
-        </tr>
-        <tr>
-          <td>#102</td>
-          <td>Metro Mart</td>
-          <td>৳7,000</td>
-          <td><span class="status overdue">OVERDUE</span></td>
-        </tr>
-        <tr>
-          <td>#103</td>
-          <td>Green Leaf Cafe</td>
-          <td>৳3,000</td>
-          <td><span class="status paid">PAID</span></td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="panel">
-    <h3>Recent Activity</h3>
-    <div class="activity">
-      <div class="dot"></div>
-      <div>Invoice #103 marked as paid<small>Payment received</small></div>
-    </div>
-    <div class="activity">
-      <div class="dot" style="background:#e9a23b"></div>
-      <div>Low stock warning<small>1 item needs attention</small></div>
-    </div>
-    <div class="activity">
-      <div class="dot"></div>
-      <div>Dashboard is ready<small>System operational</small></div>
-    </div>
-  </div>
-
-</div>
-
-<h3 class="section-heading">Your Business Tools</h3>
-
-<div class="modules">
-  <div class="module" onclick="showPage('cash')">
-    <div class="module-icon">💰</div>
-    <h4>Cash Flow Manager</h4>
-    <p>Manage invoices and track customer payments.</p>
-  </div>
-
-  <div class="module" onclick="showPage('inventory')">
-    <div class="module-icon">📦</div>
-    <h4>Inventory Manager</h4>
-    <p>Monitor stock and reorder alerts.</p>
-  </div>
-
-  <div class="module" onclick="showPage('pricing')">
-    <div class="module-icon">📊</div>
-    <h4>Pricing Calculator</h4>
-    <p>Calculate selling price and break-even.</p>
-  </div>
-
-  <div class="module" onclick="showPage('sales')">
-    <div class="module-icon">👥</div>
-    <h4>Sales Leads</h4>
-    <p>Track leads and customer follow-ups.</p>
-  </div>
-
-  <div class="module" onclick="showPage('support')">
-    <div class="module-icon">🎧</div>
-    <h4>Customer Support</h4>
-    <p>Organize complaints and support requests.</p>
-  </div>
-</div>
-
-</section>
-
-<!-- CASH FLOW -->
-<section class="page" id="cash">
-  <h3 class="section-heading">Customer Invoice & Overdue Tracker</h3>
-  <div class="panel">
-    <h3>Add New Invoice</h3>
-    <div class="form-row">
-      <input class="input" id="customer" placeholder="Customer Name">
-      <input class="input" id="amount" type="number" placeholder="Amount (Tk)">
-    </div>
-    <select class="input" id="invoiceStatus">
-      <option value="OVERDUE">Overdue</option>
-      <option value="PAID">Paid</option>
-    </select>
-    <button class="btn btn-primary" onclick="addInvoice()">＋ Add Invoice</button>
-    <h3 style="margin-top:25px">Invoice List</h3>
-    <table>
-      <thead><tr><th>Customer</th><th>Amount</th><th>Status</th></tr></thead>
-      <tbody id="cashTable"></tbody>
-    </table>
-  </div>
-</section>
-
-<!-- INVENTORY -->
-<section class="page" id="inventory">
-  <h3 class="section-heading">Stock & Reorder Alert System</h3>
-  <div class="panel">
-    <h3>Add Inventory Item</h3>
-    <input class="input" id="productName" placeholder="Product Name">
-    <input class="input" id="productStock" type="number" placeholder="Stock Quantity">
-    <button class="btn btn-primary" onclick="addStock()">＋ Add Product</button>
-    <h3 style="margin-top:25px">Inventory List</h3>
-    <div id="stockList"></div>
-  </div>
-</section>
-
-<!-- PRICING -->
-<section class="page" id="pricing">
-  <h3 class="section-heading">Break-even Calculator</h3>
-  <div class="panel">
-    <h3>Calculate Your Product Price</h3>
-    <input class="input" type="number" id="cost" placeholder="Cost per product (Tk)">
-    <input class="input" type="number" id="selling" placeholder="Selling price (Tk)">
-    <input class="input" type="number" id="fixed" placeholder="Monthly fixed cost (Tk)">
-    <button class="btn btn-primary" onclick="calculate()">Calculate Profit</button>
-    <h3 id="result" style="margin-top:20px;color:#0d9488"></h3>
-  </div>
-</section>
-
-<!-- SALES -->
-<section class="page" id="sales">
-  <h3 class="section-heading">Sales Leads & Follow-up Desk</h3>
-  <div class="panel">
-    <h3>Add New Lead</h3>
-    <input class="input" id="leadName" placeholder="Customer Name">
-    <input class="input" id="leadPhone" placeholder="Phone Number">
-    <button class="btn btn-primary" onclick="addLead()">＋ Add Lead</button>
-    <div id="leadList"></div>
-  </div>
-</section>
-
-<!-- SUPPORT -->
-<section class="page" id="support">
-  <h3 class="section-heading">Customer Complaint Finder</h3>
-  <div class="panel">
-    <h3>New Customer Complaint</h3>
-    <input class="input" id="complaintName" placeholder="Customer Name">
-    <textarea class="input" id="complaint" placeholder="Describe the complaint"></textarea>
-    <button class="btn btn-primary" onclick="addComplaint()">＋ Submit Complaint</button>
-    <div id="complaintList"></div>
-  </div>
-</section>
-
-</main>
-</div>
-
-<script>
-function showPage(id, btn) {
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-
-  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-  if(btn) btn.classList.add('active');
-
-  const titles = {
-    dashboard:'Business Overview 👋',
-    cash:'Cash Flow Manager',
-    inventory:'Inventory Management',
-    pricing:'Pricing Calculator',
-    sales:'Sales Management',
-    support:'Customer Support'
-  };
-
-  document.getElementById('pageTitle').textContent = titles[id];
-}
-
-let invoiceCount = 103;
-
-function addInvoice() {
-  const name = document.getElementById('customer').value.trim();
-  const amount = Number(document.getElementById('amount').value);
-  const status = document.getElementById('invoiceStatus').value;
-
-  if(!name || amount <= 0) return alert('Enter valid invoice details');
-
-  const row = document.createElement('tr');
-  [name, '৳'+amount, status].forEach((value,i) => {
-    const cell = document.createElement('td');
-    if(i === 2) {
-      const badge = document.createElement('span');
-      badge.className = 'status ' + (status === 'PAID' ? 'paid' : 'overdue');
-      badge.textContent = status;
-      cell.appendChild(badge);
-    } else {
-      cell.textContent = i === 0 ? name : value;
-    }
-    row.appendChild(cell);
-  });
-
-  document.getElementById('cashTable').appendChild(row);
-  document.getElementById('customer').value = '';
-  document.getElementById('amount').value = '';
-  alert('Invoice added!');
-}
-
-function addStock() {
-  const name = document.getElementById('productName').value.trim();
-  const qty = Number(document.getElementById('productStock').value);
-  if(!name || qty < 0 || document.getElementById('productStock').value === '')
-    return alert('Enter valid product details');
-
-  const item = document.createElement('div');
-  item.className = 'activity';
-  const dot = document.createElement('div');
-  dot.className = 'dot';
-  dot.style.background = qty <= 5 ? '#e9a23b' : '#0d9488';
-  const info = document.createElement('div');
-  info.textContent = name + ' — ' + qty + ' units';
-  const small = document.createElement('small');
-  small.textContent = qty <= 5 ? 'Low stock warning' : 'Stock available';
-  info.appendChild(small);
-  item.append(dot, info);
-  document.getElementById('stockList').appendChild(item);
-  document.getElementById('productName').value = '';
-  document.getElementById('productStock').value = '';
-}
-
-function calculate() {
-  const cost = Number(document.getElementById('cost').value);
-  const selling = Number(document.getElementById('selling').value);
-  const fixed = Number(document.getElementById('fixed').value);
-
-  if(cost < 0 || selling <= cost || fixed < 0)
-    return alert('Selling price must be greater than cost.');
-
-  const profit = selling-cost;
-  const units = Math.ceil(fixed/profit);
-
-  document.getElementById('result').textContent =
-    'Profit per unit: Tk '+profit+' | Break-even units: '+units;
-}
-
-function addLead() {
-  const name = document.getElementById('leadName').value.trim();
-  const phone = document.getElementById('leadPhone').value.trim();
-  if(!name) return alert('Enter customer name');
-
-  const item = document.createElement('div');
-  item.className = 'activity';
-  item.textContent = name + (phone ? ' — '+phone : '');
-  document.getElementById('leadList').appendChild(item);
-
-  document.getElementById('leadName').value = '';
-  document.getElementById('leadPhone').value = '';
-}
-
-function addComplaint() {
-  const name = document.getElementById('complaintName').value.trim();
-  const message = document.getElementById('complaint').value.trim();
-  if(!name || !message) return alert('Fill in all fields');
-
-  const item = document.createElement('div');
-  item.className = 'activity';
-  const info = document.createElement('div');
-  info.textContent = name + ': ' + message;
-  const small = document.createElement('small');
-  small.textContent = 'Pending complaint';
-  info.appendChild(small);
-  item.appendChild(info);
-  document.getElementById('complaintList').appendChild(item);
-
-  document.getElementById('complaintName').value = '';
-  document.getElementById('complaint').value = '';
-}
-
-let bengali = false;
-function toggleLanguage() {
-  bengali = !bengali;
-  document.querySelector('.welcome h2').textContent =
-    bengali ? 'আপনার ব্যবসার ড্যাশবোর্ড 👋' : 'Business Overview 👋';
-}
-</script>
-
-</body>
-</html>
