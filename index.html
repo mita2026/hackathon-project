@@ -1,1 +1,781 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BizPulse AI | SME Business Command Center</title>
+<style>
+  :root, [data-theme="light"] {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #059669;
+    --primary-hover: #047857;
+    --primary-soft: #d1fae5;
+    --danger: #dc2626;
+    --danger-soft: #fee2e2;
+    --warn: #d97706;
+    --warn-soft: #fef3c7;
+    --info: #2563eb;
+    --info-soft: #dbeafe;
+    --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
+  }
+  [data-theme="dark"], body.dark {
+    --bg: #0b1120;
+    --surface: #1e293b;
+    --surface-2: #0f172a;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --border: #334155;
+    --primary: #10b981;
+    --primary-hover: #059669;
+    --primary-soft: rgba(16, 185, 129, 0.16);
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.16);
+    --warn: #fbbf24;
+    --warn-soft: rgba(251, 191, 36, 0.16);
+    --info: #60a5fa;
+    --info-soft: rgba(96, 165, 250, 0.16);
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 24px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; }
+  .logo-badge {
+    width: 34px; height: 34px; border-radius: 10px;
+    background: linear-gradient(135deg, #059669, #0284c7);
+    color: #fff; display: grid; place-items: center; font-weight: 900;
+  }
+  nav { display: flex; flex-wrap: wrap; gap: 6px; }
+  nav a {
+    text-decoration: none; color: var(--muted); font-size: 0.84rem; font-weight: 600;
+    padding: 6px 10px; border-radius: 8px; transition: 0.2s;
+  }
+  nav a:hover { background: var(--surface-2); color: var(--primary); }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; }
+  button {
+    cursor: pointer; border: 1px solid var(--border); background: var(--surface-2);
+    color: var(--text); padding: 7px 13px; border-radius: 8px; font-weight: 600;
+    font-size: 0.84rem; transition: 0.2s;
+  }
+  button:hover { border-color: var(--primary); }
+  button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  button.primary:hover { background: var(--primary-hover); }
+  button.sm { padding: 4px 10px; font-size: 0.78rem; }
+  .container { max-width: 1320px; margin: 0 auto; padding: 24px 18px 64px; }
+  .status-bar {
+    display: inline-flex; align-items: center; gap: 8px; font-size: 0.78rem; font-weight: 600;
+    color: var(--primary); background: var(--primary-soft); padding: 4px 12px;
+    border-radius: 999px; margin-bottom: 12px;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); }
+  .hero {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 20px; margin-bottom: 24px;
+  }
+  .hero h1 { font-size: 1.85rem; font-weight: 800; letter-spacing: -0.02em; }
+  .hero p { color: var(--muted); font-size: 0.95rem; max-width: 620px; margin-top: 4px; }
+  .health-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 16px 22px; box-shadow: var(--shadow); display: flex; align-items: center; gap: 16px;
+  }
+  .health-ring {
+    width: 66px; height: 66px; border-radius: 50%;
+    display: grid; place-items: center; font-weight: 900; font-size: 1.15rem;
+    border: 5px solid var(--primary);
+  }
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px; margin-bottom: 22px;
+  }
+  .kpi {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px; box-shadow: var(--shadow);
+  }
+  .kpi-label { font-size: 0.78rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+  .kpi-val { font-size: 1.65rem; font-weight: 800; margin: 6px 0 2px; }
+  .kpi-sub { font-size: 0.8rem; color: var(--muted); }
+  .alert-banner {
+    background: var(--warn-soft); border: 1px solid var(--warn); border-radius: 12px;
+    padding: 14px 18px; margin-bottom: 26px; display: flex; flex-wrap: wrap; gap: 12px;
+    align-items: center; justify-content: space-between; font-size: 0.9rem;
+  }
+  .module-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(560px, 1fr)); gap: 22px;
+  }
+  @media (max-width: 640px) { .module-grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 22px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 14px;
+  }
+  .card.full { grid-column: 1 / -1; }
+  .tag-pill {
+    display: inline-block; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.05em;
+    color: var(--primary); background: var(--primary-soft); padding: 3px 10px;
+    border-radius: 999px; width: fit-content;
+  }
+  .card h2 { font-size: 1.25rem; font-weight: 800; }
+  .card-desc { font-size: 0.88rem; color: var(--muted); margin-top: -8px; }
+  .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+  input, select, textarea {
+    width: 100%; padding: 8px 11px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface-2); color: var(--text); font-size: 0.88rem;
+  }
+  textarea { min-height: 66px; resize: vertical; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+  th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { color: var(--muted); font-size: 0.76rem; text-transform: uppercase; }
+  .badge {
+    padding: 3px 8px; border-radius: 6px; font-size: 0.74rem; font-weight: 700; display: inline-block;
+  }
+  .b-ok { background: var(--primary-soft); color: var(--primary); }
+  .b-bad { background: var(--danger-soft); color: var(--danger); }
+  .b-warn { background: var(--warn-soft); color: var(--warn); }
+  .b-info { background: var(--info-soft); color: var(--info); }
+  .pricing-box {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    background: var(--surface-2); padding: 14px; border-radius: 12px; border: 1px solid var(--border);
+  }
+  .pricing-stat span { display: block; font-size: 0.76rem; color: var(--muted); font-weight: 600; }
+  .pricing-stat strong { font-size: 1.25rem; color: var(--primary); }
+  .bar-track { height: 10px; background: var(--border); border-radius: 999px; overflow: hidden; margin-top: 6px; }
+  .bar-fill { height: 100%; background: var(--primary); transition: width 0.3s; }
+  .formula-note {
+    font-size: 0.8rem; color: var(--muted); background: var(--surface-2);
+    padding: 10px 12px; border-radius: 8px; border-left: 3px solid var(--primary);
+  }
+  .ai-box {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px; min-height: 92px; white-space: pre-line; font-size: 0.92rem;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo-badge">B</div>
+    <span>BizPulse AI <small style="font-weight:500;color:var(--muted)">SME Business Command Center</small></span>
+  </div>
+  <nav>
+    <a href="#overview">Overview</a>
+    <a href="#cashflow">1. Cash Flow</a>
+    <a href="#inventory">2. Inventory</a>
+    <a href="#pricing">3. Pricing</a>
+    <a href="#leads">4. Sales Leads</a>
+    <a href="#support">5. Support</a>
+    <a href="#advisor">Advisor</a>
+  </nav>
+  <div class="toolbar">
+    <button onclick="toggleLang()" id="langBtn">বাংলা</button>
+    <button onclick="toggleTheme()" id="themeBtn">🌓 Dark Mode</button>
+    <button onclick="exportCSV()">📥 Export CSV</button>
+    <button onclick="resetDemo()">↻ Reset Demo</button>
+  </div>
+</header>
+
+<div class="container" id="overview"></div>
+
+<script>
+const STORAGE_KEY = 'bizpulse_sme_final_v1';
+const todayISO = () => new Date().toISOString().slice(0, 10);
+const offsetDate = (days) => {
+  const d = new Date();
+  d.setDate(d.getDate() + days);
+  return d.toISOString().slice(0, 10);
+};
+const fmtBDT = (n) => '৳' + Math.round(Number(n) || 0).toLocaleString('en-BD');
+
+const defaultState = () => ({
+  lang: 'en',
+  theme: 'light',
+  invFilter: 'all',
+  invoices: [
+    { id: 101, customer: 'Rahim Traders (Uttara)', due: offsetDate(-4), amount: 42500, paid: false },
+    { id: 102, customer: 'Greenway Super Shop', due: offsetDate(5), amount: 28000, paid: false },
+    { id: 103, customer: 'Mirpur Wholesale Hub', due: offsetDate(-10), amount: 65000, paid: true }
+  ],
+  inventory: [
+    { id: 201, name: 'Premium Miniket Rice (25kg)', qty: 6, reorder: 12, price: 1850 },
+    { id: 202, name: 'Pure Mustard Oil (5L)', qty: 24, reorder: 10, price: 1120 },
+    { id: 203, name: 'Organic Honey Jar (500g)', qty: 4, reorder: 8, price: 650 }
+  ],
+  pricing: {
+    varCost: 120,
+    margin: 30,
+    fixedCost: 15000,
+    expectedUnits: 250
+  },
+  leads: [
+    { id: 301, name: 'Tanvir Ahmed', phone: '01711-234567', interest: 'Monthly Grocery Supply', value: 48000, followUp: offsetDate(0), status: 'Follow-Up' },
+    { id: 302, name: 'Sadia Islam (Cafe Aroma)', phone: '01819-876543', interest: 'Bulk Oil & Spices', value: 32000, followUp: offsetDate(-2), status: 'Negotiating' },
+    { id: 303, name: 'Kamrul Hasan', phone: '01912-112233', interest: 'Corporate Gift Box', value: 25000, followUp: offsetDate(3), status: 'New' }
+  ],
+  tickets: [
+    {
+      id: 401,
+      customer: 'Nusrat Jahan',
+      message: 'My delivery arrived 2 days late and one oil bottle is leaking! Please refund or replace.',
+      urgent: true,
+      reply: 'Dear Nusrat, we sincerely apologize for the delay and damaged bottle. We are dispatching a free replacement to your address today.'
+    },
+    {
+      id: 402,
+      customer: 'Arifur Rahman',
+      message: 'ভাই, ৫০ কেজি মিনিকেট চাল নিলে পাইকারি রেট কত পড়বে?',
+      urgent: false,
+      reply: 'আসসালামু আলাইকুম আরিফুর ভাই, ৫০ কেজি মিনিকেট চালের জন্য বিশেষ পাইকারি রেট ৳৩,৫৫০। কনফার্ম করলে আজই ডেলিভারি দেওয়া যাবে।'
+    }
+  ],
+  aiReply: 'Hello! Click any quick question above or type below (e.g., "overdue", "stock", "leads", "summary") to analyze your live business records.'
+});
+
+let state = (() => {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? { ...defaultState(), ...JSON.parse(raw) } : defaultState();
+  } catch (e) {
+    return defaultState();
+  }
+})();
+
+function applyTheme() {
+  const isDark = state.theme === 'dark';
+  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+  document.body.classList.toggle('dark', isDark);
+  const btn = document.getElementById('themeBtn');
+  if (btn) btn.textContent = isDark ? '☀️ Light Mode' : '🌓 Dark Mode';
+}
+
+function save() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  render();
+}
+
+function toggleLang() {
+  state.lang = state.lang === 'en' ? 'bn' : 'en';
+  save();
+}
+
+function toggleTheme() {
+  state.theme = state.theme === 'dark' ? 'light' : 'dark';
+  save();
+}
+
+function resetDemo() {
+  const keepTheme = state.theme;
+  state = defaultState();
+  state.theme = keepTheme;
+  save();
+}
+
+const isOverdue = (inv) => !inv.paid && inv.due < todayISO();
+const isLowStock = (item) => Number(item.qty) <= Number(item.reorder);
+const isLeadDue = (lead) => lead.status !== 'Converted' && lead.followUp <= todayISO();
+
+function calcPricing() {
+  const v = Number(state.pricing.varCost) || 0;
+  const m = Number(state.pricing.margin) || 0;
+  const f = Number(state.pricing.fixedCost) || 0;
+  const u = Number(state.pricing.expectedUnits) || 0;
+  if (m >= 100 || u <= 0) return { sellPrice: 0, breakEven: 0, netProfit: 0, ratio: 0 };
+  const fixedPerUnit = f / u;
+  const sellPrice = (v + fixedPerUnit) / (1 - m / 100);
+  const contribution = sellPrice - v;
+  const breakEven = contribution > 0 ? Math.ceil(f / contribution) : 0;
+  const netProfit = (sellPrice - v) * u - f;
+  const ratio = breakEven > 0 ? Math.min(100, Math.round((u / (breakEven * 2)) * 100)) : 0;
+  return { sellPrice, breakEven, netProfit, ratio };
+}
+
+function analyzeComplaintText(text) {
+  const urgentRegex = /late|delay|broken|damaged|leak|refund|angry|worst|cheat|fraud|missing|নষ্ট|দেরি|ফেরত|রাগ|বাজে|ভাঙা|সমস্যা|প্রতারণা/i;
+  const isBangla = /[\u0980-\u09FF]/.test(text);
+  const urgent = urgentRegex.test(text);
+  let reply = '';
+  if (urgent && isBangla) {
+    reply = 'সম্মানিত গ্রাহক, অনাকাঙ্ক্ষিত অসুবিধার জন্য আমরা আন্তরিকভাবে দুঃখিত। আমাদের সাপোর্ট টিম বিষয়টি সর্বোচ্চ গুরুত্ব দিয়ে দেখছে এবং আজই সমাধান/রিপ্লেসমেন্ট নিশ্চিত করবে।';
+  } else if (urgent) {
+    reply = 'Dear Customer, we sincerely apologize for this inconvenience. We have flagged your issue as high priority and will arrange an immediate replacement or refund today.';
+  } else if (isBangla) {
+    reply = 'ধন্যবাদ আপনার মেসেজের জন্য! আমাদের প্রতিনিধি খুব শীঘ্রই আপনার প্রয়োজনীয় তথ্য ও বিস্তারিত কোটেশন জানিয়ে দেবেন।';
+  } else {
+    reply = 'Thank you for reaching out to us! Our team has received your inquiry and will share full pricing and availability details shortly.';
+  }
+  return { urgent, reply };
+}
+
+function runAdvisor(query) {
+  const q = (query || '').toLowerCase();
+  const overdueList = state.invoices.filter(isOverdue);
+  const unpaidList = state.invoices.filter((i) => !i.paid);
+  const lowList = state.inventory.filter(isLowStock);
+  const dueLeads = state.leads.filter(isLeadDue);
+  const urgentTickets = state.tickets.filter((t) => t.urgent);
+  const p = calcPricing();
+
+  if (q.includes('overdue') || q.includes('cash') || q.includes('invoice') || q.includes('বকেয়া')) {
+    if (!overdueList.length) return '✅ Great news! You currently have 0 overdue invoices.';
+    const total = overdueList.reduce((s, i) => s + Number(i.amount), 0);
+    return `💸 Overdue Cash Alert (${overdueList.length} invoices • ${fmtBDT(total)}):\n` +
+      overdueList.map((i) => `• ${i.customer}: ${fmtBDT(i.amount)} (Due: ${i.due}) — Send bKash/Bank reminder today.`).join('\n');
+  }
+  if (q.includes('stock') || q.includes('reorder') || q.includes('inventory') || q.includes('স্টক')) {
+    if (!lowList.length) return '✅ All inventory SKUs are safely above their reorder limits.';
+    return `📦 Reorder Alerts (${lowList.length} items):\n` +
+      lowList.map((i) => `• ${i.name}: Only ${i.qty} left (Limit: ${i.reorder}). Suggested restock: ${i.reorder * 2} units (~${fmtBDT(i.reorder * 2 * i.price)}).`).join('\n');
+  }
+  if (q.includes('lead') || q.includes('follow') || q.includes('sales') || q.includes('লিড')) {
+    if (!dueLeads.length) return '✅ No pending lead follow-ups due today.';
+    return `📞 Priority Follow-Ups (${dueLeads.length} prospects):\n` +
+      dueLeads.map((l) => `• ${l.name} (${l.phone}) — Interested in ${l.interest} (${fmtBDT(l.value)}) • Due: ${l.followUp}`).join('\n');
+  }
+  if (q.includes('complaint') || q.includes('urgent') || q.includes('support') || q.includes('অভিযোগ')) {
+    if (!urgentTickets.length) return '✅ Zero unresolved urgent complaints in your queue.';
+    return `🚨 Urgent Complaints (${urgentTickets.length}):\n` +
+      urgentTickets.map((t) => `• ${t.customer}: "${t.message}"`).join('\n');
+  }
+
+  const overdueTotal = overdueList.reduce((s, i) => s + Number(i.amount), 0);
+  const unpaidTotal = unpaidList.reduce((s, i) => s + Number(i.amount), 0);
+  return `📊 Full Business Summary:\n` +
+    `• Cash Flow: ${fmtBDT(overdueTotal)} overdue across ${overdueList.length} invoice(s) (Total unpaid: ${fmtBDT(unpaidTotal)}).\n` +
+    `• Inventory: ${lowList.length} SKU(s) at or below reorder threshold.\n` +
+    `• Unit Economics: Suggested price ${fmtBDT(p.sellPrice)}/unit | Break-even at ${p.breakEven} units | Est. profit ${fmtBDT(p.netProfit)}/mo.\n` +
+    `• Sales & Support: ${dueLeads.length} lead follow-up(s) due today and ${urgentTickets.length} urgent complaint(s) flagged.`;
+}
+
+function exportCSV() {
+  const rows = [
+    ['Module', 'Name / Customer', 'Date', 'Amount / Qty', 'Status'],
+    ...state.invoices.map((i) => ['Invoice', i.customer, i.due, i.amount, i.paid ? 'Paid' : isOverdue(i) ? 'OVERDUE' : 'Unpaid']),
+    ...state.inventory.map((s) => ['Inventory', s.name, todayISO(), `${s.qty} units @ ${s.price}`, isLowStock(s) ? 'LOW STOCK' : 'Healthy']),
+    ...state.leads.map((l) => ['Sales Lead', l.name, l.followUp, l.value, l.status]),
+    ...state.tickets.map((t) => ['Support', t.customer, todayISO(), t.urgent ? 'Urgent' : 'Normal', t.message.replace(/,/g, ' ')])
+  ];
+  const csvContent = 'data:text/csv;charset=utf-8,' + encodeURIComponent(rows.map((r) => r.join(',')).join('\n'));
+  const link = document.createElement('a');
+  link.setAttribute('href', csvContent);
+  link.setAttribute('download', `BizPulse_SME_Report_${todayISO()}.csv`);
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+}
+
+function addInvoice() {
+  const customer = document.getElementById('invCust').value.trim();
+  const due = document.getElementById('invDue').value;
+  const amount = Number(document.getElementById('invAmt').value);
+  const paid = document.getElementById('invPaid').value === 'paid';
+  if (!customer || !due || amount <= 0) return alert('Please fill customer, due date, and valid BDT amount.');
+  state.invoices.unshift({ id: Date.now(), customer, due, amount, paid });
+  save();
+}
+
+function toggleInvoicePaid(id) {
+  const inv = state.invoices.find((i) => i.id === id);
+  if (inv) inv.paid = !inv.paid;
+  save();
+}
+
+function deleteInvoice(id) {
+  state.invoices = state.invoices.filter((i) => i.id !== id);
+  save();
+}
+
+function addProduct() {
+  const name = document.getElementById('prodName').value.trim();
+  const qty = Number(document.getElementById('prodQty').value);
+  const reorder = Number(document.getElementById('prodReorder').value);
+  const price = Number(document.getElementById('prodPrice').value);
+  if (!name || isNaN(qty) || price <= 0) return alert('Enter valid product name, stock quantity, and unit price.');
+  state.inventory.unshift({ id: Date.now(), name, qty, reorder: reorder || 5, price });
+  save();
+}
+
+function adjustStock(id, delta) {
+  const item = state.inventory.find((i) => i.id === id);
+  if (item) item.qty = Math.max(0, Number(item.qty) + delta);
+  save();
+}
+
+function updatePricing(key, val) {
+  state.pricing[key] = Number(val);
+  save();
+}
+
+function addLead() {
+  const name = document.getElementById('leadName').value.trim();
+  const phone = document.getElementById('leadPhone').value.trim() || 'N/A';
+  const interest = document.getElementById('leadInterest').value.trim() || 'General Inquiry';
+  const value = Number(document.getElementById('leadValue').value) || 0;
+  const followUp = document.getElementById('leadDate').value || todayISO();
+  if (!name) return alert('Please enter the lead name.');
+  state.leads.unshift({ id: Date.now(), name, phone, interest, value, followUp, status: 'Follow-Up' });
+  save();
+}
+
+function updateLeadStage(id, status) {
+  const lead = state.leads.find((l) => l.id === id);
+  if (lead) lead.status = status;
+  save();
+}
+
+function fillSampleTicket(type) {
+  const nameEl = document.getElementById('tktName');
+  const msgEl = document.getElementById('tktMsg');
+  if (type === 'en') {
+    nameEl.value = 'Tariqul Islam';
+    msgEl.value = 'Order #884 was supposed to arrive yesterday, still not delivered and no refund update!';
+  } else if (type === 'bn') {
+    nameEl.value = 'মেহজাবিন আক্তার';
+    msgEl.value = 'আমার পার্সেলটি ভাঙা অবস্থায় এসেছে এবং ডেলিভারি অনেক দেরি হয়েছে। দ্রুত টাকা ফেরত চাই।';
+  } else {
+    nameEl.value = 'Hasib Mahmud';
+    msgEl.value = 'Do you offer cash-on-delivery across Dhanmondi and Gulshan?';
+  }
+}
+
+function submitTicket() {
+  const customer = document.getElementById('tktName').value.trim() || 'Walk-in Customer';
+  const message = document.getElementById('tktMsg').value.trim();
+  if (!message) return alert('Please type or select a customer message.');
+  const { urgent, reply } = analyzeComplaintText(message);
+  state.tickets.unshift({ id: Date.now(), customer, message, urgent, reply });
+  save();
+}
+
+function updateTicketReply(id, val) {
+  const t = state.tickets.find((x) => x.id === id);
+  if (t) t.reply = val;
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function copyReply(id) {
+  const t = state.tickets.find((x) => x.id === id);
+  if (!t) return;
+  navigator.clipboard?.writeText(t.reply);
+  alert('Reply copied to clipboard!');
+}
+
+function handleAsk(preset) {
+  const input = document.getElementById('aiInput');
+  const q = preset || (input ? input.value : 'summary');
+  state.aiReply = runAdvisor(q);
+  save();
+}
+
+function render() {
+  applyTheme();
+  const bn = state.lang === 'bn';
+  document.getElementById('langBtn').textContent = bn ? 'English' : 'বাংলা';
+
+  const paidRevenue = state.invoices.filter((i) => i.paid).reduce((s, i) => s + Number(i.amount), 0);
+  const overdueInvoices = state.invoices.filter(isOverdue);
+  const overdueAmount = overdueInvoices.reduce((s, i) => s + Number(i.amount), 0);
+  const lowStockItems = state.inventory.filter(isLowStock);
+  const totalStockValue = state.inventory.reduce((s, i) => s + Number(i.qty) * Number(i.price), 0);
+  const dueLeads = state.leads.filter(isLeadDue);
+  const urgentTickets = state.tickets.filter((t) => t.urgent);
+
+  const healthScore = Math.max(
+    10,
+    100 - overdueInvoices.length * 12 - lowStockItems.length * 10 - dueLeads.length * 8 - urgentTickets.length * 10
+  );
+
+  const filteredInvoices = state.invoices.filter((i) => {
+    if (state.invFilter === 'overdue') return isOverdue(i);
+    if (state.invFilter === 'unpaid') return !i.paid;
+    return true;
+  });
+
+  const p = calcPricing();
+
+  document.getElementById('overview').innerHTML = `
+    <div class="status-bar"><span class="dot"></span> Live Local Workspace • Auto-Saved in Browser</div>
+    <div class="hero">
+      <div>
+        <h1>${bn ? 'সঠিক তথ্যেই ব্যবসার স্পষ্টতা।' : 'Good business starts with clarity.'}</h1>
+        <p>${bn
+          ? 'বকেয়া টাকা, লো-স্টক সতর্কতা, লাভজনক প্রাইসিং, সেলস ফলো-আপ এবং কাস্টমার কমপ্লেইন্ট এক ড্যাশবোর্ডে পরিচালনা করুন।'
+          : 'Monitor overdue cash, low stock, safe pricing, lead follow-ups, and customer complaints in one place.'}</p>
+      </div>
+      <div class="health-card">
+        <div class="health-ring" style="border-color:${healthScore >= 75 ? 'var(--primary)' : healthScore >= 50 ? 'var(--warn)' : 'var(--danger)'}">
+          ${healthScore}/100
+        </div>
+        <div>
+          <div style="font-size:0.75rem;font-weight:800;color:var(--muted)">${bn ? 'বিজনেস হেলথ স্কোর' : 'BUSINESS HEALTH SCORE'}</div>
+          <div style="font-size:1.05rem;font-weight:800">${healthScore >= 75 ? (bn ? 'ভালো অবস্থা' : 'Strong Standing') : (bn ? 'সতর্কতা প্রয়োজন' : 'Needs Attention')}</div>
+          <div style="font-size:0.78rem;color:var(--muted)">Weighted across all 5 modules</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">${bn ? 'আদায়কৃত আয়' : 'Paid Revenue'}</div>
+        <div class="kpi-val" style="color:var(--primary)">${fmtBDT(paidRevenue)}</div>
+        <div class="kpi-sub">${state.invoices.filter((i) => i.paid).length} ${bn ? 'টি পরিশোধিত ইনভয়েস' : 'Collected from paid invoices'}</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">${bn ? 'বকেয়া ওভারডিউ' : 'Overdue Amount'}</div>
+        <div class="kpi-val" style="color:var(--danger)">${fmtBDT(overdueAmount)}</div>
+        <div class="kpi-sub">${overdueInvoices.length} ${bn ? 'টি মেয়াদোত্তীর্ণ বিল' : 'overdue invoices'}</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">${bn ? 'লো-স্টক পণ্য' : 'Low Stock Items'}</div>
+        <div class="kpi-val" style="color:var(--warn)">${lowStockItems.length}</div>
+        <div class="kpi-sub">${bn ? 'মোট স্টক মূল্য:' : 'Total Stock Value:'} ${fmtBDT(totalStockValue)}</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">${bn ? 'আজকের ফলো-আপ' : 'Follow-Ups Due'}</div>
+        <div class="kpi-val" style="color:var(--info)">${dueLeads.length}</div>
+        <div class="kpi-sub">${urgentTickets.length} ${bn ? 'টি জরুরি অভিযোগ' : 'urgent complaints open'}</div>
+      </div>
+    </div>
+
+    <div class="alert-banner">
+      <div><strong>🚨 ${bn ? 'অটো-ডিটেক্টেড প্রায়োরিটি অ্যালার্ট:' : 'Priority Business Alerts (Auto-Detected):'}</strong>
+        ${overdueInvoices.length} Overdue Bills (${fmtBDT(overdueAmount)}) •
+        ${lowStockItems.length} Low-Stock SKUs •
+        ${dueLeads.length} Leads Due •
+        ${urgentTickets.length} Urgent Complaints
+      </div>
+      <button class="primary sm" onclick="handleAsk('summary');document.getElementById('advisor').scrollIntoView({behavior:'smooth'})">
+        ${bn ? 'AI বিশ্লেষণ দেখুন' : 'Analyze Risks →'}
+      </button>
+    </div>
+
+    <div class="module-grid">
+      <!-- PROBLEM 01: CASH FLOW -->
+      <section class="card" id="cashflow">
+        <span class="tag-pill">PROBLEM 01 • CASH FLOW</span>
+        <h2>${bn ? 'ইনভয়েস ও বকেয়া ট্র্যাকার' : 'Invoice & Overdue Payment Tracker'}</h2>
+        <p class="card-desc">Unpaid invoices past their due date are automatically flagged as OVERDUE.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="sm ${state.invFilter === 'all' ? 'primary' : ''}" onclick="state.invFilter='all';save()">All (${state.invoices.length})</button>
+          <button class="sm ${state.invFilter === 'overdue' ? 'primary' : ''}" onclick="state.invFilter='overdue';save()">Overdue Only (${overdueInvoices.length})</button>
+          <button class="sm ${state.invFilter === 'unpaid' ? 'primary' : ''}" onclick="state.invFilter='unpaid';save()">Unpaid</button>
+        </div>
+        <div class="form-row">
+          <input id="invCust" placeholder="Customer Name" />
+          <input id="invDue" type="date" value="${todayISO()}" />
+          <input id="invAmt" type="number" placeholder="Amount (৳)" />
+          <select id="invPaid"><option value="unpaid">Unpaid</option><option value="paid">Paid</option></select>
+          <button class="primary" onclick="addInvoice()">+ Add Invoice</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Customer</th><th>Due Date</th><th>Amount</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody>
+              ${filteredInvoices.map((i) => `
+                <tr>
+                  <td><strong>${i.customer}</strong></td>
+                  <td>${i.due}</td>
+                  <td>${fmtBDT(i.amount)}</td>
+                  <td>${i.paid
+                    ? '<span class="badge b-ok">PAID</span>'
+                    : isOverdue(i)
+                      ? '<span class="badge b-bad">OVERDUE</span>'
+                      : '<span class="badge b-warn">UNPAID</span>'}</td>
+                  <td>
+                    <button class="sm" onclick="toggleInvoicePaid(${i.id})">${i.paid ? 'Undo' : 'Mark Paid'}</button>
+                    <button class="sm" onclick="deleteInvoice(${i.id})">✕</button>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PROBLEM 02: INVENTORY -->
+      <section class="card" id="inventory">
+        <span class="tag-pill">PROBLEM 02 • INVENTORY</span>
+        <h2>${bn ? 'স্টক ও রিঅর্ডার অ্যালার্ট সিস্টেম' : 'Stock & Reorder Alert System'}</h2>
+        <p class="card-desc">Triggers low-stock warnings automatically when quantity reaches or drops below reorder level.</p>
+        <div class="form-row">
+          <input id="prodName" placeholder="Product / SKU Name" />
+          <input id="prodQty" type="number" placeholder="Current Stock Qty" />
+          <input id="prodReorder" type="number" value="10" placeholder="Reorder Alert Level" />
+          <input id="prodPrice" type="number" placeholder="Unit Price (৳)" />
+          <button class="primary" onclick="addProduct()">+ Add Product</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Product</th><th>In Stock</th><th>Reorder Level</th><th>Unit Price</th><th>Stock Status</th><th>Quick Adjust</th></tr></thead>
+            <tbody>
+              ${state.inventory.map((item) => `
+                <tr>
+                  <td><strong>${item.name}</strong></td>
+                  <td>${item.qty} u</td>
+                  <td>${item.reorder} u</td>
+                  <td>${fmtBDT(item.price)}</td>
+                  <td>${isLowStock(item)
+                    ? '<span class="badge b-bad">REORDER NOW</span>'
+                    : '<span class="badge b-ok">HEALTHY</span>'}</td>
+                  <td>
+                    <button class="sm" onclick="adjustStock(${item.id}, -1)">-1 Sale</button>
+                    <button class="sm" onclick="adjustStock(${item.id}, 5)">+5</button>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PROBLEM 03: PRICING & BREAK-EVEN -->
+      <section class="card" id="pricing">
+        <span class="tag-pill">PROBLEM 03 • UNIT ECONOMICS</span>
+        <h2>${bn ? 'স্মার্ট প্রাইসিং ও ব্রেক-ইভেন ক্যালকুলেটর' : 'Smart Pricing & Break-Even Calculator'}</h2>
+        <p class="card-desc">Calculates a sustainable selling price covering variable costs, fixed overhead, and target margin.</p>
+        <div class="form-row">
+          <div><label style="font-size:0.75rem;color:var(--muted)">Variable Cost / Unit (৳)</label>
+            <input type="number" value="${state.pricing.varCost}" oninput="updatePricing('varCost', this.value)" /></div>
+          <div><label style="font-size:0.75rem;color:var(--muted)">Target Gross Margin (%)</label>
+            <input type="number" value="${state.pricing.margin}" oninput="updatePricing('margin', this.value)" /></div>
+          <div><label style="font-size:0.75rem;color:var(--muted)">Monthly Fixed Costs (৳)</label>
+            <input type="number" value="${state.pricing.fixedCost}" oninput="updatePricing('fixedCost', this.value)" /></div>
+          <div><label style="font-size:0.75rem;color:var(--muted)">Expected Monthly Sales (Units)</label>
+            <input type="number" value="${state.pricing.expectedUnits}" oninput="updatePricing('expectedUnits', this.value)" /></div>
+        </div>
+        <div class="pricing-box">
+          <div class="pricing-stat"><span>Suggested Price</span><strong>${fmtBDT(p.sellPrice)}</strong></div>
+          <div class="pricing-stat"><span>Break-Even Point</span><strong>${p.breakEven} units</strong></div>
+          <div class="pricing-stat"><span>Est. Monthly Profit</span><strong style="color:${p.netProfit >= 0 ? 'var(--primary)' : 'var(--danger)'}">${fmtBDT(p.netProfit)}</strong></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:0.8rem;color:var(--muted)">
+            <span>Break-Even vs Expected Sales</span>
+            <span>${state.pricing.expectedUnits} / ${p.breakEven} break-even units</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:${p.ratio}%"></div></div>
+        </div>
+        <div class="formula-note">
+          <strong>Formulas Used:</strong> Suggested Price = (Variable Cost + Fixed Cost per Unit) ÷ (1 − Target Margin) • Break-Even Units = Monthly Fixed Costs ÷ (Suggested Price − Variable Cost)
+        </div>
+      </section>
+
+      <!-- PROBLEM 04: SALES LEADS -->
+      <section class="card" id="leads">
+        <span class="tag-pill">PROBLEM 04 • SALES PIPELINE</span>
+        <h2>${bn ? 'সেলস লিড ও ফলো-আপ ট্র্যাকার' : 'Lead & Follow-Up Tracker'}</h2>
+        <p class="card-desc">Highlights prospects whose follow-up date is today or overdue so no deal is forgotten.</p>
+        <div class="form-row">
+          <input id="leadName" placeholder="Lead / Prospect Name" />
+          <input id="leadPhone" placeholder="Phone / Contact" />
+          <input id="leadInterest" placeholder="Interested In" />
+          <input id="leadValue" type="number" placeholder="Est. Value (৳)" />
+          <input id="leadDate" type="date" value="${todayISO()}" />
+          <button class="primary" onclick="addLead()">+ Add Lead</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Lead Name</th><th>Contact</th><th>Interested In</th><th>Value</th><th>Follow-Up Date</th><th>Status</th><th>Update Stage</th></tr></thead>
+            <tbody>
+              ${state.leads.map((l) => `
+                <tr>
+                  <td><strong>${l.name}</strong></td>
+                  <td>${l.phone}</td>
+                  <td>${l.interest}</td>
+                  <td>${fmtBDT(l.value)}</td>
+                  <td>${l.followUp}</td>
+                  <td>${l.status === 'Converted'
+                    ? '<span class="badge b-ok">WON</span>'
+                    : isLeadDue(l)
+                      ? '<span class="badge b-bad">DUE NOW</span>'
+                      : '<span class="badge b-info">SCHEDULED</span>'}</td>
+                  <td>
+                    <select onchange="updateLeadStage(${l.id}, this.value)">
+                      ${['New', 'Follow-Up', 'Negotiating', 'Converted'].map((st) => `<option ${l.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                    </select>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PROBLEM 05: CUSTOMER COMPLAINTS -->
+      <section class="card full" id="support">
+        <span class="tag-pill">PROBLEM 05 • CUSTOMER SUPPORT</span>
+        <h2>${bn ? 'বাইলিঙ্গুয়াল কমপ্লেইন্ট ডিটেক্টর ও অটো-রিপ্লাই' : 'Bilingual Complaint Triage & Auto-Reply'}</h2>
+        <p class="card-desc">Rule-based keyword triage detects urgent complaints in English & Bangla and drafts an editable reply.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <span style="font-size:0.8rem;color:var(--muted);font-weight:600">Quick Test Examples (Click to fill):</span>
+          <button class="sm" onclick="fillSampleTicket('en')">😡 Urgent English Complaint</button>
+          <button class="sm" onclick="fillSampleTicket('bn')">😡 জরুরি বাংলা অভিযোগ</button>
+          <button class="sm" onclick="fillSampleTicket('info')">💬 General Inquiry</button>
+        </div>
+        <div class="form-row">
+          <input id="tktName" placeholder="Customer Name" />
+          <input id="tktMsg" placeholder="Customer Message (English or বাংলা)" />
+          <button class="primary" onclick="submitTicket()">🔍 Analyze & Draft Reply</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Customer</th><th>Incoming Message</th><th>Priority</th><th>Suggested Reply (Editable)</th><th>Action</th></tr></thead>
+            <tbody>
+              ${state.tickets.map((t) => `
+                <tr>
+                  <td><strong>${t.customer}</strong></td>
+                  <td style="max-width:260px">${t.message}</td>
+                  <td>${t.urgent
+                    ? '<span class="badge b-bad">URGENT COMPLAINT</span>'
+                    : '<span class="badge b-info">GENERAL INQUIRY</span>'}</td>
+                  <td><textarea oninput="updateTicketReply(${t.id}, this.value)">${t.reply}</textarea></td>
+                  <td><button class="sm primary" onclick="copyReply(${t.id})">📋 Copy</button></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- LOCAL RULE-BASED ASSISTANT -->
+      <section class="card full" id="advisor">
+        <span class="tag-pill">LOCAL RULE-BASED ASSISTANT</span>
+        <h2>🤖 ${bn ? 'বিজপালস AI বিজনেস অ্যাডভাইজার' : 'BizPulse Business Advisor'}</h2>
+        <p class="card-desc">Queries your live browser records locally—no external API keys or data sharing.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="sm primary" onclick="handleAsk('summary')">📊 Full Business Summary</button>
+          <button class="sm" onclick="handleAsk('overdue')">💸 Which invoices are overdue?</button>
+          <button class="sm" onclick="handleAsk('stock')">📦 Which products need reorder?</button>
+          <button class="sm" onclick="handleAsk('leads')">📞 Who needs follow-up?</button>
+          <button class="sm" onclick="handleAsk('complaints')">🚨 Open urgent complaints?</button>
+        </div>
+        <div style="display:flex;gap:8px">
+          <input id="aiInput" placeholder='Ask a question (e.g., "overdue", "stock", "leads", "summary")...' onkeydown="if(event.key==='Enter')handleAsk()" />
+          <button class="primary" onclick="handleAsk()">Ask</button>
+        </div>
+        <div class="ai-box">${state.aiReply}</div>
+      </section>
+    </div>
+  `;
+}
+
+render();
+</script>
+</body>
+</html>
 
