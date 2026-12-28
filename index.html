@@ -1,1209 +1,495 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>BizPulse Pro | Enterprise SME Operations Terminal</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>BizPulse AI | Business Command Center</title>
 <style>
-  :root {
-    --bg-main: #0b0e11;
-    --bg-card: #181a20;
-    --bg-elev: #1e2329;
-    --bg-input: #12151a;
-    --border: #2b3139;
-    --text-main: #eaecef;
-    --text-muted: #848e9c;
-    --gold: #f0b90b;
-    --gold-hover: #fcd535;
-    --green: #0ecb81;
-    --green-bg: rgba(14, 203, 129, 0.14);
-    --red: #f6465d;
-    --red-bg: rgba(246, 70, 93, 0.15);
-    --amber: #f0b90b;
-    --amber-bg: rgba(240, 185, 11, 0.15);
-    --blue: #3861fb;
-    --blue-bg: rgba(56, 97, 251, 0.15);
-    --shadow: 0 8px 24px rgba(0,0,0,0.35);
-  }
-  body.light-theme {
-    --bg-main: #f4f6f9;
-    --bg-card: #ffffff;
-    --bg-elev: #f8fafc;
-    --bg-input: #f1f5f9;
-    --border: #e2e8f0;
-    --text-main: #0f172a;
-    --text-muted: #64748b;
-    --gold: #d97706;
-    --gold-hover: #b45309;
-    --green: #059669;
-    --green-bg: rgba(5, 150, 105, 0.12);
-    --red: #dc2626;
-    --red-bg: rgba(220, 38, 38, 0.12);
-    --amber: #d97706;
-    --amber-bg: rgba(217, 119, 6, 0.12);
-    --blue: #2563eb;
-    --blue-bg: rgba(37, 99, 235, 0.12);
-    --shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-    background: var(--bg-main);
-    color: var(--text-main);
-    line-height: 1.5;
-    transition: background 0.25s, color 0.25s;
-  }
-
-  /* Top Ticker Bar */
-  .ticker-bar {
-    background: #07090b;
-    border-bottom: 1px solid var(--border);
-    padding: 7px 20px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    font-size: 12px;
-    font-weight: 600;
-    color: #eaecef;
-  }
-  .ticker-items { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
-  .live-dot {
-    display: inline-flex; align-items: center; gap: 6px;
-    color: var(--green); font-weight: 700; letter-spacing: 0.5px;
-  }
-  .live-dot::before {
-    content: ""; width: 8px; height: 8px; border-radius: 50%;
-    background: var(--green); box-shadow: 0 0 8px var(--green);
-    animation: pulse 1.6s infinite;
-  }
-  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.35;} }
-  .ticker-val { color: var(--gold); margin-left: 4px; font-variant-numeric: tabular-nums; }
-  .ticker-val.danger { color: var(--red); }
-
-  /* Sticky Header & Nav */
-  header {
-    position: sticky; top: 0; z-index: 100;
-    background: var(--bg-card);
-    border-bottom: 1px solid var(--border);
-    padding: 12px 20px;
-    box-shadow: var(--shadow);
-  }
-  .header-inner {
-    max-width: 1360px; margin: 0 auto;
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-  }
-  .brand { display: flex; align-items: center; gap: 12px; }
-  .brand-logo {
-    width: 38px; height: 38px; border-radius: 8px;
-    background: linear-gradient(135deg, #f0b90b, #d97706);
-    color: #0b0e11; font-weight: 900; font-size: 20px;
-    display: grid; place-items: center;
-  }
-  .brand h1 { font-size: 18px; font-weight: 800; letter-spacing: 0.3px; }
-  .brand p { font-size: 11px; color: var(--text-muted); }
-
-  .nav-links { display: flex; flex-wrap: wrap; gap: 6px; }
-  .nav-links a {
-    text-decoration: none; color: var(--text-muted); font-size: 12.5px; font-weight: 600;
-    padding: 6px 10px; border-radius: 6px; transition: 0.2s;
-  }
-  .nav-links a:hover { color: var(--gold); background: var(--bg-elev); }
-
-  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  .btn {
-    border: 1px solid var(--border); background: var(--bg-elev); color: var(--text-main);
-    padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600;
-    cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 5px;
-  }
-  .btn:hover { border-color: var(--gold); color: var(--gold); }
-  .btn-primary {
-    background: var(--gold); color: #0b0e11; border-color: var(--gold); font-weight: 700;
-  }
-  .btn-primary:hover { background: var(--gold-hover); color: #0b0e11; }
-  .btn-sm { padding: 4px 8px; font-size: 11px; }
-  .btn-green { background: var(--green-bg); color: var(--green); border-color: transparent; }
-  .btn-green:hover { background: var(--green); color: #0b0e11; }
-  .btn-red { background: var(--red-bg); color: var(--red); border-color: transparent; }
-  .btn-red:hover { background: var(--red); color: #fff; }
-
-  /* Main Layout */
-  .container { max-width: 1360px; margin: 22px auto; padding: 0 20px 60px; }
-
-  /* Overview Grid */
-  .overview-grid {
-    display: grid; grid-template-columns: 320px 1fr; gap: 18px; margin-bottom: 26px;
-  }
-  @media (max-width: 960px) { .overview-grid { grid-template-columns: 1fr; } }
-
-  .card {
-    background: var(--bg-card); border: 1px solid var(--border);
-    border-radius: 12px; padding: 20px; box-shadow: var(--shadow);
-  }
-  .health-card { display: flex; flex-direction: column; justify-content: space-between; }
-  .health-top { display: flex; justify-content: space-between; align-items: center; }
-  .tag-pill {
-    font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 99px;
-    background: var(--amber-bg); color: var(--gold);
-  }
-  .ring-wrap {
-    margin: 14px auto; position: relative; width: 140px; height: 140px;
-    display: grid; place-items: center;
-  }
-  .ring-wrap svg { transform: rotate(-90deg); width: 140px; height: 140px; }
-  .ring-bg { fill: none; stroke: var(--bg-elev); stroke-width: 12; }
-  .ring-fg {
-    fill: none; stroke: var(--green); stroke-width: 12; stroke-linecap: round;
-    stroke-dasharray: 377; stroke-dashoffset: 56; transition: stroke-dashoffset 0.5s, stroke 0.3s;
-  }
-  .ring-score {
-    position: absolute; text-align: center;
-  }
-  .ring-score span { display: block; font-size: 34px; font-weight: 800; line-height: 1; }
-  .ring-score small { font-size: 11px; color: var(--text-muted); }
-
-  .kpi-grid {
-    display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;
-  }
-  @media (max-width: 600px) { .kpi-grid { grid-template-columns: 1fr; } }
-  .kpi-box {
-    background: var(--bg-elev); border: 1px solid var(--border);
-    border-radius: 10px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between;
-  }
-  .kpi-label { font-size: 11px; font-weight: 700; color: var(--text-muted); letter-spacing: 0.4px; text-transform: uppercase; }
-  .kpi-num { font-size: 26px; font-weight: 800; margin: 6px 0 4px; font-variant-numeric: tabular-nums; }
-  .kpi-sub { font-size: 12px; color: var(--text-muted); }
-
-  /* Action Priority Banner */
-  .priority-bar {
-    background: var(--bg-card); border: 1px solid var(--border); border-left: 4px solid var(--gold);
-    border-radius: 10px; padding: 14px 18px; margin-bottom: 26px;
-  }
-  .priority-bar h3 { font-size: 13px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; letter-spacing: 0.5px; }
-  .priority-list { display: flex; flex-wrap: wrap; gap: 10px; }
-  .priority-chip {
-    background: var(--bg-elev); border: 1px solid var(--border); border-radius: 8px;
-    padding: 7px 12px; font-size: 12.5px; display: flex; align-items: center; gap: 8px;
-  }
-
-  /* Module Sections */
-  .module-sec { margin-bottom: 28px; scroll-margin-top: 84px; }
-  .sec-head {
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
-    gap: 12px; margin-bottom: 14px;
-  }
-  .sec-kicker { font-size: 11px; font-weight: 800; color: var(--gold); letter-spacing: 1px; }
-  .sec-head h2 { font-size: 20px; font-weight: 800; }
-  .sec-head p { font-size: 13px; color: var(--text-muted); }
-  .sec-metric {
-    background: var(--bg-elev); border: 1px solid var(--border);
-    padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 600;
-  }
-  .sec-metric strong { color: var(--gold); font-size: 15px; margin-left: 6px; }
-
-  /* Forms & Tables */
-  .toolbar {
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-    gap: 10px; margin-bottom: 14px;
-  }
-  .filter-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
-  .tab-btn {
-    background: var(--bg-elev); border: 1px solid var(--border); color: var(--text-muted);
-    padding: 5px 11px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;
-  }
-  .tab-btn.active { background: var(--gold); color: #0b0e11; border-color: var(--gold); }
-
-  .inline-form {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 10px; background: var(--bg-elev); padding: 14px; border-radius: 8px;
-    border: 1px solid var(--border); margin-bottom: 14px;
-  }
-  .inline-form.hidden { display: none; }
-  input, select, textarea {
-    width: 100%; background: var(--bg-input); border: 1px solid var(--border);
-    color: var(--text-main); padding: 8px 10px; border-radius: 6px; font-size: 13px;
-    font-family: inherit;
-  }
-  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); }
-
-  .table-wrap { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  th {
-    text-align: left; padding: 11px 12px; font-size: 11px; text-transform: uppercase;
-    color: var(--text-muted); border-bottom: 1px solid var(--border); letter-spacing: 0.4px;
-  }
-  td { padding: 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
-  tr:hover td { background: rgba(240, 185, 11, 0.03); }
-  tr.pinned-row td { background: var(--red-bg); }
-
-  .badge {
-    display: inline-block; padding: 3px 8px; border-radius: 5px;
-    font-size: 11px; font-weight: 700; letter-spacing: 0.3px;
-  }
-  .badge-red { background: var(--red-bg); color: var(--red); }
-  .badge-green { background: var(--green-bg); color: var(--green); }
-  .badge-amber { background: var(--amber-bg); color: var(--amber); }
-  .badge-blue { background: var(--blue-bg); color: var(--blue); }
-
-  /* Pricing Split Layout */
-  .pricing-grid {
-    display: grid; grid-template-columns: 1fr 1.2fr; gap: 20px; align-items: start;
-  }
-  @media (max-width: 900px) { .pricing-grid { grid-template-columns: 1fr; } }
-  .input-group { margin-bottom: 12px; }
-  .input-group label { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 4px; font-weight: 600; }
-  .calc-results {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px;
-  }
-  .calc-box {
-    background: var(--bg-elev); border: 1px solid var(--border); border-radius: 8px; padding: 12px;
-  }
-  .calc-box small { font-size: 10.5px; color: var(--text-muted); font-weight: 700; display: block; }
-  .calc-box strong { font-size: 18px; font-weight: 800; color: var(--gold); }
-  .chart-box {
-    background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 12px;
-  }
-  canvas { width: 100%; height: 230px; display: block; }
-
-  /* Support Desk Split */
-  .support-grid {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 16px;
-  }
-  @media (max-width: 850px) { .support-grid { grid-template-columns: 1fr; } }
-
-  /* AI Copilot */
-  .copilot-box {
-    background: var(--bg-elev); border: 1px solid var(--border); border-radius: 10px; padding: 16px;
-  }
-  .copilot-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-  .copilot-output {
-    background: var(--bg-input); border-left: 3px solid var(--gold);
-    padding: 14px; border-radius: 6px; font-size: 13.5px; margin-bottom: 12px;
-    white-space: pre-line;
-  }
-  .copilot-input-row { display: flex; gap: 8px; }
-
-  /* Toast */
-  .toast {
-    position: fixed; bottom: 20px; right: 20px; z-index: 999;
-    background: var(--gold); color: #0b0e11; font-weight: 700; font-size: 13px;
-    padding: 10px 16px; border-radius: 8px; box-shadow: var(--shadow);
-    opacity: 0; transform: translateY(15px); pointer-events: none; transition: 0.25s;
-  }
-  .toast.show { opacity: 1; transform: translateY(0); }
-
-  footer {
-    text-align: center; padding: 20px; color: var(--text-muted);
-    font-size: 12px; border-top: 1px solid var(--border);
-  }
+:root {
+  --bg:#f4f6fb;
+  --surface:#fff;
+  --text:#172033;
+  --muted:#788397;
+  --primary:#635bff;
+  --border:#e8ebf2;
+  --green:#159b72;
+  --red:#e05260;
+  --orange:#e99a35;
+  --shadow:0 8px 28px rgba(29,42,73,.06);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#111a2b;color:#fff;padding:25px 17px;flex-shrink:0}
+.brand{font-size:23px;font-weight:800;margin:5px 10px 8px}
+.brand span{color:#8c86ff}
+.tagline{font-size:11px;color:#9da9bf;margin:0 10px 32px}
+.nav-label{font-size:10px;color:#8793a8;margin:20px 12px 10px;letter-spacing:1.4px}
+.nav{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:#aeb8ca;padding:13px 12px;border-radius:9px;text-align:left;margin-bottom:4px;font-size:13px}
+.nav:hover,.nav.active{background:#272d50;color:white}
+.nav.active{border-left:3px solid #8981ff}
+.sidebar-bottom{margin-top:35px;padding:15px 11px;border-top:1px solid #30394b;color:#9ba8bb;font-size:11px;line-height:1.7}
+.main{flex:1;min-width:0;padding:27px 34px 50px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:28px}
+.topbar h1{font-size:24px;margin:0 0 5px}
+.subtitle{font-size:12px;color:var(--muted)}
+.top-actions{display:flex;gap:9px;align-items:center}
+.btn{border:0;border-radius:8px;padding:10px 14px;font-size:12px;font-weight:700;background:var(--primary);color:#fff}
+.btn:hover{filter:brightness(.95)}
+.btn.secondary{background:#eef0ff;color:var(--primary)}
+.btn.danger{background:#fff0f1;color:var(--red)}
+.btn.small{padding:7px 10px;font-size:11px}
+.icon-btn{background:white;border:1px solid var(--border);border-radius:8px;padding:9px 12px;color:var(--text)}
+.page{display:none}
+.page.active{display:block}
+.section-title{font-size:16px;font-weight:750;margin:26px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.metric{background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:19px;box-shadow:var(--shadow)}
+.metric-top{display:flex;justify-content:space-between;align-items:center}
+.metric-icon{width:35px;height:35px;border-radius:10px;background:#f0efff;display:grid;place-items:center;font-size:17px}
+.metric-label{font-size:11px;color:var(--muted);margin-top:15px}
+.metric-value{font-size:26px;font-weight:800;margin-top:5px;letter-spacing:-.7px}
+.metric-note{font-size:10px;color:var(--muted);margin-top:7px}
+.green{color:var(--green)!important}
+.red{color:var(--red)!important}
+.orange{color:var(--orange)!important}
+.panel{background:white;border:1px solid var(--border);border-radius:13px;padding:20px;box-shadow:var(--shadow)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}
+.panel-head h3{font-size:14px;margin:0}
+.panel-head p{font-size:11px;color:var(--muted);margin:5px 0 0}
+.split{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-top:17px}
+.alert{padding:12px;border-radius:9px;background:#fff8e9;margin-bottom:9px;display:flex;justify-content:space-between;gap:10px;font-size:11px}
+.alert.red-alert{background:#fff0f1}
+.alert strong{display:block;margin-bottom:4px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap}
+th{text-align:left;padding:11px 10px;color:var(--muted);font-size:10px;font-weight:700;border-bottom:1px solid var(--border)}
+td{padding:13px 10px;font-size:11px;border-bottom:1px solid #f0f1f5}
+tr:last-child td{border-bottom:0}
+.status{display:inline-block;border-radius:20px;padding:5px 9px;font-size:10px;font-weight:700}
+.status.paid,.status.active{background:#e8f7f1;color:#12845f}
+.status.overdue,.status.urgent{background:#ffebed;color:#d34856}
+.status.pending,.status.medium{background:#fff5e5;color:#b87a22}
+.status.low{background:#f0efff;color:#635bff}
+.toolbar{display:flex;justify-content:space-between;gap:12px;margin-bottom:15px;flex-wrap:wrap}
+.toolbar input,.toolbar select{width:auto;min-width:170px}
+input,select,textarea{width:100%;border:1px solid #dfe3ed;border-radius:8px;padding:11px;background:#fff;color:var(--text);outline:none;font-size:12px}
+input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px #635bff15}
+textarea{resize:vertical;min-height:85px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.field label{display:block;font-size:11px;font-weight:700;margin-bottom:7px}
+.field.full{grid-column:1/-1}
+.form-actions{display:flex;gap:9px;justify-content:flex-end;margin-top:16px}
+.module-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.empty{text-align:center;padding:30px;color:var(--muted);font-size:12px}
+.calc-result{background:#f3f2ff;border-radius:10px;padding:17px;margin-top:15px}
+.calc-result .number{font-size:25px;font-weight:800;color:var(--primary);margin-top:5px}
+.calc-result small{color:var(--muted)}
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.result-box{background:white;padding:13px;border-radius:9px}
+.result-box strong{display:block;font-size:17px;margin-top:5px}
+.toast{position:fixed;bottom:20px;right:20px;background:#172033;color:white;padding:13px 18px;border-radius:9px;font-size:12px;box-shadow:var(--shadow);display:none;z-index:100}
+.modal-backdrop{position:fixed;inset:0;background:#10182788;display:none;align-items:center;justify-content:center;padding:15px;z-index:50}
+.modal-backdrop.show{display:flex}
+.modal{background:white;width:100%;max-width:520px;max-height:90vh;overflow:auto;border-radius:15px;padding:22px}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.modal-head h2{font-size:18px;margin:0}
+.close{border:0;background:#f0f1f5;border-radius:8px;padding:7px 11px}
+.footer{text-align:center;font-size:10px;color:#9ba4b5;margin-top:30px}
+.mobile-menu{display:none}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}.main{padding:22px}.sidebar{width:205px}}
+@media(max-width:700px){
+ .layout{display:block}
+ .sidebar{width:100%;padding:13px 15px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+ .brand{font-size:20px;margin:0}
+ .tagline,.nav-label,.sidebar-bottom{display:none}
+ .sidebar nav{display:flex;overflow-x:auto;gap:4px}
+ .nav{width:auto;white-space:nowrap;padding:9px;font-size:10px;margin:0}
+ .main{padding:19px 13px 35px}
+ .topbar h1{font-size:20px}
+ .grid{gap:9px}
+ .metric{padding:13px}
+ .metric-value{font-size:21px}
+ .split,.module-grid{grid-template-columns:1fr}
+ .form-grid{grid-template-columns:1fr}
+ .field.full{grid-column:auto}
+ .top-actions .secondary{display:none}
+}
 </style>
 </head>
 <body>
-
-  <!-- Top Live Ticker -->
-  <div class="ticker-bar">
-    <div class="ticker-items">
-      <span class="live-dot">SYSTEM LIVE</span>
-      <span>CASH RECOVERY <span class="ticker-val" id="tickCollected">৳0</span></span>
-      <span>OVERDUE EXPOSURE <span class="ticker-val danger" id="tickOverdue">৳0</span></span>
-      <span>INVENTORY VALUE <span class="ticker-val" id="tickStock">৳0</span></span>
-      <span>PIPELINE VALUE <span class="ticker-val" id="tickPipeline">৳0</span></span>
-    </div>
-    <div>BDT (৳) • LOCAL TERMINAL</div>
+<div class="layout">
+<aside class="sidebar">
+  <div>
+    <div class="brand">BizPulse<span> AI.</span></div>
+    <div class="tagline">YOUR BUSINESS COMMAND CENTER</div>
+    <div class="nav-label">WORKSPACE</div>
+    <nav>
+      <button class="nav active" data-page="dashboard">▦ Dashboard</button>
+      <button class="nav" data-page="invoices">▤ Cash Flow</button>
+      <button class="nav" data-page="inventory">▣ Inventory</button>
+      <button class="nav" data-page="pricing">◈ Pricing</button>
+      <button class="nav" data-page="leads">♙ Sales Leads</button>
+      <button class="nav" data-page="complaints">♡ Customers</button>
+    </nav>
   </div>
+  <div class="sidebar-bottom">BizPulse AI<br>Smart tools for growing businesses.<br>© 2026</div>
+</aside>
 
-  <!-- Header -->
-  <header>
-    <div class="header-inner">
-      <div class="brand">
-        <div class="brand-logo">B</div>
-        <div>
-          <h1>BizPulse PRO TERMINAL</h1>
-          <p data-i18n="subtitle">Enterprise SME Operations & Risk Analytics</p>
-        </div>
-      </div>
+<main class="main">
+<header class="topbar">
+ <div><h1 id="pageTitle">Dashboard Overview</h1><div class="subtitle" id="pageSubtitle">Your business at a glance. Make smarter decisions.</div></div>
+ <div class="top-actions">
+  <button class="icon-btn" id="languageBtn">বাংলা</button>
+  <button class="btn secondary" onclick="resetDemo()">↻ Reset Demo</button>
+ </div>
+</header>
 
-      <nav class="nav-links">
-        <a href="#overview" data-i18n="navOverview">Overview</a>
-        <a href="#cashflow" data-i18n="navCash">01. Cash Flow</a>
-        <a href="#inventory" data-i18n="navInv">02. Inventory</a>
-        <a href="#pricing" data-i18n="navPrice">03. Smart Pricing</a>
-        <a href="#sales" data-i18n="navSales">04. Sales Pipeline</a>
-        <a href="#support" data-i18n="navSupport">05. Support Desk</a>
-        <a href="#copilot" data-i18n="navAi">AI Copilot</a>
-      </nav>
+<section class="page active" id="dashboard">
+ <div class="grid">
+  <div class="metric"><div class="metric-top"><span class="metric-icon">৳</span><span class="status pending">Receivables</span></div><div class="metric-label">TOTAL UNPAID</div><div class="metric-value" id="mReceivables">৳0</div><div class="metric-note">Outstanding invoice amount</div></div>
+  <div class="metric"><div class="metric-top"><span class="metric-icon">⚠</span><span class="status overdue">Attention</span></div><div class="metric-label">OVERDUE INVOICES</div><div class="metric-value" id="mOverdue">0</div><div class="metric-note">Invoices past their due date</div></div>
+  <div class="metric"><div class="metric-top"><span class="metric-icon">▣</span><span class="status low">Inventory</span></div><div class="metric-label">LOW STOCK ITEMS</div><div class="metric-value" id="mStock">0</div><div class="metric-note">Products needing reorder</div></div>
+  <div class="metric"><div class="metric-top"><span class="metric-icon">♙</span><span class="status active">Sales</span></div><div class="metric-label">FOLLOW-UPS DUE</div><div class="metric-value" id="mFollow">0</div><div class="metric-note">Leads needing attention</div></div>
+ </div>
+ <div class="split">
+  <div class="panel">
+   <div class="panel-head"><div><h3>Recent Invoices</h3><p>Monitor your incoming cash</p></div><button class="btn secondary small" onclick="navigate('invoices')">View all</button></div>
+   <div class="table-wrap"><table><thead><tr><th>CUSTOMER</th><th>AMOUNT</th><th>DUE DATE</th><th>STATUS</th></tr></thead><tbody id="recentInvoices"></tbody></table></div>
+  </div>
+  <div class="panel">
+   <div class="panel-head"><div><h3>Smart Alerts</h3><p>Things that need your attention</p></div></div>
+   <div id="dashboardAlerts"></div>
+  </div>
+ </div>
+ <div class="section-title">Business Activity</div>
+ <div class="grid">
+  <div class="metric"><div class="metric-label">TOTAL PRODUCTS</div><div class="metric-value" id="mProducts">0</div><div class="metric-note">Tracked inventory items</div></div>
+  <div class="metric"><div class="metric-label">ACTIVE LEADS</div><div class="metric-value" id="mLeads">0</div><div class="metric-note">Leads in your pipeline</div></div>
+  <div class="metric"><div class="metric-label">OPEN COMPLAINTS</div><div class="metric-value" id="mComplaints">0</div><div class="metric-note">Customers needing a reply</div></div>
+  <div class="metric"><div class="metric-label">PAID INVOICES</div><div class="metric-value" id="mPaid">0</div><div class="metric-note">Successfully collected</div></div>
+ </div>
+</section>
 
-      <div class="controls">
-        <button class="btn" onclick="toggleLanguage()" id="langBtn">বাংলা</button>
-        <button class="btn" onclick="toggleTheme()" id="themeBtn">☀️ Light</button>
-        <button class="btn btn-primary" onclick="exportCSV()" data-i18n="btnExport">Export CSV</button>
-        <button class="btn" onclick="resetDemo()" data-i18n="btnReset">Reset Demo</button>
-      </div>
-    </div>
-  </header>
+<section class="page" id="invoices">
+ <div class="panel">
+  <div class="panel-head"><div><h3>Cash Flow Management</h3><p>Track invoices, payment deadlines, and overdue balances.</p></div><button class="btn" onclick="openForm('invoice')">+ Add Invoice</button></div>
+  <div class="grid" style="margin-bottom:18px">
+   <div class="metric"><div class="metric-label">OUTSTANDING</div><div class="metric-value" id="iOutstanding">৳0</div></div>
+   <div class="metric"><div class="metric-label">OVERDUE</div><div class="metric-value red" id="iOverdue">৳0</div></div>
+   <div class="metric"><div class="metric-label">COLLECTED</div><div class="metric-value green" id="iCollected">৳0</div></div>
+   <div class="metric"><div class="metric-label">INVOICES</div><div class="metric-value" id="iCount">0</div></div>
+  </div>
+  <div class="toolbar"><input id="invoiceSearch" placeholder="Search customer or invoice..." oninput="renderInvoices()"><select id="invoiceFilter" onchange="renderInvoices()"><option value="all">All invoices</option><option value="overdue">Overdue</option><option value="pending">Pending</option><option value="paid">Paid</option></select></div>
+  <div class="table-wrap"><table><thead><tr><th>INVOICE</th><th>CUSTOMER</th><th>AMOUNT</th><th>DUE DATE</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="invoiceRows"></tbody></table></div>
+ </div>
+</section>
 
-  <main class="container">
+<section class="page" id="inventory">
+ <div class="panel">
+  <div class="panel-head"><div><h3>Inventory Management</h3><p>Know what you have and when to reorder.</p></div><button class="btn" onclick="openForm('inventory')">+ Add Product</button></div>
+  <div class="grid" style="margin-bottom:18px">
+   <div class="metric"><div class="metric-label">PRODUCTS</div><div class="metric-value" id="sProducts">0</div></div>
+   <div class="metric"><div class="metric-label">LOW STOCK</div><div class="metric-value red" id="sLow">0</div></div>
+   <div class="metric"><div class="metric-label">TOTAL UNITS</div><div class="metric-value" id="sUnits">0</div></div>
+   <div class="metric"><div class="metric-label">STOCK VALUE</div><div class="metric-value" id="sValue">৳0</div></div>
+  </div>
+  <div class="toolbar"><input id="stockSearch" placeholder="Search products..." oninput="renderInventory()"><select id="stockFilter" onchange="renderInventory()"><option value="all">All products</option><option value="low">Reorder needed</option><option value="healthy">Healthy stock</option></select></div>
+  <div class="table-wrap"><table><thead><tr><th>PRODUCT</th><th>SKU</th><th>STOCK</th><th>REORDER LEVEL</th><th>UNIT COST</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="stockRows"></tbody></table></div>
+ </div>
+</section>
 
-    <!-- OVERVIEW & HEALTH SCORE -->
-    <section id="overview" class="overview-grid">
-      <div class="card health-card">
-        <div class="health-top">
-          <strong style="font-size:14px;" data-i18n="healthTitle">Business Health Index</strong>
-          <span class="tag-pill">100 MAX</span>
-        </div>
-        <div class="ring-wrap">
-          <svg viewBox="0 0 140 140">
-            <circle class="ring-bg" cx="70" cy="70" r="60"></circle>
-            <circle class="ring-fg" id="healthRing" cx="70" cy="70" r="60"></circle>
-          </svg>
-          <div class="ring-score">
-            <span id="healthScore">85</span>
-            <small id="healthStatus">Optimal</small>
-          </div>
-        </div>
-        <p style="font-size:12px; color:var(--text-muted); text-align:center;" data-i18n="healthDesc">
-          Real-time composite score weighted by overdue bills, stockouts, due follow-ups & urgent complaints.
-        </p>
-      </div>
+<section class="page" id="pricing">
+ <div class="module-grid">
+  <div class="panel">
+   <div class="panel-head"><div><h3>Smart Pricing Calculator</h3><p>Find a price that covers your costs and target margin.</p></div></div>
+   <div class="form-grid">
+    <div class="field full"><label>Product name</label><input id="pName" placeholder="e.g. Premium T-shirt"></div>
+    <div class="field"><label>Unit production cost (৳)</label><input id="pCost" type="number" min="0" value="300"></div>
+    <div class="field"><label>Other cost per unit (৳)</label><input id="pExtra" type="number" min="0" value="50"></div>
+    <div class="field"><label>Monthly fixed costs (৳)</label><input id="pFixed" type="number" min="0" value="10000"></div>
+    <div class="field"><label>Expected monthly sales (units)</label><input id="pUnits" type="number" min="1" value="100"></div>
+    <div class="field full"><label>Target profit margin (%)</label><input id="pMargin" type="number" min="0" max="99" value="30"></div>
+   </div>
+   <button class="btn" style="width:100%;margin-top:17px" onclick="calculatePrice()">Calculate Price</button>
+  </div>
+  <div class="panel">
+   <div class="panel-head"><div><h3>Pricing Results</h3><p>Your recommended business pricing.</p></div></div>
+   <div class="calc-result"><small>RECOMMENDED SELLING PRICE</small><div class="number" id="priceResult">৳0.00</div><small id="priceNote">Enter your costs to calculate.</small></div>
+   <div class="result-grid">
+    <div class="result-box"><small>Break-even units</small><strong id="breakUnits">—</strong></div>
+    <div class="result-box"><small>Break-even price</small><strong id="breakPrice">—</strong></div>
+    <div class="result-box"><small>Cost per unit</small><strong id="totalCost">—</strong></div>
+    <div class="result-box"><small>Profit per unit</small><strong id="unitProfit">—</strong></div>
+   </div>
+   <p class="subtitle" style="line-height:1.7;margin-top:16px">Break-even units = monthly fixed costs ÷ (selling price − variable cost per unit). This is an estimate based on your inputs.</p>
+  </div>
+ </div>
+</section>
 
-      <div class="card">
-        <div class="kpi-grid">
-          <div class="kpi-box">
-            <div class="kpi-label" data-i18n="kpi1Label">Collected Revenue (Settled)</div>
-            <div class="kpi-num" style="color:var(--green);" id="kpiCollected">৳0</div>
-            <div class="kpi-sub" id="kpiCollectedSub">0 cleared customer invoices</div>
-          </div>
-          <div class="kpi-box">
-            <div class="kpi-label" data-i18n="kpi2Label">Overdue Receivables (Risk)</div>
-            <div class="kpi-num" style="color:var(--red);" id="kpiOverdue">৳0</div>
-            <div class="kpi-sub" id="kpiOverdueSub">0 overdue accounts</div>
-          </div>
-          <div class="kpi-box">
-            <div class="kpi-label" data-i18n="kpi3Label">Low Stock Alerts (Reorder)</div>
-            <div class="kpi-num" style="color:var(--amber);" id="kpiLowStock">0</div>
-            <div class="kpi-sub" id="kpiLowStockSub">SKUs at or below threshold</div>
-          </div>
-          <div class="kpi-box">
-            <div class="kpi-label" data-i18n="kpi4Label">Follow-Ups Due (Action)</div>
-            <div class="kpi-num" style="color:var(--blue);" id="kpiFollowups">0</div>
-            <div class="kpi-sub" id="kpiFollowupsSub">Scheduled today or past due</div>
-          </div>
-        </div>
-      </div>
-    </section>
+<section class="page" id="leads">
+ <div class="panel">
+  <div class="panel-head"><div><h3>Sales Lead Tracker</h3><p>Never forget a potential customer or sales follow-up.</p></div><button class="btn" onclick="openForm('lead')">+ Add Lead</button></div>
+  <div class="grid" style="margin-bottom:18px">
+   <div class="metric"><div class="metric-label">TOTAL LEADS</div><div class="metric-value" id="lTotal">0</div></div>
+   <div class="metric"><div class="metric-label">FOLLOW-UPS DUE</div><div class="metric-value red" id="lDue">0</div></div>
+   <div class="metric"><div class="metric-label">CONVERTED</div><div class="metric-value green" id="lConverted">0</div></div>
+   <div class="metric"><div class="metric-label">PIPELINE VALUE</div><div class="metric-value" id="lValue">৳0</div></div>
+  </div>
+  <div class="toolbar"><input id="leadSearch" placeholder="Search leads..." oninput="renderLeads()"><select id="leadFilter" onchange="renderLeads()"><option value="all">All leads</option><option value="due">Follow-up due</option><option value="open">Open</option><option value="converted">Converted</option></select></div>
+  <div class="table-wrap"><table><thead><tr><th>NAME</th><th>CONTACT</th><th>INTEREST</th><th>VALUE</th><th>FOLLOW-UP</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="leadRows"></tbody></table></div>
+ </div>
+</section>
 
-    <!-- REAL-TIME ACTION FEED -->
-    <div class="priority-bar">
-      <h3 data-i18n="priorityTitle">⚡ Real-Time Risk & Action Monitor</h3>
-      <div class="priority-list" id="priorityFeed"></div>
-    </div>
+<section class="page" id="complaints">
+ <div class="panel">
+  <div class="panel-head"><div><h3>Customer Care Desk</h3><p>Track complaints and prepare helpful customer replies.</p></div><button class="btn" onclick="openForm('complaint')">+ Add Complaint</button></div>
+  <div class="grid" style="margin-bottom:18px">
+   <div class="metric"><div class="metric-label">TOTAL COMPLAINTS</div><div class="metric-value" id="cTotal">0</div></div>
+   <div class="metric"><div class="metric-label">OPEN</div><div class="metric-value red" id="cOpen">0</div></div>
+   <div class="metric"><div class="metric-label">RESOLVED</div><div class="metric-value green" id="cResolved">0</div></div>
+   <div class="metric"><div class="metric-label">URGENT</div><div class="metric-value orange" id="cUrgent">0</div></div>
+  </div>
+  <div class="toolbar"><input id="complaintSearch" placeholder="Search complaints..." oninput="renderComplaints()"><select id="complaintFilter" onchange="renderComplaints()"><option value="all">All complaints</option><option value="open">Open</option><option value="urgent">Urgent</option><option value="resolved">Resolved</option></select></div>
+  <div class="table-wrap"><table><thead><tr><th>CUSTOMER</th><th>ISSUE</th><th>PRIORITY</th><th>DATE</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="complaintRows"></tbody></table></div>
+ </div>
+ <div class="panel" style="margin-top:17px">
+  <div class="panel-head"><div><h3>Reply Assistant</h3><p>Generate an editable, professional response to a complaint.</p></div></div>
+  <div class="form-grid">
+   <div class="field"><label>Customer name</label><input id="replyName" placeholder="Customer name"></div>
+   <div class="field"><label>Complaint type</label><select id="replyType"><option>Delayed delivery</option><option>Product quality</option><option>Wrong product</option><option>Refund request</option><option>Other issue</option></select></div>
+   <div class="field full"><label>Complaint details</label><textarea id="replyIssue" placeholder="Describe the customer's issue..."></textarea></div>
+  </div>
+  <button class="btn" style="margin-top:12px" onclick="generateReply()">Generate reply</button>
+  <div class="field" style="margin-top:16px"><label>Editable response draft</label><textarea id="replyOutput" placeholder="Your suggested reply will appear here..."></textarea></div>
+  <button class="btn secondary small" onclick="copyReply()">Copy reply</button>
+ </div>
+</section>
 
-    <!-- 01. CASH FLOW -->
-    <section id="cashflow" class="module-sec card">
-      <div class="sec-head">
-        <div>
-          <div class="sec-kicker">01 / CASH FLOW</div>
-          <h2 data-i18n="m1Title">Accounts Receivable & Overdue Ledger</h2>
-          <p data-i18n="m1Desc">Unpaid invoices past their due date are automatically flagged as OVERDUE for immediate collection.</p>
-        </div>
-        <div class="sec-metric">
-          <span data-i18n="m1TotalLabel">TOTAL UNPAID EXPOSURE</span>
-          <strong id="m1UnpaidTotal">৳0</strong>
-        </div>
-      </div>
+<div class="footer">BizPulse AI · Smart Business Management · Demo data stays in this browser.</div>
+</main>
+</div>
 
-      <div class="toolbar">
-        <div class="filter-tabs" id="invFilters">
-          <button class="tab-btn active" onclick="setInvFilter('all', this)">All Invoices</button>
-          <button class="tab-btn" onclick="setInvFilter('overdue', this)">Overdue Only</button>
-          <button class="tab-btn" onclick="setInvFilter('unpaid', this)">Unpaid</button>
-          <button class="tab-btn" onclick="setInvFilter('paid', this)">Settled (Paid)</button>
-        </div>
-        <button class="btn btn-primary" onclick="toggleForm('invForm')">+ Record Invoice</button>
-      </div>
-
-      <form id="invForm" class="inline-form hidden" onsubmit="addInvoice(event)">
-        <input type="text" id="invClient" placeholder="Client / Shop Name" required />
-        <input type="date" id="invDate" required />
-        <input type="number" id="invAmount" placeholder="Amount (BDT)" min="1" required />
-        <select id="invStatus">
-          <option value="Unpaid">Unpaid</option>
-          <option value="Paid">Paid</option>
-        </select>
-        <button type="submit" class="btn btn-primary">Save Invoice</button>
-      </form>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Client Account</th>
-              <th>Due Date</th>
-              <th>Amount (BDT)</th>
-              <th>Ledger Status</th>
-              <th>Settlement Action</th>
-            </tr>
-          </thead>
-          <tbody id="invTableBody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- 02. INVENTORY -->
-    <section id="inventory" class="module-sec card">
-      <div class="sec-head">
-        <div>
-          <div class="sec-kicker">02 / INVENTORY</div>
-          <h2 data-i18n="m2Title">Live Stock & Reorder Threshold Engine</h2>
-          <p data-i18n="m2Desc">Monitors SKU stock levels in real time and triggers reorder alerts before stockouts occur.</p>
-        </div>
-        <div class="sec-metric">
-          <span data-i18n="m2TotalLabel">TOTAL STOCK VALUATION</span>
-          <strong id="m2StockTotal">৳0</strong>
-        </div>
-      </div>
-
-      <div class="toolbar">
-        <div style="font-size:12px; color:var(--text-muted);">Simulate daily sales (-1) or supplier restocks (+10) directly below.</div>
-        <button class="btn btn-primary" onclick="toggleForm('skuForm')">+ Add SKU</button>
-      </div>
-
-      <form id="skuForm" class="inline-form hidden" onsubmit="addSku(event)">
-        <input type="text" id="skuName" placeholder="Product / SKU Name" required />
-        <input type="number" id="skuQty" placeholder="Current Stock" min="0" required />
-        <input type="number" id="skuMin" placeholder="Reorder Level" min="1" required />
-        <input type="number" id="skuPrice" placeholder="Unit Price (৳)" min="1" required />
-        <button type="submit" class="btn btn-primary">Add Product</button>
-      </form>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Product / SKU</th>
-              <th>In Stock</th>
-              <th>Reorder Level</th>
-              <th>Unit Price</th>
-              <th>Stock Health</th>
-              <th>Order Execution</th>
-            </tr>
-          </thead>
-          <tbody id="skuTableBody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- 03. SMART PRICING & BREAK-EVEN -->
-    <section id="pricing" class="module-sec card">
-      <div class="sec-head">
-        <div>
-          <div class="sec-kicker">03 / UNIT ECONOMICS</div>
-          <h2 data-i18n="m3Title">Smart Pricing & Break-Even Terminal</h2>
-          <p data-i18n="m3Desc">Models unit variable cost, monthly fixed overhead, target margin, and exact zero-loss break-even volume.</p>
-        </div>
-        <div class="sec-metric" id="pricingBadgeWrap">
-          <span>PROFITABILITY STATUS</span>
-          <strong id="pricingVerdict" style="color:var(--green);">PROFITABLE</strong>
-        </div>
-      </div>
-
-      <div class="pricing-grid">
-        <div>
-          <div class="input-group">
-            <label>Variable Cost / Unit (৳)</label>
-            <input type="number" id="pVarCost" value="120" min="1" oninput="calcPricing()" />
-          </div>
-          <div class="input-group">
-            <label>Target Gross Margin (%)</label>
-            <input type="number" id="pMargin" value="30" min="1" max="90" oninput="calcPricing()" />
-          </div>
-          <div class="input-group">
-            <label>Monthly Fixed Overhead (৳ Rent, Salary, Utilities)</label>
-            <input type="number" id="pFixedCost" value="15000" min="0" oninput="calcPricing()" />
-          </div>
-          <div class="input-group">
-            <label>Projected Monthly Volume (Units)</label>
-            <input type="number" id="pVolume" value="400" min="1" oninput="calcPricing()" />
-          </div>
-        </div>
-
-        <div>
-          <div class="calc-results">
-            <div class="calc-box">
-              <small>OPTIMAL SELL PRICE</small>
-              <strong id="resSellPrice">৳0</strong>
-            </div>
-            <div class="calc-box">
-              <small>BREAK-EVEN POINT</small>
-              <strong id="resBreakEven">0 units</strong>
-            </div>
-            <div class="calc-box">
-              <small>EST. NET PROFIT</small>
-              <strong id="resNetProfit">৳0</strong>
-            </div>
-          </div>
-
-          <div class="chart-box">
-            <div style="display:flex; justify-content:space-between; font-size:11px; margin-bottom:6px; color:var(--text-muted);">
-              <strong>BREAK-EVEN CURVE (REVENUE VS TOTAL COST)</strong>
-              <span><span style="color:#0ecb81;">●</span> Sales &nbsp; <span style="color:#f6465d;">●</span> Total Cost</span>
-            </div>
-            <canvas id="beCanvas" width="540" height="230"></canvas>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 04. SALES PIPELINE -->
-    <section id="sales" class="module-sec card">
-      <div class="sec-head">
-        <div>
-          <div class="sec-kicker">04 / SALES PIPELINE</div>
-          <h2 data-i18n="m4Title">Lead & Follow-Up Execution Desk</h2>
-          <p data-i18n="m4Desc">Tracks prospective deals and flags overdue follow-ups so high-intent buyers never slip away.</p>
-        </div>
-        <div class="sec-metric">
-          <span data-i18n="m4TotalLabel">ACTIVE PIPELINE VALUE</span>
-          <strong id="m4PipeTotal">৳0</strong>
-        </div>
-      </div>
-
-      <div class="toolbar">
-        <div style="font-size:12px; color:var(--text-muted);">Leads scheduled today or earlier automatically show an urgent follow-up alert.</div>
-        <button class="btn btn-primary" onclick="toggleForm('leadForm')">+ Add Lead</button>
-      </div>
-
-      <form id="leadForm" class="inline-form hidden" onsubmit="addLead(event)">
-        <input type="text" id="leadName" placeholder="Prospect Name" required />
-        <input type="text" id="leadPhone" placeholder="Phone / WhatsApp" required />
-        <input type="text" id="leadNeed" placeholder="Product Inquiry" required />
-        <input type="number" id="leadVal" placeholder="Est. Value (৳)" min="1" required />
-        <input type="date" id="leadDate" required />
-        <button type="submit" class="btn btn-primary">Save Lead</button>
-      </form>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Prospect</th>
-              <th>Contact</th>
-              <th>Inquiry</th>
-              <th>Est. Value</th>
-              <th>Follow-Up Date</th>
-              <th>Stage</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-          <tbody id="leadTableBody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- 05. CUSTOMER SUPPORT SLA -->
-    <section id="support" class="module-sec card">
-      <div class="sec-head">
-        <div>
-          <div class="sec-kicker">05 / SUPPORT SLA</div>
-          <h2 data-i18n="m5Title">Bilingual Sentiment Triage & Reply Generator</h2>
-          <p data-i18n="m5Desc">Automatically detects urgent complaints in English & Bangla, pins high-priority tickets, and drafts responses.</p>
-        </div>
-        <div class="sec-metric">
-          <span>OPEN COMPLAINTS</span>
-          <strong id="m5UrgentCount" style="color:var(--red);">0</strong>
-        </div>
-      </div>
-
-      <div class="support-grid">
-        <div>
-          <div class="input-group">
-            <label>Customer Name</label>
-            <input type="text" id="supName" placeholder="e.g., Tanvir Hasan" />
-          </div>
-          <div class="input-group">
-            <label>Incoming Message (English or Bangla)</label>
-            <textarea id="supMsg" rows="3" placeholder="e.g., আমার পার্সেলটা ভাঙ্গা এসেছে, দ্রুত রিফান্ড চাই!"></textarea>
-          </div>
-          <button class="btn btn-primary" onclick="analyzeTicket()">Analyze & Route Ticket</button>
-        </div>
-
-        <div style="background:var(--bg-elev); border:1px solid var(--border); border-radius:10px; padding:14px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-            <strong style="font-size:12px; color:var(--gold);">AI RESPONSE DRAFT (EDITABLE)</strong>
-            <button class="btn btn-sm" onclick="copyDraft()">Copy Response</button>
-          </div>
-          <textarea id="aiReplyDraft" rows="5" placeholder="Click 'Draft Reply' on any ticket below or analyze a new message..."></textarea>
-        </div>
-      </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Customer</th>
-              <th>Incoming Message</th>
-              <th>Classification</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-          <tbody id="supTableBody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- AI COPILOT -->
-    <section id="copilot" class="module-sec card">
-      <div class="sec-head">
-        <div>
-          <div class="sec-kicker">AI COPILOT</div>
-          <h2>BizPulse Intelligence Assistant</h2>
-          <p>Query your live operational ledger for instant risk summaries and daily action priorities.</p>
-        </div>
-      </div>
-
-      <div class="copilot-box">
-        <div class="copilot-chips">
-          <button class="btn btn-sm" onclick="askCopilot('priority')">🔥 Top Priority Today</button>
-          <button class="btn btn-sm" onclick="askCopilot('overdue')">💸 Overdue Exposure</button>
-          <button class="btn btn-sm" onclick="askCopilot('stock')">📦 Reorder Alerts</button>
-          <button class="btn btn-sm" onclick="askCopilot('summary')">📊 Executive Summary</button>
-        </div>
-        <div class="copilot-output" id="copilotOutput">
-          <strong>BizPulse Intelligence Ready:</strong> Select a quick command above or ask any question about your receivables, inventory, leads, or open complaints.
-        </div>
-        <div class="copilot-input-row">
-          <input type="text" id="copilotQuery" placeholder="Ask e.g. 'Which customer owes the most?' or 'What needs restocking?'" onkeydown="if(event.key==='Enter') handleCustomCopilot()" />
-          <button class="btn btn-primary" onclick="handleCustomCopilot()">Execute</button>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer>
-    BizPulse Pro • Built for Presidency University Programming Club Hackathon Week 1 • Zero-Backend LocalStorage Engine
-  </footer>
-
-  <div class="toast" id="toast">Action Completed</div>
+<div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this)closeModal()">
+ <div class="modal">
+  <div class="modal-head"><h2 id="modalTitle">Add record</h2><button class="close" onclick="closeModal()">✕</button></div>
+  <form id="recordForm" onsubmit="saveRecord(event)">
+   <div id="formFields" class="form-grid"></div>
+   <div class="form-actions"><button type="button" class="btn secondary" onclick="closeModal()">Cancel</button><button class="btn" type="submit">Save record</button></div>
+  </form>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
 
 <script>
-  // Helper for relative dates so demo data ALWAYS has realistic Overdue, Today & Upcoming items
-  function offsetDate(days) {
-    const d = new Date();
-    d.setDate(d.getDate() + days);
-    return d.toISOString().split("T")[0];
-  }
-  const TODAY = offsetDate(0);
-
-  const DEFAULT_DATA = {
-    invoices: [
-      { id: 1, client: "Rahman Super Store", due: offsetDate(-6), amount: 28500, status: "Unpaid" },
-      { id: 2, client: "Dhaka Metro Traders", due: offsetDate(-2), amount: 16200, status: "Unpaid" },
-      { id: 3, client: "Greenline Mart", due: offsetDate(4), amount: 19000, status: "Unpaid" },
-      { id: 4, client: "Uttara Daily Needs", due: offsetDate(-10), amount: 42000, status: "Paid" },
-      { id: 5, client: "Gulshan Fresh Point", due: offsetDate(-4), amount: 31500, status: "Paid" }
-    ],
-    inventory: [
-      { id: 1, name: "Premium Basmati Rice (5kg)", qty: 6, min: 15, price: 850 },
-      { id: 2, name: "Cold-Pressed Mustard Oil (1L)", qty: 42, min: 20, price: 320 },
-      { id: 3, name: "Organic Honey Jar (500g)", qty: 4, min: 10, price: 650 },
-      { id: 4, name: "Sylhet Black Tea Pack (400g)", qty: 28, min: 12, price: 240 }
-    ],
-    leads: [
-      { id: 1, name: "Nayeem Enterprise", phone: "01711-234567", need: "Bulk 50x Rice Sacks", val: 42500, followUp: offsetDate(-1), status: "Follow-Up Needed" },
-      { id: 2, name: "Sadia Catering", phone: "01819-876543", need: "Monthly Cooking Oil Supply", val: 25600, followUp: TODAY, status: "Follow-Up Needed" },
-      { id: 3, name: "Banani Cafe Hub", phone: "01912-554433", need: "Tea & Honey Wholesale", val: 18000, followUp: offsetDate(3), status: "Contacted" }
-    ],
-    tickets: [
-      { id: 1, customer: "Farhana Akter", msg: "Order #409 পার্সেলটা ভাঙ্গা এসেছে এবং তেল লিক করছে! দ্রুত সমাধান চাই।", isComplaint: true, status: "Open" },
-      { id: 2, customer: "Kamrul Islam", msg: "Delivery was 2 days late and wrong quantity arrived.", isComplaint: true, status: "Open" },
-      { id: 3, customer: "Rafiul Karim", msg: "Do you offer corporate discounts on 100+ units?", isComplaint: false, status: "Resolved" }
-    ]
-  };
-
-  let state = JSON.parse(localStorage.getItem("bizpulse_pro_v2")) || structuredClone(DEFAULT_DATA);
-  let invFilter = "all";
-  let lang = "en";
-
-  function saveState() {
-    localStorage.setItem("bizpulse_pro_v2", JSON.stringify(state));
-  }
-
-  function formatBDT(num) {
-    return "৳" + Number(num || 0).toLocaleString("en-IN");
-  }
-
-  function showToast(msg) {
-    const t = document.getElementById("toast");
-    t.textContent = msg;
-    t.classList.add("show");
-    setTimeout(() => t.classList.remove("show"), 2400);
-  }
-
-  function toggleForm(id) {
-    document.getElementById(id).classList.toggle("hidden");
-  }
-
-  // ---------------- 01. CASH FLOW ----------------
-  function isOverdue(inv) {
-    return inv.status !== "Paid" && inv.due < TODAY;
-  }
-
-  function daysDiff(dateStr) {
-    const ms = new Date(TODAY) - new Date(dateStr);
-    return Math.floor(ms / (1000 * 60 * 60 * 24));
-  }
-
-  function setInvFilter(filter, btn) {
-    invFilter = filter;
-    document.querySelectorAll("#invFilters .tab-btn").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    renderInvoices();
-  }
-
-  function addInvoice(e) {
-    e.preventDefault();
-    state.invoices.unshift({
-      id: Date.now(),
-      client: document.getElementById("invClient").value.trim(),
-      due: document.getElementById("invDate").value,
-      amount: Number(document.getElementById("invAmount").value),
-      status: document.getElementById("invStatus").value
-    });
-    e.target.reset();
-    toggleForm("invForm");
-    saveState();
-    renderAll();
-    showToast("Invoice recorded in ledger");
-  }
-
-  function markInvoicePaid(id) {
-    const item = state.invoices.find(i => i.id === id);
-    if (item) {
-      item.status = "Paid";
-      saveState();
-      renderAll();
-      showToast(`Settled invoice for ${item.client}`);
-    }
-  }
-
-  function renderInvoices() {
-    const tbody = document.getElementById("invTableBody");
-    const filtered = state.invoices.filter(inv => {
-      if (invFilter === "overdue") return isOverdue(inv);
-      if (invFilter === "unpaid") return inv.status !== "Paid";
-      if (invFilter === "paid") return inv.status === "Paid";
-      return true;
-    });
-
-    tbody.innerHTML = filtered.map(inv => {
-      const overdue = isOverdue(inv);
-      let badge = `<span class="badge badge-amber">UNPAID</span>`;
-      if (inv.status === "Paid") badge = `<span class="badge badge-green">PAID</span>`;
-      else if (overdue) badge = `<span class="badge badge-red">OVERDUE (${daysDiff(inv.due)}d)</span>`;
-
-      const action = inv.status !== "Paid"
-        ? `<button class="btn btn-sm btn-green" onclick="markInvoicePaid(${inv.id})">✓ Mark Paid</button>`
-        : `<span style="color:var(--text-muted); font-size:12px;">Cleared</span>`;
-
-      return `
-        <tr>
-          <td><strong>${inv.client}</strong></td>
-          <td>${inv.due}</td>
-          <td><strong>${formatBDT(inv.amount)}</strong></td>
-          <td>${badge}</td>
-          <td>${action}</td>
-        </tr>
-      `;
-    }).join("") || `<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">No invoices match this filter.</td></tr>`;
-  }
-
-  // ---------------- 02. INVENTORY ----------------
-  function addSku(e) {
-    e.preventDefault();
-    state.inventory.unshift({
-      id: Date.now(),
-      name: document.getElementById("skuName").value.trim(),
-      qty: Number(document.getElementById("skuQty").value),
-      min: Number(document.getElementById("skuMin").value),
-      price: Number(document.getElementById("skuPrice").value)
-    });
-    e.target.reset();
-    toggleForm("skuForm");
-    saveState();
-    renderAll();
-    showToast("New SKU added to inventory");
-  }
-
-  function adjustStock(id, delta) {
-    const item = state.inventory.find(s => s.id === id);
-    if (item) {
-      item.qty = Math.max(0, item.qty + delta);
-      saveState();
-      renderAll();
-      showToast(delta < 0 ? `Recorded 1 sale of ${item.name}` : `Restocked +${delta} units of ${item.name}`);
-    }
-  }
-
-  function renderInventory() {
-    const tbody = document.getElementById("skuTableBody");
-    tbody.innerHTML = state.inventory.map(sku => {
-      const low = sku.qty <= sku.min;
-      const health = low
-        ? `<span class="badge badge-red">REORDER NOW</span>`
-        : `<span class="badge badge-green">HEALTHY</span>`;
-
-      return `
-        <tr>
-          <td><strong>${sku.name}</strong></td>
-          <td><strong style="color:${low ? 'var(--red)' : 'var(--text-main)'}">${sku.qty} units</strong></td>
-          <td>${sku.min} units</td>
-          <td>${formatBDT(sku.price)}</td>
-          <td>${health}</td>
-          <td style="display:flex; gap:6px;">
-            <button class="btn btn-sm" onclick="adjustStock(${sku.id}, -1)">-1 Sell</button>
-            <button class="btn btn-sm btn-green" onclick="adjustStock(${sku.id}, 10)">+10 Restock</button>
-          </td>
-        </tr>
-      `;
-    }).join("");
-  }
-
-  // ---------------- 03. SMART PRICING & BREAK-EVEN ----------------
-  function calcPricing() {
-    const varCost = Math.max(1, Number(document.getElementById("pVarCost").value) || 0);
-    const margin = Math.min(95, Math.max(1, Number(document.getElementById("pMargin").value) || 0));
-    const fixedCost = Math.max(0, Number(document.getElementById("pFixedCost").value) || 0);
-    const volume = Math.max(1, Number(document.getElementById("pVolume").value) || 0);
-
-    const sellPrice = varCost / (1 - margin / 100);
-    const unitContrib = sellPrice - varCost;
-    const breakEvenUnits = Math.ceil(fixedCost / unitContrib);
-    const netProfit = (volume * unitContrib) - fixedCost;
-
-    document.getElementById("resSellPrice").textContent = formatBDT(Math.round(sellPrice));
-    document.getElementById("resBreakEven").textContent = `${breakEvenUnits.toLocaleString()} units`;
-
-    const profitEl = document.getElementById("resNetProfit");
-    profitEl.textContent = (netProfit >= 0 ? "+" : "-") + formatBDT(Math.abs(Math.round(netProfit)));
-    profitEl.style.color = netProfit >= 0 ? "var(--green)" : "var(--red)";
-
-    const verdictEl = document.getElementById("pricingVerdict");
-    if (netProfit >= 0) {
-      verdictEl.textContent = `PROFITABLE (+${volume - breakEvenUnits} units above BEP)`;
-      verdictEl.style.color = "var(--green)";
-    } else {
-      verdictEl.textContent = `LOSS ALERT (Need ${breakEvenUnits - volume} more units)`;
-      verdictEl.style.color = "var(--red)";
-    }
-
-    drawBreakEvenChart(varCost, sellPrice, fixedCost, breakEvenUnits, volume);
-  }
-
-  function drawBreakEvenChart(varCost, sellPrice, fixedCost, beUnits, projVol) {
-    const canvas = document.getElementById("beCanvas");
-    const ctx = canvas.getContext("2d");
-    const W = canvas.width;
-    const H = canvas.height;
-    ctx.clearRect(0, 0, W, H);
-
-    const maxUnits = Math.max(beUnits * 1.6, projVol * 1.25, 50);
-    const maxMoney = Math.max(maxUnits * sellPrice, fixedCost + maxUnits * varCost, 1000);
-
-    const padL = 52, padR = 20, padT = 18, padB = 30;
-    const plotW = W - padL - padR;
-    const plotH = H - padT - padB;
-
-    const toX = u => padL + (u / maxUnits) * plotW;
-    const toY = m => padT + plotH - (m / maxMoney) * plotH;
-
-    // Grid lines
-    ctx.strokeStyle = "rgba(132, 142, 156, 0.2)";
-    ctx.lineWidth = 1;
-    for (let i = 0; i <= 4; i++) {
-      const y = padT + (plotH / 4) * i;
-      ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
-    }
-
-    // Total Cost Line
-    ctx.strokeStyle = "#f6465d";
-    ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    ctx.moveTo(toX(0), toY(fixedCost));
-    ctx.lineTo(toX(maxUnits), toY(fixedCost + maxUnits * varCost));
-    ctx.stroke();
-
-    // Revenue Line
-    ctx.strokeStyle = "#0ecb81";
-    ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    ctx.moveTo(toX(0), toY(0));
-    ctx.lineTo(toX(maxUnits), toY(maxUnits * sellPrice));
-    ctx.stroke();
-
-    // Break-Even Intersection Dot
-    const beX = toX(beUnits);
-    const beY = toY(beUnits * sellPrice);
-    ctx.fillStyle = "#f0b90b";
-    ctx.beginPath();
-    ctx.arc(beX, beY, 6, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Labels
-    ctx.fillStyle = "#848e9c";
-    ctx.font = "11px sans-serif";
-    ctx.fillText("৳0", 12, padT + plotH);
-    ctx.fillText("৳" + Math.round(maxMoney / 1000) + "k", 8, padT + 10);
-    ctx.fillText("0 u", padL, H - 10);
-    ctx.fillText(Math.round(maxUnits) + " u", W - 55, H - 10);
-
-    ctx.fillStyle = "#f0b90b";
-    ctx.font = "bold 11px sans-serif";
-    ctx.fillText(`BEP: ${beUnits}u`, Math.min(beX + 8, W - 75), Math.max(beY - 8, 20));
-  }
-
-  // ---------------- 04. SALES PIPELINE ----------------
-  function addLead(e) {
-    e.preventDefault();
-    state.leads.unshift({
-      id: Date.now(),
-      name: document.getElementById("leadName").value.trim(),
-      phone: document.getElementById("leadPhone").value.trim(),
-      need: document.getElementById("leadNeed").value.trim(),
-      val: Number(document.getElementById("leadVal").value),
-      followUp: document.getElementById("leadDate").value,
-      status: "Follow-Up Needed"
-    });
-    e.target.reset();
-    toggleForm("leadForm");
-    saveState();
-    renderAll();
-    showToast("New sales lead added");
-  }
-
-  function contactLead(id) {
-    const lead = state.leads.find(l => l.id === id);
-    if (lead) {
-      lead.status = "Contacted";
-      saveState();
-      renderAll();
-      showToast(`Follow-up logged for ${lead.name}`);
-    }
-  }
-
-  function renderLeads() {
-    const tbody = document.getElementById("leadTableBody");
-    tbody.innerHTML = state.leads.map(lead => {
-      const due = lead.status !== "Contacted" && lead.followUp <= TODAY;
-      const badge = due
-        ? `<span class="badge badge-red">FOLLOW-UP DUE</span>`
-        : lead.status === "Contacted"
-          ? `<span class="badge badge-green">CONTACTED</span>`
-          : `<span class="badge badge-blue">SCHEDULED</span>`;
-
-      const action = lead.status !== "Contacted"
-        ? `<button class="btn btn-sm btn-green" onclick="contactLead(${lead.id})">✓ Mark Contacted</button>`
-        : `<span style="color:var(--text-muted); font-size:12px;">Done</span>`;
-
-      return `
-        <tr>
-          <td><strong>${lead.name}</strong></td>
-          <td>${lead.phone}</td>
-          <td>${lead.need}</td>
-          <td><strong>${formatBDT(lead.val)}</strong></td>
-          <td>${lead.followUp}</td>
-          <td>${badge}</td>
-          <td>${action}</td>
-        </tr>
-      `;
-    }).join("");
-  }
-
-  // ---------------- 05. SUPPORT SLA ----------------
-  const COMPLAINT_KEYWORDS = [
-    "late", "broken", "damaged", "refund", "bad", "worst", "wrong", "missing", "delay", "angry", "complaint", "leak",
-    "ভাঙ্গা", "নষ্ট", "দেরি", "রিফান্ড", "খারাপ", "ভুল", "অভিযোগ", "লিক", "পাইনি"
-  ];
-
-  function detectComplaint(text) {
-    const lower = text.toLowerCase();
-    return COMPLAINT_KEYWORDS.some(k => lower.includes(k));
-  }
-
-  function generateReplyText(customer, msg, isComplaint) {
-    const isBangla = /[\u0980-\u09FF]/.test(msg);
-    if (isComplaint) {
-      return isBangla
-        ? `প্রিয় ${customer},\nআপনার অসুবিধার জন্য আমরা আন্তরিকভাবে দুঃখিত। আপনার অভিযোগটি আমাদের অগ্রাধিকার তালিকায় যুক্ত করা হয়েছে এবং আমাদের সাপোর্ট টিম আগামী ২ ঘণ্টার মধ্যে আপনার সাথে যোগাযোগ করে সমাধান নিশ্চিত করবে।\n\nধন্যবাদান্তে,\nBizPulse কাস্টমার কেয়ার`
-        : `Dear ${customer},\nWe sincerely apologize for the inconvenience caused. Your issue has been escalated to our priority resolution desk, and a specialist will contact you within 2 hours to arrange a replacement or refund.\n\nBest regards,\nBizPulse Support Team`;
-    }
-    return isBangla
-      ? `প্রিয় ${customer},\nআমাদের সাথে যোগাযোগ করার জন্য ধন্যবাদ। আপনার প্রশ্নের বিস্তারিত তথ্যসহ আমাদের প্রতিনিধি শীঘ্রই আপনার সাথে যোগাযোগ করবেন।\n\nধন্যবাদান্তে,\nBizPulse টিম`
-      : `Dear ${customer},\nThank you for reaching out to us! Our sales representative has received your inquiry and will share full details with you shortly.\n\nBest regards,\nBizPulse Team`;
-  }
-
-  function analyzeTicket() {
-    const name = document.getElementById("supName").value.trim() || "Valued Customer";
-    const msg = document.getElementById("supMsg").value.trim();
-    if (!msg) return showToast("Please enter a customer message first");
-
-    const isComplaint = detectComplaint(msg);
-    state.tickets.unshift({
-      id: Date.now(),
-      customer: name,
-      msg,
-      isComplaint,
-      status: isComplaint ? "Open" : "Resolved"
-    });
-
-    document.getElementById("aiReplyDraft").value = generateReplyText(name, msg, isComplaint);
-    document.getElementById("supName").value = "";
-    document.getElementById("supMsg").value = "";
-    saveState();
-    renderAll();
-    showToast(isComplaint ? "Urgent Complaint Pinned!" : "Inquiry Logged");
-  }
-
-  function draftForTicket(id) {
-    const t = state.tickets.find(x => x.id === id);
-    if (t) {
-      document.getElementById("aiReplyDraft").value = generateReplyText(t.customer, t.msg, t.isComplaint);
-      showToast(`AI Reply generated for ${t.customer}`);
-    }
-  }
-
-  function resolveTicket(id) {
-    const t = state.tickets.find(x => x.id === id);
-    if (t) {
-      t.status = "Resolved";
-      saveState();
-      renderAll();
-      showToast(`Ticket resolved for ${t.customer}`);
-    }
-  }
-
-  function copyDraft() {
-    const box = document.getElementById("aiReplyDraft");
-    if (!box.value) return;
-    navigator.clipboard.writeText(box.value);
-    showToast("Reply copied to clipboard!");
-  }
-
-  function renderTickets() {
-    const sorted = [...state.tickets].sort((a, b) => (b.isComplaint && b.status === "Open") - (a.isComplaint && a.status === "Open"));
-    const tbody = document.getElementById("supTableBody");
-
-    tbody.innerHTML = sorted.map(t => {
-      const urgent = t.isComplaint && t.status === "Open";
-      const badge = urgent
-        ? `<span class="badge badge-red">URGENT COMPLAINT</span>`
-        : t.isComplaint
-          ? `<span class="badge badge-green">RESOLVED</span>`
-          : `<span class="badge badge-blue">GENERAL INQUIRY</span>`;
-
-      return `
-        <tr class="${urgent ? 'pinned-row' : ''}">
-          <td><strong>${t.customer}</strong></td>
-          <td>${t.msg}</td>
-          <td>${badge}</td>
-          <td style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button class="btn btn-sm btn-primary" onclick="draftForTicket(${t.id})">✨ Draft Reply</button>
-            ${urgent ? `<button class="btn btn-sm btn-green" onclick="resolveTicket(${t.id})">✓ Resolve</button>` : ""}
-          </td>
-        </tr>
-      `;
-    }).join("");
-  }
-
-  // ---------------- KPIs, HEALTH SCORE & PRIORITY MONITOR ----------------
-  function renderMetricsAndHealth() {
-    const paidInvs = state.invoices.filter(i => i.status === "Paid");
-    const unpaidInvs = state.invoices.filter(i => i.status !== "Paid");
-    const overdueInvs = state.invoices.filter(isOverdue);
-
-    const collectedSum = paidInvs.reduce((s, i) => s + i.amount, 0);
-    const unpaidSum = unpaidInvs.reduce((s, i) => s + i.amount, 0);
-    const overdueSum = overdueInvs.reduce((s, i) => s + i.amount, 0);
-
-    const lowSkus = state.inventory.filter(s => s.qty <= s.min);
-    const stockVal = state.inventory.reduce((s, i) => s + (i.qty * i.price), 0);
-
-    const dueLeads = state.leads.filter(l => l.status !== "Contacted" && l.followUp <= TODAY);
-    const pipeVal = state.leads.reduce((s, l) => s + l.val, 0);
-
-    const openComplaints = state.tickets.filter(t => t.isComplaint && t.status === "Open");
-
-    // Top Ticker
-    document.getElementById("tickCollected").textContent = formatBDT(collectedSum);
-    document.getElementById("tickOverdue").textContent = formatBDT(overdueSum);
-    document.getElementById("tickStock").textContent = formatBDT(stockVal);
-    document.getElementById("tickPipeline").textContent = formatBDT(pipeVal);
-
-    // KPI Cards
-    document.getElementById("kpiCollected").textContent = formatBDT(collectedSum);
-    document.getElementById("kpiCollectedSub").textContent = `${paidInvs.length} cleared customer invoices`;
-
-    document.getElementById("kpiOverdue").textContent = formatBDT(overdueSum);
-    document.getElementById("kpiOverdueSub").textContent = `${overdueInvs.length} overdue accounts`;
-
-    document.getElementById("kpiLowStock").textContent = lowSkus.length;
-    document.getElementById("kpiLowStockSub").textContent = `${lowSkus.length} SKUs at or below threshold`;
-
-    document.getElementById("kpiFollowups").textContent = dueLeads.length;
-    document.getElementById("kpiFollowupsSub").textContent = `${dueLeads.length} scheduled today or past due`;
-
-    // Section Header Metrics
-    document.getElementById("m1UnpaidTotal").textContent = formatBDT(unpaidSum);
-    document.getElementById("m2StockTotal").textContent = formatBDT(stockVal);
-    document.getElementById("m4PipeTotal").textContent = formatBDT(pipeVal);
-    document.getElementById("m5UrgentCount").textContent = openComplaints.length;
-
-    // Health Score (100 - weighted penalties)
-    let score = 100 - (overdueInvs.length * 10) - (lowSkus.length * 8) - (dueLeads.length * 6) - (openComplaints.length * 9);
-    score = Math.max(15, Math.min(100, score));
-
-    document.getElementById("healthScore").textContent = score;
-    const ring = document.getElementById("healthRing");
-    ring.style.strokeDashoffset = 377 - (377 * score) / 100;
-
-    const statusEl = document.getElementById("healthStatus");
-    if (score >= 80) {
-      ring.style.stroke = "var(--green)";
-      statusEl.textContent = "Optimal";
-    } else if (score >= 55) {
-      ring.style.stroke = "var(--gold)";
-      statusEl.textContent = "Needs Attention";
-    } else {
-      ring.style.stroke = "var(--red)";
-      statusEl.textContent = "Critical Risk";
-    }
-
-    // Priority Action Feed
-    const actions = [];
-    if (overdueInvs.length) actions.push(`💸 Collect <strong>${formatBDT(overdueSum)}</strong> from ${overdueInvs.length} overdue client(s)`);
-    if (lowSkus.length) actions.push(`📦 Reorder <strong>${lowSkus.map(s => s.name).join(", ")}</strong>`);
-    if (dueLeads.length) actions.push(`📞 Follow up with <strong>${dueLeads.map(l => l.name).join(", ")}</strong>`);
-    if (openComplaints.length) actions.push(`🚨 Reply to <strong>${openComplaints.length} urgent complaint(s)</strong>`);
-
-    document.getElementById("priorityFeed").innerHTML = actions.length
-      ? actions.map(a => `<div class="priority-chip">${a}</div>`).join("")
-      : `<div class="priority-chip" style="color:var(--green);">✅ All systems nominal! Zero overdue risks or pending alerts.</div>`;
-  }
-
-  // ---------------- AI COPILOT ----------------
-  function askCopilot(type) {
-    const overdueInvs = state.invoices.filter(isOverdue);
-    const lowSkus = state.inventory.filter(s => s.qty <= s.min);
-    const dueLeads = state.leads.filter(l => l.status !== "Contacted" && l.followUp <= TODAY);
-    const openComplaints = state.tickets.filter(t => t.isComplaint && t.status === "Open");
-
-    let reply = "";
-    if (type === "overdue") {
-      reply = overdueInvs.length
-        ? `💸 OVERDUE RECEIVABLES REPORT:\nYou have ${overdueInvs.length} overdue invoice(s) totaling ${formatBDT(overdueInvs.reduce((s,i)=>s+i.amount,0))}.\n` +
-          overdueInvs.map(i => `• ${i.client}: ${formatBDT(i.amount)} (${daysDiff(i.due)} days overdue)`).join("\n")
-        : "✅ Great news! You currently have zero overdue invoices.";
-    } else if (type === "stock") {
-      reply = lowSkus.length
+const $=id=>document.getElementById(id);
+const today=()=>new Date().toISOString().slice(0,10);
+const dateOffset=n=>{let d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+const money=n=>'৳'+Number(n||0).toLocaleString('en-BD',{maximumFractionDigits:2});
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+
+const demo={
+ invoices:[
+ {id:'INV-1001',customer:'Rahim Enterprise',amount:18500,due:dateOffset(-8),status:'pending'},
+ {id:'INV-1002',customer:'Nadia Fashion',amount:12000,due:dateOffset(5),status:'pending'},
+ {id:'INV-1003',customer:'Green Mart',amount:8500,due:dateOffset(-3),status:'pending'},
+ {id:'INV-1004',customer:'Urban Store',amount:22000,due:dateOffset(-10),status:'paid'}
+ ],
+ inventory:[
+ {id:'PR-101',name:'Premium T-shirt',sku:'TS-001',stock:8,reorder:15,cost:280},
+ {id:'PR-102',name:'Cotton Shirt',sku:'SH-002',stock:45,reorder:10,cost:420},
+ {id:'PR-103',name:'Canvas Bag',sku:'BG-003',stock:5,reorder:12,cost:150},
+ {id:'PR-104',name:'Sports Cap',sku:'CP-004',stock:30,reorder:8,cost:120}
+ ],
+ leads:[
+ {id:uid(),name:'Ayesha Rahman',contact:'01700000001',interest:'Wholesale order',value:45000,follow:dateOffset(-1),status:'open'},
+ {id:uid(),name:'Karim Traders',contact:'01700000002',interest:'Retail partnership',value:25000,follow:dateOffset(2),status:'open'},
+ {id:uid(),name:'Sadia Ahmed',contact:'01700000003',interest:'Bulk purchase',value:18000,follow:dateOffset(-3),status:'open'},
+ {id:uid(),name:'City Shop',contact:'01700000004',interest:'Monthly supply',value:30000,follow:dateOffset(0),status:'converted'}
+ ],
+ complaints:[
+ {id:uid(),customer:'Tanvir Hasan',issue:'Order arrived later than expected',priority:'urgent',date:dateOffset(-1),status:'open'},
+ {id:uid(),customer:'Mim Akter',issue:'Received incorrect product size',priority:'medium',date:dateOffset(-2),status:'open'},
+ {id:uid(),customer:'Rafiq Store',issue:'Product packaging damaged',priority:'low',date:dateOffset(-4),status:'resolved'}
+ ]
+};
+
+let data;
+try{
+ const saved=localStorage.getItem('bizpulse-data');
+ data=saved?JSON.parse(saved):JSON.parse(JSON.stringify(demo));
+ if(!data.invoices||!data.inventory||!data.leads||!data.complaints)throw Error('Invalid data');
+}catch(e){data=JSON.parse(JSON.stringify(demo))}
+
+let currentPage='dashboard',editing=null,language='en';
+const titles={
+ dashboard:['Dashboard Overview','Your business at a glance. Make smarter decisions.'],
+ invoices:['Cash Flow Management','Keep track of payments and outstanding cash.'],
+ inventory:['Inventory Management','Monitor products and prevent stock shortages.'],
+ pricing:['Smart Pricing','Calculate profitable selling prices.'],
+ leads:['Sales Lead Tracker','Organize leads and schedule follow-ups.'],
+ complaints:['Customer Care Desk','Manage customer feedback and prepare replies.']
+};
+
+function persist(){localStorage.setItem('bizpulse-data',JSON.stringify(data));}
+function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2500);}
+function navigate(page){
+ currentPage=page;
+ document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===page));
+ document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page===page));
+ $('pageTitle').textContent=titles[page][0];
+ $('pageSubtitle').textContent=titles[page][1];
+ renderAll();
+}
+document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.page)));
+
+function invoiceStatus(x){return x.status==='paid'?'paid':x.due<today()?'overdue':'pending'}
+function isDue(x){return x.status!=='converted'&&x.follow<=today()}
+function rowEmpty(n){return `<tr><td colspan="${n}"><div class="empty">No records found. Add your first record to get started.</div></td></tr>`}
+function actions(type,id){return `<button class="btn secondary small" onclick="editRecord('${type}','${id}')">Edit</button> <button class="btn danger small" onclick="deleteRecord('${type}','${id}')">Delete</button>`}
+
+function renderDashboard(){
+ const unpaid=data.invoices.filter(x=>x.status!=='paid');
+ const overdue=unpaid.filter(x=>invoiceStatus(x)==='overdue');
+ const low=data.inventory.filter(x=>Number(x.stock)<=Number(x.reorder));
+ const due=data.leads.filter(isDue);
+ $('mReceivables').textContent=money(unpaid.reduce((a,x)=>a+Number(x.amount),0));
+ $('mOverdue').textContent=overdue.length;
+ $('mStock').textContent=low.length;
+ $('mFollow').textContent=due.length;
+ $('mProducts').textContent=data.inventory.length;
+ $('mLeads').textContent=data.leads.filter(x=>x.status!=='converted').length;
+ $('mComplaints').textContent=data.complaints.filter(x=>x.status!=='resolved').length;
+ $('mPaid').textContent=data.invoices.filter(x=>x.status==='paid').length;
+ $('recentInvoices').innerHTML=data.invoices.slice(-4).reverse().map(x=>`<tr><td>${esc(x.customer)}</td><td>${money(x.amount)}</td><td>${x.due}</td><td><span class="status ${invoiceStatus(x)}">${invoiceStatus(x)}</span></td></tr>`).join('')||rowEmpty(4);
+ let alerts=[];
+ overdue.forEach(x=>alerts.push(`<div class="alert red-alert"><div><strong>Overdue payment</strong>${esc(x.customer)} · ${money(x.amount)}</div><span>!</span></div>`));
+ low.forEach(x=>alerts.push(`<div class="alert"><div><strong>Reorder stock</strong>${esc(x.name)} · ${x.stock} units remaining</div><span>!</span></div>`));
+ due.forEach(x=>alerts.push(`<div class="alert"><div><strong>Follow-up due</strong>${esc(x.name)} · ${x.follow}</div><span>→</span></div>`));
+ data.complaints.filter(x=>x.status!=='resolved').forEach(x=>alerts.push(`<div class="alert red-alert"><div><strong>Customer complaint</strong>${esc(x.customer)} · ${esc(x.issue)}</div><span>!</span></div>`));
+ $('dashboardAlerts').innerHTML=alerts.slice(0,6).join('')||'<div class="empty">All clear! No urgent alerts.</div>';
+}
+function renderInvoices(){
+ let q=$('invoiceSearch').value.toLowerCase(),f=$('invoiceFilter').value;
+ let list=data.invoices.filter(x=>(x.customer+' '+x.id).toLowerCase().includes(q)&&(f==='all'||invoiceStatus(x)===f));
+ $('invoiceRows').innerHTML=list.map(x=>`<tr><td>${esc(x.id)}</td><td>${esc(x.customer)}</td><td>${money(x.amount)}</td><td>${x.due}</td><td><span class="status ${invoiceStatus(x)}">${invoiceStatus(x)}</span></td><td>${actions('invoice',x.id)} ${x.status!=='paid'?`<button class="btn small" onclick="markPaid('${x.id}')">Mark paid</button>`:''}</td></tr>`).join('')||rowEmpty(6);
+ let unpaid=data.invoices.filter(x=>x.status!=='paid');
+ $('iOutstanding').textContent=money(unpaid.reduce((a,x)=>a+Number(x.amount),0));
+ $('iOverdue').textContent=money(unpaid.filter(x=>invoiceStatus(x)==='overdue').reduce((a,x)=>a+Number(x.amount),0));
+ $('iCollected').textContent=money(data.invoices.filter(x=>x.status==='paid').reduce((a,x)=>a+Number(x.amount),0));
+ $('iCount').textContent=data.invoices.length;
+}
+function markPaid(id){let x=data.invoices.find(x=>x.id===id);if(x){x.status='paid';persist();renderAll();toast('Invoice marked as paid.');}}
+function renderInventory(){
+ let q=$('stockSearch').value.toLowerCase(),f=$('stockFilter').value;
+ let list=data.inventory.filter(x=>(x.name+' '+x.sku).toLowerCase().includes(q)&&(f==='all'||(f==='low'?x.stock<=x.reorder:x.stock>x.reorder)));
+ $('stockRows').innerHTML=list.map(x=>`<tr><td><strong>${esc(x.name)}</strong></td><td>${esc(x.sku)}</td><td>${x.stock}</td><td>${x.reorder}</td><td>${money(x.cost)}</td><td><span class="status ${x.stock<=x.reorder?'overdue':'active'}">${x.stock<=x.reorder?'Reorder needed':'Healthy'}</span></td><td>${actions('inventory',x.id)} <button class="btn small secondary" onclick="adjustStock('${x.id}')">+5 Stock</button></td></tr>`).join('')||rowEmpty(7);
+ $('sProducts').textContent=data.inventory.length;
+ $('sLow').textContent=data.inventory.filter(x=>x.stock<=x.reorder).length;
+ $('sUnits').textContent=data.inventory.reduce((a,x)=>a+Number(x.stock),0);
+ $('sValue').textContent=money(data.inventory.reduce((a,x)=>a+x.stock*x.cost,0));
+}
+function adjustStock(id){let x=data.inventory.find(x=>x.id===id);if(x){x.stock=Number(x.stock)+5;persist();renderAll();toast('Five units added to stock.');}}
+function renderLeads(){
+ let q=$('leadSearch').value.toLowerCase(),f=$('leadFilter').value;
+ let list=data.leads.filter(x=>(x.name+' '+x.interest+' '+x.contact).toLowerCase().includes(q)&&(f==='all'||(f==='due'?isDue(x):f==='converted'?x.status==='converted':x.status!=='converted')));
+ $('leadRows').innerHTML=list.map(x=>`<tr><td><strong>${esc(x.name)}</strong></td><td>${esc(x.contact)}</td><td>${esc(x.interest)}</td><td>${money(x.value)}</td><td>${x.follow}${isDue(x)?' <span class="status overdue">Due</span>':''}</td><td><span class="status ${x.status==='converted'?'paid':'pending'}">${x.status}</span></td><td>${actions('lead',x.id)} ${x.status!=='converted'?`<button class="btn small" onclick="convertLead('${x.id}')">Convert</button>`:''}</td></tr>`).join('')||rowEmpty(7);
+ $('lTotal').textContent=data.leads.length;
+ $('lDue').textContent=data.leads.filter(isDue).length;
+ $('lConverted').textContent=data.leads.filter(x=>x.status==='converted').length;
+ $('lValue').textContent=money(data.leads.filter(x=>x.status!=='converted').reduce((a,x)=>a+Number(x.value),0));
+}
+function convertLead(id){let x=data.leads.find(x=>x.id===id);if(x){x.status='converted';persist();renderAll();toast('Lead marked as converted.');}}
+function renderComplaints(){
+ let q=$('complaintSearch').value.toLowerCase(),f=$('complaintFilter').value;
+ let list=data.complaints.filter(x=>(x.customer+' '+x.issue).toLowerCase().includes(q)&&(f==='all'||(f==='open'?x.status==='open':f==='urgent'?x.priority==='urgent':x.status==='resolved')));
+ $('complaintRows').innerHTML=list.map(x=>`<tr><td><strong>${esc(x.customer)}</strong></td><td>${esc(x.issue)}</td><td><span class="status ${x.priority}">${x.priority}</span></td><td>${x.date}</td><td><span class="status ${x.status==='resolved'?'paid':'pending'}">${x.status}</span></td><td>${actions('complaint',x.id)} ${x.status!=='resolved'?`<button class="btn small" onclick="resolveComplaint('${x.id}')">Resolve</button>`:''} <button class="btn small secondary" onclick="useComplaint('${x.id}')">Draft reply</button></td></tr>`).join('')||rowEmpty(6);
+ $('cTotal').textContent=data.complaints.length;
+ $('cOpen').textContent=data.complaints.filter(x=>x.status==='open').length;
+ $('cResolved').textContent=data.complaints.filter(x=>x.status==='resolved').length;
+ $('cUrgent').textContent=data.complaints.filter(x=>x.priority==='urgent'&&x.status==='open').length;
+}
+function resolveComplaint(id){let x=data.complaints.find(x=>x.id===id);if(x){x.status='resolved';persist();renderAll();toast('Complaint resolved.');}}
+function useComplaint(id){let x=data.complaints.find(x=>x.id===id);if(!x)return;$('replyName').value=x.customer;$('replyIssue').value=x.issue;navigate('complaints');generateReply();$('replyOutput').focus();}
+
+const schemas={
+ invoice:{title:'Invoice',fields:[['id','Invoice ID','text'],['customer','Customer name','text'],['amount','Amount (৳)','number'],['due','Due date','date'],['status','Payment status','select',['pending','paid']] ]},
+ inventory:{title:'Product',fields:[['id','Product ID','text'],['name','Product name','text'],['sku','SKU','text'],['stock','Current stock','number'],['reorder','Reorder level','number'],['cost','Unit cost (৳)','number']]},
+ lead:{title:'Sales Lead',fields:[['name','Lead name','text'],['contact','Contact','text'],['interest','Product / Interest','text'],['value','Estimated value (৳)','number'],['follow','Follow-up date','date'],['status','Status','select',['open','converted']]]},
+ complaint:{title:'Customer Complaint',fields:[['customer','Customer name','text'],['issue','Complaint details','textarea'],['priority','Priority','select',['low','medium','urgent']],['date','Complaint date','date'],['status','Status','select',['open','resolved']]]}
+};
+function openForm(type,id=null){
+ editing=id?{type,id}:null;
+ let s=schemas[type],record=id?data[type==='invoice'?'invoices':type==='inventory'?'inventory':type==='lead'?'leads':'complaints'].find(x=>x.id===id):{};
+ $('modalTitle').textContent=(id?'Edit ':'Add ')+s.title;
+ $('formFields').innerHTML=s.fields.map(([key,label,kind,options])=>{
+ let val=record[key]??(key==='due'||key==='follow'||key==='date'?today():key==='status'?'pending':key==='priority'?'medium':'');
+ let control=kind==='select'?`<select name="${key}">${options.map(v=>`<option ${v===val?'selected':''}>${v}</option>`).join('')}</select>`:kind==='textarea'?`<textarea name="${key}" required>${esc(val)}</textarea>`:`<input name="${key}" type="${kind}" value="${esc(val)}" ${key==='id'?'placeholder="Auto-generated if blank"':''} ${key==='amount'||key==='stock'||key==='reorder'||key==='cost'||key==='value'?'min="0"':''} required>`;
+ return `<div class="field ${kind==='textarea'?'full':''}"><label>${label}</label>${control}</div>`;
+ }).join('');
+ $('modalBackdrop').classList.add('show');
+ $('formFields').dataset.type=type;
+}
+function closeModal(){$('modalBackdrop').classList.remove('show');}
+function saveRecord(e){
+ e.preventDefault();
+ let type=$('formFields').dataset.type,form=new FormData(e.target),obj=Object.fromEntries(form.entries());
+ let collection=type==='invoice'?'invoices':type==='inventory'?'inventory':type==='lead'?'leads':'complaints';
+ if(type==='invoice'&&!obj.id)obj.id='INV-'+Math.floor(1000+Math.random()*9000);
+ if(type==='inventory'&&!obj.id)obj.id='PR-'+uid().slice(0,5);
+ if(type==='lead'||type==='complaint')obj.id=editing?.id||uid();
+ if(!editing&&data[collection].some(x=>x.id===obj.id)){toast('This ID already exists.');return;}
+ ['amount','stock','reorder','cost','value'].forEach(k=>{if(obj[k]!==undefined)obj[k]=Number(obj[k]);});
+ if(editing){let i=data[collection].findIndex(x=>x.id===editing.id);data[collection][i]={...data[collection][i],...obj,id:editing.id};}
+ else data[collection].push(obj);
+ persist();closeModal();renderAll();toast(editing?'Record updated.':'Record added successfully.');editing=null;
+}
+function editRecord(type,id){openForm(type,id);}
+function deleteRecord(type,id){
+ if(!confirm('Are you sure you want to delete this record?'))return;
+ let c=type==='invoice'?'invoices':type==='inventory'?'inventory':type==='lead'?'leads':'complaints';
+ data[c]=data[c].filter(x=>x.id!==id);persist();renderAll();toast('Record deleted.');
+}
+function calculatePrice(){
+ let cost=Number($('pCost').value),extra=Number($('pExtra').value),fixed=Number($('pFixed').value),units=Number($('pUnits').value),margin=Number($('pMargin').value);
+ if([cost,extra,fixed,units,margin].some(x=>!Number.isFinite(x))||cost<0||extra<0||fixed<0||units<=0||margin<0||margin>=100){toast('Please enter valid non-negative costs, positive units, and margin below 100%.');return;}
+ let variable=cost+extra,full=variable+fixed/units,price=full/(1-margin/100),profit=price-variable,breakUnits=price>variable?Math.ceil(fixed/(price-variable)):Infinity;
+ $('priceResult').textContent=money(price);
+ $('priceNote').textContent=($('pName').value||'Your product')+' · Target margin '+margin+'%';
+ $('breakUnits').textContent=Number.isFinite(breakUnits)?breakUnits+' units':'Not achievable';
+ $('breakPrice').textContent=money(full);
+ $('totalCost').textContent=money(full);
+ $('unitProfit').textContent=money(price-full);
+}
+function generateReply(){
+ let name=$('replyName').value.trim()||'Valued Customer';
+ let type=$('replyType').value,issue=$('replyIssue').value.trim();
+ if(!issue){toast('Please describe the customer issue first.');return;}
+ $('replyOutput').value=`Dear ${name},\n\nThank you for bringing this ${type.toLowerCase()} issue to our attention. We sincerely apologize for the inconvenience.\n\nWe understand your concern regarding: "${issue}". Our team will review this matter and work towards a suitable solution as soon as possible.\n\nWe appreciate your patience and the opportunity to make things right. Please contact our support team if you need any further assistance.\n\nBest regards,\nCustomer Support Team`;
+ toast('Reply draft generated. Please review before sending.');
+}
+async function copyReply(){
+ let text=$('replyOutput').value;if(!text){toast('There is no reply to copy.');return;}
+ try{await navigator.clipboard.writeText(text);toast('Reply copied.');}
+ catch(e){$('replyOutput').select();document.execCommand('copy');toast('Reply copied.');}
+}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function renderAll(){renderDashboard();renderInvoices();renderInventory();renderLeads();renderComplaints();}
+function resetDemo(){
+ if(!confirm('Reset all saved data and restore the sample demo records?'))return;
+ data=JSON.parse(JSON.stringify(demo));persist();renderAll();toast('Demo data restored.');
+}
+$('languageBtn').addEventListener('click',()=>{
+ language=language==='en'?'bn':'en';
+ $('languageBtn').textContent=language==='en'?'বাংলা':'English';
+ toast(language==='bn'?'বাংলা মোড নির্বাচন করা হয়েছে।':'English mode selected.');
+});
+renderAll();
+calculatePrice();
+</script>
+</body>
+</html>
