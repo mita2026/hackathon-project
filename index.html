@@ -1,351 +1,390 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BizPulse AI | SME Business Command Center</title>
-  <style>
-    :root {
-      --bg: #f4f7fb;
-      --surface: #ffffff;
-      --surface-alt: #f8fafc;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --success: #16a34a;
-      --success-bg: #dcfce7;
-      --warning: #d97706;
-      --warning-bg: #fef3c7;
-      --danger: #dc2626;
-      --danger-bg: #fee2e2;
-      --shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
-      --radius: 12px;
-    }
-
-    [data-theme="dark"] {
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface-alt: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: #1e293b;
-      --primary: #3b82f6;
-      --primary-hover: #60a5fa;
-      --success: #22c55e;
-      --success-bg: rgba(34, 197, 94, 0.15);
-      --warning: #f59e0b;
-      --warning-bg: rgba(245, 158, 11, 0.15);
-      --danger: #ef4444;
-      --danger-bg: rgba(239, 68, 68, 0.15);
-      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      transition: background 0.2s, color 0.2s;
-    }
-
-    /* Topbar */
-    header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      padding: 12px 24px;
-    }
-    .nav-wrap {
-      max-width: 1280px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 1.15rem;
-    }
-    .logo-badge {
-      background: var(--primary);
-      color: #fff;
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-    }
-    .nav-links {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .nav-links a {
-      text-decoration: none;
-      color: var(--muted);
-      font-size: 0.88rem;
-      font-weight: 600;
-      padding: 6px 10px;
-      border-radius: 6px;
-    }
-    .nav-links a:hover { background: var(--surface-alt); color: var(--text); }
-    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; }
-
-    /* Buttons */
-    button, .btn {
-      cursor: pointer;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 7px 12px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      transition: all 0.15s;
-    }
-    button:hover { background: var(--surface-alt); }
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-sm { padding: 4px 9px; font-size: 0.78rem; }
-    .btn-danger { color: var(--danger); border-color: var(--danger-bg); }
-
-    /* Layout */
-    main { max-width: 1280px; margin: 24px auto; padding: 0 20px 60px; }
-    .hero {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px 24px;
-      margin-bottom: 20px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-    }
-    .hero h1 { font-size: 1.55rem; margin-bottom: 4px; }
-    .hero p { color: var(--muted); font-size: 0.95rem; }
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: var(--success-bg);
-      color: var(--success);
-    }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); }
-
-    /* KPI Cards */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      box-shadow: var(--shadow);
-    }
-    .kpi-label { font-size: 0.82rem; color: var(--muted); font-weight: 600; text-transform: uppercase; }
-    .kpi-value { font-size: 1.75rem; font-weight: 800; margin: 6px 0 4px; }
-    .kpi-sub { font-size: 0.82rem; color: var(--muted); }
-
-    /* Priority Alerts Grid */
-    .alert-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px;
-      margin-bottom: 28px;
-    }
-    .alert-box {
-      border-left: 4px solid var(--primary);
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      border-right: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 16px;
-      border-radius: 8px;
-    }
-    .alert-box.danger { border-left-color: var(--danger); }
-    .alert-box.warning { border-left-color: var(--warning); }
-    .alert-box.success { border-left-color: var(--success); }
-    .alert-box h4 { font-size: 0.88rem; margin-bottom: 4px; }
-    .alert-box p { font-size: 0.85rem; color: var(--muted); }
-
-    /* Sections */
-    section { margin-top: 32px; scroll-margin-top: 80px; }
-    .section-tag {
-      font-size: 0.75rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      color: var(--primary);
-      text-transform: uppercase;
-    }
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-    .section-header h2 { font-size: 1.3rem; }
-    .section-desc { font-size: 0.88rem; color: var(--muted); }
-
-    /* Tables */
-    .table-wrap {
-      overflow-x: auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-    }
-    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); }
-    th { background: var(--surface-alt); color: var(--muted); font-weight: 700; font-size: 0.78rem; text-transform: uppercase; }
-    tr:last-child td { border-bottom: none; }
-    tr.row-highlight { background: rgba(220, 38, 38, 0.04); }
-
-    /* Badges */
-    .badge {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 700;
-    }
-    .badge-danger { background: var(--danger-bg); color: var(--danger); }
-    .badge-warning { background: var(--warning-bg); color: var(--warning); }
-    .badge-success { background: var(--success-bg); color: var(--success); }
-    .badge-neutral { background: var(--surface-alt); color: var(--muted); border: 1px solid var(--border); }
-
-    /* Forms & Inputs */
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 4px; color: var(--muted); }
-    input, select, textarea {
-      width: 100%;
-      padding: 8px 11px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--surface-alt);
-      color: var(--text);
-      font-size: 0.9rem;
-    }
-    input:focus, select:focus, textarea:focus {
-      outline: 2px solid var(--primary);
-      border-color: transparent;
-    }
-
-    /* Pricing Visual Bar */
-    .pricing-layout {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 20px;
-    }
-    @media (max-width: 820px) { .pricing-layout { grid-template-columns: 1fr; } }
-    .result-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin: 14px 0;
-    }
-    .mini-stat {
-      background: var(--surface-alt);
-      padding: 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-    }
-    .mini-stat span { font-size: 0.75rem; color: var(--muted); display: block; }
-    .mini-stat strong { font-size: 1.15rem; }
-    .bar-track {
-      height: 18px;
-      background: var(--danger-bg);
-      border-radius: 999px;
-      overflow: hidden;
-      display: flex;
-      margin: 8px 0;
-    }
-    .bar-fill {
-      background: var(--success);
-      height: 100%;
-      transition: width 0.3s;
-    }
-    .formula-note {
-      font-size: 0.78rem;
-      color: var(--muted);
-      background: var(--surface-alt);
-      padding: 10px;
-      border-radius: 8px;
-      margin-top: 10px;
-    }
-
-    /* Chips & Advisor */
-    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
-    .chip {
-      font-size: 0.78rem;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      cursor: pointer;
-    }
-    .chip:hover { border-color: var(--primary); color: var(--primary); }
-    .chat-box {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 14px;
-      min-height: 90px;
-      margin-bottom: 12px;
-      font-size: 0.9rem;
-      white-space: pre-line;
-    }
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: var(--text);
-      color: var(--surface);
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s;
-      z-index: 999;
-    }
-    .toast.show { opacity: 1; }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BizPulse AI | SME Command Center</title>
+<style>
+  :root {
+    --bg: #0b0e11; --card: #161a1e; --elev: #1e2329; --border: #2b3139;
+    --text: #eaecef; --muted: #848e9c; --gold: #f0b90b;
+    --green: #0ecb81; --red: #f6465d; --blue: #3b82f6;
+  }
+  body.light {
+    --bg: #f4f6f9; --card: #ffffff; --elev: #f1f5f9; --border: #cbd5e1;
+    --text: #0f172a; --muted: #64748b; --gold: #d97706;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+  header { position: sticky; top: 0; z-index: 50; background: var(--card); border-bottom: 1px solid var(--border); padding: 12px 20px; }
+  .wrap { max-width: 1280px; margin: 0 auto; }
+  .nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+  .brand { font-weight: 800; font-size: 18px; color: var(--gold); }
+  .links a { color: var(--muted); text-decoration: none; margin: 0 8px; font-size: 13px; font-weight: 600; }
+  .links a:hover { color: var(--gold); }
+  .btn { background: var(--elev); color: var(--text); border: 1px solid var(--border); padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; }
+  .btn-gold { background: var(--gold); color: #0b0e11; border-color: var(--gold); }
+  .btn-green { background: rgba(14,203,129,0.15); color: var(--green); border: none; }
+  .btn-sm { padding: 4px 8px; font-size: 11px; }
+  main { padding: 20px; display: grid; gap: 22px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px; }
+  .kpi-val { font-size: 24px; font-weight: 800; margin-top: 4px; }
+  .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+  .sec-head h2 { font-size: 17px; }
+  .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-bottom: 12px; }
+  input, select, textarea { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 8px; border-radius: 6px; font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-size: 11px; text-transform: uppercase; }
+  .badge { padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; }
+  .b-red { background: rgba(246,70,93,0.16); color: var(--red); }
+  .b-green { background: rgba(14,203,129,0.16); color: var(--green); }
+  .b-amber { background: rgba(240,185,11,0.16); color: var(--gold); }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  canvas { width: 100%; height: 210px; background: var(--bg); border-radius: 8px; border: 1px solid var(--border); }
+  .ai-box { background: var(--elev); padding: 12px; border-radius: 8px; border-left: 3px solid var(--gold); white-space: pre-line; font-size: 13px; margin: 10px 0; }
+</style>
 </head>
 <body>
-
 <header>
-  <div class="nav-wrap">
+  <div class="wrap nav">
+    <div class="brand">⚡ BizPulse AI <small style="color:var(--muted);font-size:11px;">SME Terminal</small></div>
+    <div class="links">
+      <a href="#cf" data-i18n="m1">1. Cash Flow</a>
+      <a href="#inv" data-i18n="m2">2. Inventory</a>
+      <a href="#pr" data-i18n="m3">3. Pricing</a>
+      <a href="#sl" data-i18n="m4">4. Leads</a>
+      <a href="#sp" data-i18n="m5">5. Support</a>
+      <a href="#ai">AI Copilot</a>
+    </div>
+    <div style="display:flex;gap:6px;">
+      <button class="btn" onclick="toggleLang()" id="langBtn">বাংলা</button>
+      <button class="btn" onclick="document.body.classList.toggle('light')">☀/🌙</button>
+      <button class="btn btn-gold" onclick="exportCSV()">Export CSV</button>
+      <button class="btn" onclick="resetDemo()">Reset</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- KPI OVERVIEW -->
+  <section class="kpis">
+    <div class="card"><small style="color:var(--muted)">BUSINESS HEALTH</small><div class="kpi-val" id="kHealth" style="color:var(--gold)">80/100</div></div>
+    <div class="card"><small style="color:var(--muted)">COLLECTED CASH</small><div class="kpi-val" id="kPaid" style="color:var(--green)">৳0</div></div>
+    <div class="card"><small style="color:var(--muted)">OVERDUE OWED</small><div class="kpi-val" id="kOverdue" style="color:var(--red)">৳0</div></div>
+    <div class="card"><small style="color:var(--muted)">REORDER ALERTS</small><div class="kpi-val" id="kLow" style="color:var(--gold)">0</div></div>
+    <div class="card"><small style="color:var(--muted)">FOLLOW-UPS DUE</small><div class="kpi-val" id="kLeads" style="color:var(--blue)">0</div></div>
+  </section>
+
+  <!-- 1. CASH FLOW -->
+  <section id="cf" class="card">
+    <div class="sec-head">
+      <h2 data-i18n="h1">1. Cash Flow: Invoice & Overdue Tracker</h2>
+      <span id="cfSummary" class="badge b-red">Overdue: ৳0</span>
+    </div>
+    <form class="form-row" onsubmit="addInv(event)">
+      <input id="iClient" placeholder="Customer Name" required />
+      <input id="iAmount" type="number" min="1" placeholder="Amount (৳)" required />
+      <input id="iDue" type="date" required />
+      <select id="iStat"><option value="Unpaid">Unpaid</option><option value="Paid">Paid</option></select>
+      <button class="btn btn-gold" type="submit">+ Add Invoice</button>
+    </form>
+    <div style="overflow-x:auto">
+      <table><thead><tr><th>Customer</th><th>Due Date</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead><tbody id="tbInv"></tbody></table>
+    </div>
+  </section>
+
+  <!-- 2. INVENTORY -->
+  <section id="inv" class="card">
+    <div class="sec-head">
+      <h2 data-i18n="h2">2. Inventory: Stock & Reorder Alerts</h2>
+      <span id="invSummary" class="badge b-amber">Low Stock: 0</span>
+    </div>
+    <form class="form-row" onsubmit="addSku(event)">
+      <input id="sName" placeholder="Product Name" required />
+      <input id="sQty" type="number" min="0" placeholder="In Stock" required />
+      <input id="sMin" type="number" min="1" placeholder="Reorder Limit" required />
+      <input id="sPrice" type="number" min="1" placeholder="Unit Price (৳)" required />
+      <button class="btn btn-gold" type="submit">+ Add Item</button>
+    </form>
+    <div style="overflow-x:auto">
+      <table><thead><tr><th>Item</th><th>Stock</th><th>Reorder Limit</th><th>Unit Price</th><th>Alert</th><th>Simulate</th></tr></thead><tbody id="tbSku"></tbody></table>
+    </div>
+  </section>
+
+  <!-- 3. PRICING & BREAK-EVEN -->
+  <section id="pr" class="card">
+    <div class="sec-head">
+      <h2 data-i18n="h3">3. Pricing: Selling Price & Break-Even Calculator</h2>
+      <span id="prVerdict" class="badge b-green">Profitable</span>
+    </div>
+    <div class="grid-2">
+      <div style="display:grid;gap:10px;">
+        <label style="font-size:12px;color:var(--muted)">Variable Cost / Unit (৳)<input id="pVar" type="number" value="150" min="1" oninput="calcPr()" /></label>
+        <label style="font-size:12px;color:var(--muted)">Target Profit Margin (%)<input id="pMar" type="number" value="30" min="1" max="90" oninput="calcPr()" /></label>
+        <label style="font-size:12px;color:var(--muted)">Monthly Fixed Costs (৳)<input id="pFix" type="number" value="20000" min="0" oninput="calcPr()" /></label>
+        <label style="font-size:12px;color:var(--muted)">Expected Monthly Sales (Units)<input id="pVol" type="number" value="450" min="1" oninput="calcPr()" /></label>
+      </div>
+      <div>
+        <div class="kpis" style="margin-bottom:10px;">
+          <div class="card" style="padding:10px"><small style="color:var(--muted)">SELL PRICE</small><div class="kpi-val" style="font-size:18px;color:var(--gold)" id="outPrice">৳0</div></div>
+          <div class="card" style="padding:10px"><small style="color:var(--muted)">BREAK-EVEN</small><div class="kpi-val" style="font-size:18px;color:var(--blue)" id="outBep">0 u</div></div>
+          <div class="card" style="padding:10px"><small style="color:var(--muted)">NET PROFIT</small><div class="kpi-val" style="font-size:18px;color:var(--green)" id="outProf">৳0</div></div>
+        </div>
+        <canvas id="bepChart" width="500" height="210"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. SALES LEADS -->
+  <section id="sl" class="card">
+    <div class="sec-head">
+      <h2 data-i18n="h4">4. Sales: Lead & Follow-Up Tracker</h2>
+      <span id="slSummary" class="badge b-amber">Due Today/Overdue: 0</span>
+    </div>
+    <form class="form-row" onsubmit="addLead(event)">
+      <input id="lName" placeholder="Lead Name" required />
+      <input id="lPhone" placeholder="Phone / Contact" required />
+      <input id="lNeed" placeholder="Interest / Deal" required />
+      <input id="lVal" type="number" min="1" placeholder="Est. Value (৳)" required />
+      <input id="lDate" type="date" required />
+      <button class="btn btn-gold" type="submit">+ Add Lead</button>
+    </form>
+    <div style="overflow-x:auto">
+      <table><thead><tr><th>Lead</th><th>Contact</th><th>Interest</th><th>Value</th><th>Follow-Up</th><th>Status</th><th>Action</th></tr></thead><tbody id="tbLead"></tbody></table>
+    </div>
+  </section>
+
+  <!-- 5. CUSTOMER COMPLAINTS -->
+  <section id="sp" class="card">
+    <div class="sec-head">
+      <h2 data-i18n="h5">5. Customers: Complaint Detector & Reply Drafter</h2>
+      <span id="spSummary" class="badge b-red">Urgent Complaints: 0</span>
+    </div>
+    <div class="grid-2" style="margin-bottom:14px;">
+      <form onsubmit="addMsg(event)" style="display:grid;gap:8px;">
+        <input id="cName" placeholder="Customer Name" required />
+        <textarea id="cMsg" rows="3" placeholder="Paste customer message (English or বাংলা)..." required></textarea>
+        <button class="btn btn-gold" type="submit">Detect Complaint & Draft Reply</button>
+      </form>
+      <div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+          <small style="color:var(--gold);font-weight:700;">AI DRAFTED REPLY (EDITABLE)</small>
+          <button class="btn btn-sm" onclick="copyReply()">Copy Reply</button>
+        </div>
+        <textarea id="replyBox" rows="4" placeholder="Click 'Draft Reply' on any ticket below..."></textarea>
+      </div>
+    </div>
+    <div style="overflow-x:auto">
+      <table><thead><tr><th>Customer</th><th>Message</th><th>Tag</th><th>Action</th></tr></thead><tbody id="tbMsg"></tbody></table>
+    </div>
+  </section>
+
+  <!-- AI COPILOT -->
+  <section id="ai" class="card">
+    <div class="sec-head"><h2>🤖 BizPulse AI Business Advisor</h2></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn btn-sm" onclick="runAI('all')">⚡ Daily Priority Brief</button>
+      <button class="btn btn-sm" onclick="runAI('cash')">💸 Overdue Cash</button>
+      <button class="btn btn-sm" onclick="runAI('stock')">📦 Low Stock</button>
+    </div>
+    <div class="ai-box" id="aiOut">Click a button above to analyze your live business risks.</div>
+  </section>
+</main>
+
+<script>
+  const relDate = d => { const x = new Date(); x.setDate(x.getDate() + d); return x.toISOString().split('T'); };
+  const TODAY = relDate(0);
+  const KEY = 'bizpulse_clean_v1';
+
+  const seed = () => ({
+    invoices: [
+      { id: 1, client: 'Apex Textiles', amount: 45000, due: relDate(-5), status: 'Unpaid' },
+      { id: 2, client: 'Mirpur Super Shop', amount: 18500, due: relDate(-2), status: 'Unpaid' },
+      { id: 3, client: 'Dhanmondi Mart', amount: 22000, due: relDate(4), status: 'Unpaid' },
+      { id: 4, client: 'Uttara Traders', amount: 60000, due: relDate(-8), status: 'Paid' }
+    ],
+    skus: [
+      { id: 1, name: 'Thermal Receipt Roll', qty: 8, min: 20, price: 120 },
+      { id: 2, name: 'Shipping Carton (Large)', qty: 14, min: 25, price: 55 },
+      { id: 3, name: 'Barcode Sticker Pack', qty: 45, min: 15, price: 300 }
+    ],
+    leads: [
+      { id: 1, name: 'Tanvir Ahmed', phone: '01711-112233', need: 'Wholesale POS Rolls', val: 35000, date: relDate(-1), done: false },
+      { id: 2, name: 'Nusrat Jahan', phone: '01819-445566', need: 'Monthly Packaging', val: 28000, date: TODAY, done: false },
+      { id: 3, name: 'Karim Enterprise', phone: '01912-778899', need: 'Barcode Scanners', val: 50000, date: relDate(3), done: false }
+    ],
+    msgs: [
+      { id: 1, name: 'Sadia Islam', text: 'Order arrived 3 days late and the box was damaged!', urgent: true, resolved: false },
+      { id: 2, name: 'Rafiul Hasan', text: 'পণ্যটি ভাঙ্গা অবস্থায় পেয়েছি, দ্রুত রিফান্ড চাই।', urgent: true, resolved: false },
+      { id: 3, name: 'Mahmudul Kabir', text: 'Do you offer bulk discounts for 500 cartons?', urgent: false, resolved: true }
+    ]
+  });
+
+  let db = JSON.parse(localStorage.getItem(KEY)) || seed();
+  let bn = false;
+  const save = () => localStorage.setItem(KEY, JSON.stringify(db));
+  const bdt = n => '৳' + Number(n || 0).toLocaleString('en-IN');
+
+  // 1. Cash Flow
+  function addInv(e) {
+    e.preventDefault();
+    db.invoices.unshift({ id: Date.now(), client: iClient.value, amount: +iAmount.value, due: iDue.value, status: iStat.value });
+    e.target.reset(); save(); render();
+  }
+  function payInv(id) { db.invoices.find(x => x.id === id).status = 'Paid'; save(); render(); }
+
+  // 2. Inventory
+  function addSku(e) {
+    e.preventDefault();
+    db.skus.unshift({ id: Date.now(), name: sName.value, qty: +sQty.value, min: +sMin.value, price: +sPrice.value });
+    e.target.reset(); save(); render();
+  }
+  function modSku(id, d) {
+    const s = db.skus.find(x => x.id === id);
+    s.qty = Math.max(0, s.qty + d); save(); render();
+  }
+
+  // 3. Pricing & Break-Even
+  function calcPr() {
+    const vc = Math.max(1, +pVar.value || 1), mar = Math.min(90, Math.max(1, +pMar.value || 1));
+    const fix = Math.max(0, +pFix.value || 0), vol = Math.max(1, +pVol.value || 1);
+    const price = vc / (1 - mar / 100);
+    const bep = Math.ceil(fix / (price - vc));
+    const prof = (price * vol) - (fix + vc * vol);
+
+    outPrice.textContent = bdt(Math.round(price));
+    outBep.textContent = bep + ' units';
+    outProf.textContent = bdt(Math.round(prof));
+    outProf.style.color = prof >= 0 ? 'var(--green)' : 'var(--red)';
+    prVerdict.textContent = prof >= 0 ? `Profitable (+${vol - bep}u above BEP)` : `Loss Risk (-${bep - vol}u below BEP)`;
+    prVerdict.className = 'badge ' + (prof >= 0 ? 'b-green' : 'b-red');
+
+    const c = bepChart, ctx = c.getContext('2d'), W = c.width, H = c.height;
+    ctx.clearRect(0, 0, W, H);
+    const maxU = Math.max(bep * 1.6, vol * 1.2, 20), maxM = Math.max(maxU * price, fix + maxU * vc, 100);
+    const tx = u => 40 + (u / maxU) * (W - 60), ty = m => H - 25 - (m / maxM) * (H - 45);
+
+    ctx.strokeStyle = '#f6465d'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(tx(0), ty(fix)); ctx.lineTo(tx(maxU), ty(fix + maxU * vc)); ctx.stroke();
+    ctx.strokeStyle = '#0ecb81'; ctx.beginPath(); ctx.moveTo(tx(0), ty(0)); ctx.lineTo(tx(maxU), ty(maxU * price)); ctx.stroke();
+    ctx.fillStyle = '#f0b90b'; ctx.beginPath(); ctx.arc(tx(bep), ty(bep * price), 5, 0, 7); ctx.fill();
+    ctx.fillStyle = '#848e9c'; ctx.font = '11px sans-serif'; ctx.fillText(`Break-Even: ${bep} units`, tx(bep) + 8, ty(bep * price) - 6);
+  }
+
+  // 4. Leads
+  function addLead(e) {
+    e.preventDefault();
+    db.leads.unshift({ id: Date.now(), name: lName.value, phone: lPhone.value, need: lNeed.value, val: +lVal.value, date: lDate.value, done: false });
+    e.target.reset(); save(); render();
+  }
+  function doneLead(id) { db.leads.find(x => x.id === id).done = true; save(); render(); }
+
+  // 5. Complaints
+  const BAD = ['late', 'broken', 'damaged', 'refund', 'bad', 'wrong', 'missing', 'ভাঙ্গা', 'নষ্ট', 'দেরি', 'রিফান্ড', 'খারাপ'];
+  function makeDraft(name, text, urgent) {
+    const isBn = /[\u0980-\u09FF]/.test(text);
+    if (urgent) return isBn
+      ? `প্রিয় ${name},\nআপনার অসুবিধার জন্য আমরা আন্তরিকভাবে দুঃখিত। আপনার অভিযোগটি অগ্রাধিকার ভিত্তিতে সমাধানের জন্য আমাদের টিম ২ ঘণ্টার মধ্যে যোগাযোগ করবে।`
+      : `Dear ${name},\nWe sincerely apologize for the delay/issue with your order. Your complaint has been prioritized and our support team will resolve it within 2 hours.`;
+    return isBn
+      ? `প্রিয় ${name},\nআমাদের সাথে যোগাযোগ করার জন্য ধন্যবাদ। শীঘ্রই বিস্তারিত জানানো হবে।`
+      : `Hi ${name},\nThank you for reaching out! Our team will share the requested details with you shortly.`;
+  }
+  function addMsg(e) {
+    e.preventDefault();
+    const urgent = BAD.some(w => cMsg.value.toLowerCase().includes(w));
+    db.msgs.unshift({ id: Date.now(), name: cName.value, text: cMsg.value, urgent, resolved: !urgent });
+    replyBox.value = makeDraft(cName.value, cMsg.value, urgent);
+    e.target.reset(); save(); render();
+  }
+  function loadDraft(id) {
+    const m = db.msgs.find(x => x.id === id);
+    replyBox.value = makeDraft(m.name, m.text, m.urgent);
+  }
+  function resMsg(id) { db.msgs.find(x => x.id === id).resolved = true; save(); render(); }
+  function copyReply() { if (replyBox.value) { navigator.clipboard.writeText(replyBox.value); alert('Reply copied!'); } }
+
+  // AI Advisor
+  function runAI(mode) {
+    const ov = db.invoices.filter(i => i.status !== 'Paid' && i.due < TODAY);
+    const low = db.skus.filter(s => s.qty <= s.min);
+    const dueL = db.leads.filter(l => !l.done && l.date <= TODAY);
+    const urg = db.msgs.filter(m => m.urgent && !m.resolved);
+    if (mode === 'cash') aiOut.textContent = ov.length ? `Overdue Invoices (${ov.length}):\n` + ov.map(i => `• ${i.client}: ${bdt(i.amount)} (Due ${i.due})`).join('\n') : 'No overdue invoices!';
+    else if (mode === 'stock') aiOut.textContent = low.length ? `Reorder Needed (${low.length}):\n` + low.map(s => `• ${s.name}: ${s.qty} left (Min ${s.min})`).join('\n') : 'All stock levels healthy!';
+    else aiOut.textContent = `⚡ TODAY'S ACTION BRIEF:\n1. Collect ${bdt(ov.reduce((a,b)=>a+b.amount,0))} from ${ov.length} overdue invoice(s).\n2. Reorder ${low.length} low-stock item(s).\n3. Follow up with ${dueL.length} lead(s) due today/past due.\n4. Reply to ${urg.length} urgent customer complaint(s).`;
+  }
+
+  function exportCSV() {
+    let csv = 'Module,Name,Detail,AmountOrQty,Status\n';
+    db.invoices.forEach(i => csv += `Invoice,"${i.client}",${i.due},${i.amount},${i.status}\n`);
+    db.skus.forEach(s => csv += `Inventory,"${s.name}",Min:${s.min},${s.qty},${s.qty<=s.min?'REORDER':'OK'}\n`);
+    db.leads.forEach(l => csv += `Lead,"${l.name}",${l.date},${l.val},${l.done?'Contacted':'Due'}\n`);
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'})); a.download = 'bizpulse_report.csv'; a.click();
+  }
+
+  function toggleLang() {
+    bn = !bn; langBtn.textContent = bn ? 'English' : 'বাংলা';
+    const map = {
+      m1: bn?'১. ক্যাশ ফ্লো':'1. Cash Flow', m2: bn?'২. ইনভেন্টরি':'2. Inventory', m3: bn?'৩. প্রাইসিং':'3. Pricing',
+      m4: bn?'৪. সেলস লিড':'4. Leads', m5: bn?'৫. কাস্টমার সাপোর্ট':'5. Support',
+      h1: bn?'১. ক্যাশ ফ্লো: বকেয়া ইনভয়েস ট্র্যাকার':'1. Cash Flow: Invoice & Overdue Tracker',
+      h2: bn?'২. ইনভেন্টরি: স্টক ও রি-অর্ডার অ্যালার্ট':'2. Inventory: Stock & Reorder Alerts',
+      h3: bn?'৩. প্রাইসিং: বিক্রয়মূল্য ও ব্রেক-ইভেন ক্যালকুলেটর':'3. Pricing: Selling Price & Break-Even Calculator',
+      h4: bn?'৪. সেলস: লিড ও ফলো-আপ ট্র্যাকার':'4. Sales: Lead & Follow-Up Tracker',
+      h5: bn?'৫. কাস্টমার: অভিযোগ শনাক্ত ও রিপ্লাই ড্রাফট':'5. Customers: Complaint Detector & Reply Drafter'
+    };
+    document.querySelectorAll('[data-i18n]').forEach(el => el.textContent = map[el.dataset.i18n]);
+  }
+
+  function resetDemo() { localStorage.removeItem(KEY); db = seed(); save(); render(); }
+
+  function render() {
+    const ov = db.invoices.filter(i => i.status !== 'Paid' && i.due < TODAY);
+    const paid = db.invoices.filter(i => i.status === 'Paid');
+    const low = db.skus.filter(s => s.qty <= s.min);
+    const dueL = db.leads.filter(l => !l.done && l.date <= TODAY);
+    const urg = db.msgs.filter(m => m.urgent && !m.resolved);
+
+    const ovSum = ov.reduce((a, b) => a + b.amount, 0);
+    kPaid.textContent = bdt(paid.reduce((a, b) => a + b.amount, 0));
+    kOverdue.textContent = bdt(ovSum);
+    kLow.textContent = low.length;
+    kLeads.textContent = dueL.length;
+    kHealth.textContent = Math.max(10, 100 - ov.length * 10 - low.length * 8 - dueL.length * 6 - urg.length * 8) + '/100';
+
+    cfSummary.textContent = `Overdue (${ov.length}): ${bdt(ovSum)}`;
+    invSummary.textContent = `Reorder Needed: ${low.length}`;
+    slSummary.textContent = `Follow-Up Needed: ${dueL.length}`;
+    spSummary.textContent = `Urgent Complaints: ${urg.length}`;
+
+    tbInv.innerHTML = db.invoices.map(i => {
+      const isOv = i.status !== 'Paid' && i.due < TODAY;
+      const badge = i.status === 'Paid' ? '<span class="badge b-green">PAID</span>' : isOv ? '<span class="badge b-red">OVERDUE</span>' : '<span class="badge b-amber">UNPAID</span>';
+      return `<tr><td><b>${i.client}</b></td><td>${i.due}</td><td>${bdt(i.amount)}</td><td>${badge}</td><td>${i.status!=='Paid'?`<button class="btn btn-sm btn-green" onclick="payInv(${i.id})">Mark Paid</button>`:'Settled'}</td></tr>`;
+    }).join('');
+
+    tbSku.innerHTML = db.skus.map(s => {
+      const isLow = s.qty <= s.min;
+      return `<tr><td><b>${s.name}</b></td><td>${s.qty}</td><td>${s.min}</td><td>${bdt(s.price)}</td><td>${isLow?'<span class="badge b-red">REORDER NOW</span>':'<span class="badge b-green">OK</span>'}</td><td><button class="btn btn-sm" onclick="modSku(${s.id},-1)">-1</button> <button class="btn btn-sm btn-green" onclick="modSku(${s.id},10)">+10</button></td></tr>`;
+    }).join('');
+
+    tbLead.innerHTML = db.leads.map(l => {
+      const isDue = !l.done && l.date <= TODAY;
+      return `<tr><td><b>${l.name}</b></td><td>${l.phone}</td><td>${l.need}</td><td>${bdt(l.val)}</td><td>${l.date}</td><td>${l.done?'<span class="badge b-green">CONTACTED</span>':isDue?'<span class="badge b-red">FOLLOW-UP DUE</span>':'<span class="badge b-amber">SCHEDULED</span>'}</td><td>${!l.done?`<button class="btn btn-sm btn-green" onclick="doneLead(${l.id})">Mark Contacted</button>`:'Done'}</td></tr>`;
+    }).join('');
+
+    tbMsg.innerHTML = [...db.msgs].sort((a,b)=>(b.urgent&&!b.resolved)-(a.urgent&&!a.resolved)).map(m => {
+      const badge = (m.urgent && !m.resolved) ? '<span class="badge b-red">COMPLAINT</span>' : m.urgent ? '<span class="badge b-green">RESOLVED</span>' : '<span class="badge b-amber">INQUIRY</span>';
+      return `<tr><td><b>${m.name}</b></td><td>${m.text}</td><td>${badge}</td><td><button class="btn btn-sm btn-gold" onclick="loadDraft(${m.id})">Draft Reply</button> ${!m.resolved?`<button class="btn btn-sm btn-green" onclick="resMsg(${m.id})">Resolve</button>`:''}</td></tr>`;
+    }).join('');
+
+    calcPr();
+  }
+
+  render();
+  replyBox.value = makeDraft(db.msgs.name, db.msgs.text, true);
+</script>
+</body>
+</html>
