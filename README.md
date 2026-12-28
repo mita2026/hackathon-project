@@ -1,416 +1,76 @@
+# ⚡ BizPulse AI — SME Business Command Center
 
-# BizPulse AI – Smart Business Management Dashboard
+**Live Demo:** [https://github.io](https://github.io)  
+**Currency & Context:** Bangladeshi Taka (`৳` BDT) • Bilingual (`English` & `বাংলা`)
 
-A responsive, browser-based business management dashboard designed to help small and medium-sized businesses solve five critical operational problems.
-
-**Live Demo:** https://mita2026.github.io/hackathon-project/
-
-**Repository:** https://github.com/mita2026/hackathon-project
+BizPulse AI is an all-in-one, offline-ready web command center built for small and medium enterprises (SMEs) in Bangladesh. It solves five critical operational bottlenecks—late invoice payments, unexpected stockouts, underpriced products, forgotten sales leads, and missed customer complaints—inside a single responsive dashboard.
 
 ---
 
-## 1. Project Overview
+## 1. Who Faces Each Problem & Why It Is Critical
 
-Small and medium-sized businesses often struggle with cash flow, inventory management, pricing decisions, sales follow-ups, and customer complaints.
+Small retail shops, wholesalers, e-commerce sellers, and local distributors (such as neighborhood grocery suppliers, boutique stores, and wholesale traders in Dhaka) manage daily operations using scattered notebooks (*khata*), memory, or disconnected spreadsheets.
 
-BizPulse AI brings five essential business management tools together in one website.
-
-The goal is to help business owners monitor daily operations, identify problems early, and make better decisions.
-
-### The five problems and our solutions
-
-| Business Problem | BizPulse AI Solution |
-|---|---|
-| Late customer payments | Invoice tracking and overdue payment alerts |
-| Unexpected stock shortages | Inventory monitoring and reorder warnings |
-| Unprofitable selling prices | Selling price and break-even calculator |
-| Forgotten sales leads | Lead tracking and follow-up reminders |
-| Missed customer complaints | Complaint management and reply drafting |
+1. **Cash Flow (Customers Pay Late):** Wholesale and B2B SMEs frequently sell goods on credit. Without automated due-date tracking, owners lose visibility into who owes money and for how long, causing severe working-capital shortages even when sales look profitable on paper.
+2. **Inventory (Stock Runs Out):** Fast-moving items often sell out before owners realize stock is low. Stockouts directly result in lost daily revenue and push loyal buyers toward competitors.
+3. **Pricing (Sales Do Not Cover Costs):** Many small business owners set prices by adding a flat markup to raw material cost while forgetting monthly fixed overhead (shop rent, staff salaries, electricity, delivery packaging). As a result, they lose money on every unit sold without noticing until month-end.
+4. **Sales (Leads Are Forgotten):** Inquiries arriving via phone calls, WhatsApp, or walk-ins are rarely logged with follow-up dates. High-intent buyers slip through the cracks simply because no one called them back on time.
+5. **Customers (Complaints Are Missed):** Angry messages about late deliveries or damaged items get buried in busy inboxes. Delayed or poorly worded responses lead to refund disputes, negative word-of-mouth, and lost repeat business.
 
 ---
 
-## 2. Who Faces These Problems and Why Are They Critical?
-
-### Problem 1: Cash Flow Management
-
-**Who faces it?**
-
-- Small business owners
-- Freelancers
-- Retail shops
-- Wholesale suppliers
-- Service providers
-
-**Why is it critical?**
-
-Customers sometimes pay invoices late. This creates cash shortages and makes it difficult to pay employees, suppliers, rent, and other expenses.
-
-**Our solution:**
-
-BizPulse AI provides an invoice management system that:
-
-- Records customer invoices.
-- Tracks invoice amounts.
-- Stores payment deadlines.
-- Automatically identifies overdue invoices.
-- Calculates outstanding payments.
-- Allows invoices to be marked as paid.
-
-**Example:**
-
-A business creates an invoice for ৳18,500 with a due date in the past.
-
-The dashboard automatically identifies it as overdue and includes the amount in outstanding receivables.
-
-### Problem 2: Inventory Management
-
-**Who faces it?**
-
-- Retail stores
-- Clothing businesses
-- Grocery shops
-- E-commerce sellers
-- Manufacturers
-
-**Why is it critical?**
-
-When popular products run out of stock, businesses can lose customers and sales opportunities.
-
-Keeping too much stock can also tie up business money.
-
-**Our solution:**
-
-The inventory module:
-
-- Records product names and SKUs.
-- Tracks available stock.
-- Stores reorder levels.
-- Identifies products below their reorder levels.
-- Calculates total inventory value.
-- Allows stock adjustments.
-
-**Example:**
-
-A store has 8 T-shirts remaining and its reorder level is 15.
-
-BizPulse AI displays a reorder warning.
-
-### Problem 3: Pricing and Profitability
-
-**Who faces it?**
-
-- Manufacturers
-- Online sellers
-- Retailers
-- Freelancers
-- Product-based businesses
-
-**Why is it critical?**
-
-Businesses may sell products without properly considering production costs, operating expenses, and desired profit margins.
-
-This can result in losses.
-
-**Our solution:**
-
-The pricing calculator accepts:
-
-- Production cost per unit.
-- Additional variable cost per unit.
-- Monthly fixed costs.
-- Expected monthly sales.
-- Target profit margin.
-
-It calculates:
-
-- Recommended selling price.
-- Estimated full cost per unit.
-- Profit per unit.
-- Break-even selling price.
-- Break-even sales quantity.
-
-**Example:**
-
-Suppose:
-
-- Production cost = ৳300
-- Additional variable cost = ৳50
-- Monthly fixed costs = ৳10,000
-- Expected monthly sales = 100 units
-- Target profit margin = 30%
-
-Full cost per unit:
-
-৳300 + ৳50 + (৳10,000 / 100)
-
-= ৳450
-
-Recommended selling price:
-
-৳450 / (1 - 0.30)
-
-= ৳642.86
-
-The business should sell approximately 52 units to cover its fixed costs at this price.
-
-### Problem 4: Sales Lead Management
-
-**Who faces it?**
-
-- Sales representatives
-- Small business owners
-- Marketing teams
-- Real estate agents
-- Service providers
-
-**Why is it critical?**
-
-Potential customers can lose interest when businesses forget to contact them.
-
-Without organized follow-ups, sales opportunities disappear.
-
-**Our solution:**
-
-The lead tracker:
-
-- Records customer names.
-- Stores contact information.
-- Tracks customer interests.
-- Records estimated deal values.
-- Stores follow-up dates.
-- Identifies follow-ups that are due.
-- Tracks converted leads.
-
-**Example:**
-
-A potential customer has a follow-up date of yesterday.
-
-The system marks the lead as requiring attention.
-
-### Problem 5: Customer Complaints
-
-**Who faces it?**
-
-- Online stores
-- Retail businesses
-- Restaurants
-- Service providers
-- Customer support teams
-
-**Why is it critical?**
-
-Unresolved complaints damage customer trust and can result in lost customers and negative reviews.
-
-**Our solution:**
-
-The customer care module:
-
-- Records customer complaints.
-- Stores complaint details.
-- Assigns priority levels.
-- Tracks resolution status.
-- Generates editable professional reply drafts.
-- Allows complaints to be marked as resolved.
-
-**Example:**
-
-A customer complains about delayed delivery.
-
-The business records the complaint and generates a suggested apology and response.
-
-The employee can review and edit the response before sending it.
+## 2. How BizPulse AI Solves Each Problem
+
+All five modules live on a single screen and feed into a real-time **Business Health Score (`0–100`)** and **Priority Alert Banner** at the top of the dashboard:
+
+* **Module 1 — Cash Flow & Overdue Payment Tracker:** Records customer invoices with due dates and BDT (`৳`) amounts. Any unpaid invoice whose due date is earlier than today's system date is automatically flagged in red as **OVERDUE**, with instant filtering (`All`, `Overdue Only`, `Unpaid`) and one-click settlement (`Mark Paid`).
+* **Module 2 — Stock & Reorder Alert System:** Tracks current stock quantity, unit price, and a custom reorder threshold per SKU. Whenever stock drops to or below the threshold, a **REORDER NOW** alert triggers automatically. Includes `-1 Sale` and `+5` buttons to simulate live inventory movement.
+* **Module 3 — Smart Pricing & Break-Even Calculator:** Computes a sustainable selling price that covers both variable unit costs and monthly fixed overhead while preserving the target gross margin:
+  $$\text{Suggested Selling Price} = \frac{\text{Variable Cost} + (\text{Monthly Fixed Costs} \div \text{Expected Monthly Units})}{1 - \text{Target Margin \%}}$$
+  $$\text{Break-Even Units} = \left\lceil \frac{\text{Monthly Fixed Costs}}{\text{Suggested Selling Price} - \text{Variable Cost}} \right\rceil$$
+  It also visualizes break-even progress and projected monthly net profit in real time.
+* **Module 4 — Sales Lead & Follow-Up Tracker:** Logs prospects with phone numbers, product interest, estimated deal value (`৳`), and scheduled follow-up dates. Leads due today or earlier are highlighted with a **DUE NOW** badge until marked `Converted`.
+* **Module 5 — Bilingual Complaint Triage & Auto-Reply:** Uses bilingual keyword pattern matching (English and বাংলা) to detect urgent complaints (`late`, `broken`, `refund`, `নষ্ট`, `দেরি`, `ফেরত`, etc.), prioritizes them as **URGENT COMPLAINT**, and generates an editable, empathetic response ready to copy in one click.
+* **Local Rule-Based Business Advisor:** Answers operational questions (e.g., *"Which invoices are overdue?"*, *"Which products need reorder?"*) by querying live browser records directly without requiring external API keys.
 
 ---
 
-## 3. Technology Stack
+## 3. Tech Stack & AI Disclosure
 
-| Technology | Purpose |
-|---|---|
-| HTML5 | Website structure |
-| CSS3 | Responsive design and styling |
-| Vanilla JavaScript | Application logic and calculations |
-| LocalStorage | Browser-based data persistence |
-| GitHub | Source code hosting |
-| GitHub Pages | Website deployment |
-| ChatGPT | Development assistance, planning, and code generation |
-
-### AI Usage
-
-ChatGPT was used as a development assistant to help:
-
-- Plan the five business modules.
-- Generate and organize frontend code.
-- Design user interfaces.
-- Develop business calculations.
-- Prepare documentation.
-- Identify possible improvements.
-
-**Important:** The current application does not connect to an external AI API. The complaint reply assistant uses predefined response templates. It is not a live generative AI integration.
+* **Frontend Stack:** Semantic HTML5, CSS3 (Custom Properties, CSS Grid/Flexbox, responsive light/dark themes), and Vanilla JavaScript (ES6+).
+* **Data Persistence & Export:** Browser `localStorage` for instant auto-save across sessions, plus client-side CSV report generation (`Export CSV`) and one-click `Reset Demo`.
+* **AI & Automation Used:**
+  * **In-App Intelligence:** The Complaint Triage engine and BizPulse Business Advisor use deterministic, local rule-based natural language matching (regex keyword detection + Unicode Bangla script detection) so the app works 100% offline with zero exposed API keys.
+  * **AI Development Assistance (Rule 3 Disclosure):** An AI coding assistant (Google Gemini) was used to help structure the single-file CSS/JavaScript architecture, refine bilingual (`English`/`বাংলা`) UI copy, and verify edge-case handling in the break-even formulas. All code logic, data models, and UI workflows were reviewed, tested, and customized by the author.
 
 ---
 
-## 4. How to Run the Website
+## 4. How to Run & Test (With Examples)
 
-### Option 1: Run Locally
+### Running Locally or Online
+1. **Online:** Open [https://github.io](https://github.io) in any modern web browser.
+2. **Locally:** Clone or download this repository and open `index.html` directly in Chrome, Edge, or Firefox (no build step, server, or `npm install` required).
 
-1. Download or clone this repository.
-2. Open the project folder.
-3. Locate `index.html`.
-4. Open it in Chrome, Firefox, Edge, or another modern browser.
+### Verification Test Cases (One Per Problem)
 
-No backend installation is required.
-
-### Option 2: Deploy with GitHub Pages
-
-1. Open your GitHub repository.
-2. Upload `index.html` and `README.md`.
-3. Commit and push the changes.
-4. Open repository Settings.
-5. Select Pages.
-6. Choose Deploy from a branch.
-7. Select the `main` branch and `/ (root)` directory.
-8. Save your settings.
-
-Your website will be available at:
-
-https://mita2026.github.io/hackathon-project/
+| Problem Module | Test Input / Action | Expected Result |
+| :--- | :--- | :--- |
+| **1. Cash Flow** | Add invoice for `"Dhaka Mart"`, Amount `৳15000`, Due Date = **yesterday**, Status = `Unpaid`. | Automatically displays a red **`OVERDUE`** badge and adds `৳15,000` to the top **Overdue Amount** KPI card. |
+| **2. Inventory** | On `"Premium Miniket Rice"` (`6` in stock, limit `12`), or on any healthy SKU, click **`-1 Sale`** until stock `<=` limit. | Stock status changes from `HEALTHY` to **`REORDER NOW`** and increments **Low Stock Items** in the top KPI bar. |
+| **3. Pricing** | Enter Variable Cost = `৳120`, Target Margin = `30%`, Fixed Costs = `৳15,000`, Expected Units = `250`. | Outputs **Suggested Sell Price: `৳257`**, **Break-Even Point: `110 units`**, and **Est. Monthly Profit: `৳19,286`**. |
+| **4. Sales Leads** | Add lead `"Nadia Sultana"`, Value `৳20000`, Follow-Up Date = **today's date**. | Flagged immediately with a red **`DUE NOW`** badge and increments **Follow-Ups Due** in the overview. |
+| **5. Support** | Click **`😡 জরুরি বাংলা অভিযোগ টেস্ট`** and click **`🔍 Analyze & Draft Reply`**. | Classified as **`URGENT COMPLAINT`** and generates a polite Bangla apology/replacement draft ready to copy. |
 
 ---
 
-## 5. Testing Guide
+## 5. Limitations & Future Roadmap
 
-The following test cases demonstrate the five main solutions.
+### Current Limitations
+* **Single-Browser Storage:** Records are stored in the user's local browser (`localStorage`), meaning data does not automatically sync across multiple devices or staff members.
+* **Rule-Based Triage:** The complaint detector relies on keyword patterns rather than contextual sentiment embeddings, so subtle sarcasm may be classified as a general inquiry.
+* **Simulated Demo Records:** Preloaded entries use fictional placeholder names and numbers in compliance with hackathon privacy rules.
 
-### Test 1: Invoice Tracking
-
-1. Open Cash Flow.
-2. Click Add Invoice.
-3. Enter a customer name.
-4. Enter an amount.
-5. Select a due date in the past.
-6. Save the invoice.
-
-**Expected result:** The invoice should automatically display an overdue status and update the dashboard.
-
-### Test 2: Inventory Alerts
-
-1. Open Inventory.
-2. Click Add Product.
-3. Enter product name: Test Product.
-4. Enter stock: 5.
-5. Enter reorder level: 10.
-6. Save.
-
-**Expected result:** The product should display a reorder warning.
-
-### Test 3: Pricing Calculator
-
-Enter:
-
-- Production cost: 300
-- Additional cost: 50
-- Monthly fixed costs: 10,000
-- Expected monthly sales: 100
-- Target margin: 30%
-
-**Expected result:**
-
-- Full cost per unit: ৳450
-- Recommended selling price: approximately ৳642.86
-- Break-even quantity: 52 units
-
-### Test 4: Sales Follow-up
-
-1. Open Sales Leads.
-2. Click Add Lead.
-3. Enter a customer name.
-4. Add contact information.
-5. Enter estimated deal value.
-6. Select a follow-up date in the past.
-7. Save.
-
-**Expected result:** The lead should be marked as requiring follow-up.
-
-### Test 5: Customer Complaint
-
-1. Open Customers.
-2. Click Add Complaint.
-3. Enter customer name.
-4. Describe the complaint.
-5. Select a priority.
-6. Save.
-7. Open Reply Assistant.
-8. Enter the complaint details.
-9. Click Generate Reply.
-
-**Expected result:** The system should generate an editable professional response.
-
----
-
-## 6. Limitations
-
-The current version is a frontend demonstration.
-
-Known limitations:
-
-1. Data is stored in browser LocalStorage.
-2. Data is not synchronized between different devices.
-3. There is no user authentication.
-4. There is no real payment gateway integration.
-5. There are no automatic email or SMS reminders.
-6. The complaint reply assistant uses predefined templates rather than a live AI model.
-7. The language button is currently a mode indicator, not a complete translation system.
-8. Financial calculations are estimates and do not include taxes or every possible business expense.
-
----
-
-## 7. Future Improvements
-
-Possible future development includes:
-
-- AI-powered complaint analysis and response generation.
-- Automatic payment reminder emails.
-- Real-time inventory synchronization.
-- Cloud database integration.
-- User accounts and role-based access.
-- Advanced sales analytics.
-- Revenue and expense reports.
-- Full English and Bangla translation.
-- Invoice PDF generation.
-- Mobile application support.
-
----
-
-## 8. Privacy and Security
-
-- No real customer information is included in the sample dataset.
-- No passwords or API keys are stored in the source code.
-- Demo records are saved locally in the browser.
-- Users should avoid entering sensitive business or customer information into this demonstration.
-
----
-
-## 9. Credits
-
-- Project concept and implementation: BizPulse AI project team.
-- Development assistance: ChatGPT.
-- Technologies: HTML, CSS, JavaScript, and browser LocalStorage.
-- No external paid templates or third-party datasets are required.
-
----
-
-## 10. Conclusion
-
-BizPulse AI combines five important business management solutions into one simple dashboard.
-
-It helps business owners:
-
-- Understand outstanding payments.
-- Prevent stock shortages.
-- Calculate profitable prices.
-- Follow up with potential customers.
-- Respond to customer complaints.
-
-Our vision is to make business management simpler, smarter, and more accessible for small and medium-sized businesses.
-
-**BizPulse AI — Manage Better. Grow Smarter.**
+### What We Would Build Next
+1. **Cloud Sync & Multi-User Roles:** Connect to a lightweight backend (e.g., Supabase or Firebase) with owner/staff login roles so shop managers and delivery riders update stock and invoices in real time.
+2. **bKash / Nagad & WhatsApp Integration:** Generate one-click WhatsApp payment links and automatic SMS/WhatsApp reminders for overdue invoices and scheduled lead follow-ups.
+3. **Thermal Receipt & Barcode Scanning:** Add mobile camera barcode scanning for faster inventory stock-in/stock-out and PDF invoice generation.
