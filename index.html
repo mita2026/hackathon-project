@@ -1,524 +1,1050 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BizPulse AI — 5-in-1 Smart SME Operations Hub</title>
-  <script src="https://tailwindcss.com"></script>
-  <script src="https://jsdelivr.net"></script>
-  <link href="https://googleapis.com" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', 'Hind Siliguri', sans-serif; background-color: #f8fafc; }
-    .card { background: white; border-radius: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.08); border: 1px solid #e2e8f0; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BizPulse AI | Smart SME Platform</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+:root {
+  --primary:#4263eb;
+  --navy:#17233d;
+  --bg:#f5f7fc;
+  --card:#ffffff;
+  --text:#17233d;
+  --muted:#8993a6;
+  --border:#edf0f5;
+  --green:#16a36a;
+  --red:#e05252;
+}
+
+* {margin:0;padding:0;box-sizing:border-box}
+
+body {
+  font-family:Inter,'Hind Siliguri',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+button,input,select,textarea {font:inherit}
+button {cursor:pointer}
+
+.app {display:flex;min-height:100vh}
+
+.sidebar {
+  width:250px;
+  background:var(--navy);
+  color:white;
+  padding:25px 16px;
+  position:fixed;
+  inset:0 auto 0 0;
+  display:flex;
+  flex-direction:column;
+  z-index:20;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:42px;
+}
+
+.logo {
+  width:43px;height:43px;
+  background:var(--primary);
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+}
+
+.brand h2 {font-size:19px}
+.brand h2 span {color:#829aff}
+.brand small {color:#9daac2;font-size:10px}
+
+.menu-label {
+  font-size:10px;
+  color:#8794aa;
+  margin:12px 10px;
+  font-weight:700;
+  letter-spacing:1px;
+}
+
+.nav-item {
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:13px;
+  border:0;
+  background:transparent;
+  color:#b6c1d4;
+  padding:13px;
+  border-radius:9px;
+  margin-bottom:5px;
+  text-align:left;
+  font-size:13px;
+}
+
+.nav-item:hover,.nav-item.active {
+  background:#30456a;
+  color:white;
+}
+
+.sidebar-bottom {margin-top:auto}
+
+.profile {
+  border-top:1px solid #35415a;
+  margin-top:20px;
+  padding-top:20px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.avatar {
+  background:#4263eb;
+  width:37px;height:37px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:white;
+  font-weight:700;
+}
+
+.profile small {display:block;color:#9daac2;font-size:11px}
+
+.main {
+  margin-left:250px;
+  flex:1;
+  min-width:0;
+}
+
+.topbar {
+  height:75px;
+  background:var(--card);
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 30px;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+
+.search {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:var(--bg);
+  padding:11px 14px;
+  border-radius:9px;
+  width:300px;
+  color:var(--muted);
+}
+
+.search input {
+  border:0;
+  background:transparent;
+  outline:0;
+  width:100%;
+  color:var(--text);
+}
+
+.top-actions {display:flex;align-items:center;gap:18px}
+
+.icon-btn {
+  border:0;
+  background:transparent;
+  color:var(--muted);
+}
+
+.content {padding:30px;max-width:1600px;margin:auto}
+
+.page {display:none}
+.page.active {display:block}
+
+.welcome {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:25px;
+}
+
+.welcome h1 {font-size:26px}
+.welcome p {font-size:13px;color:var(--muted);margin-top:7px}
+
+.badge {
+  padding:9px 13px;
+  border-radius:8px;
+  background:#eaf0ff;
+  color:var(--primary);
+  font-size:11px;
+  font-weight:700;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:17px;
+  margin-bottom:22px;
+}
+
+.card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:21px;
+}
+
+.stat-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.stat-icon {
+  background:#edf1ff;
+  color:var(--primary);
+  padding:10px;
+  border-radius:10px;
+}
+
+.stat-value {font-size:24px;margin:19px 0 8px}
+.green {color:var(--green)}
+.red {color:var(--red)}
+.small {font-size:11px;color:var(--muted)}
+
+.grid {
+  display:grid;
+  grid-template-columns:1.5fr 1fr;
+  gap:18px;
+  margin-bottom:20px;
+}
+
+.card h3 {font-size:15px;margin-bottom:8px}
+.card-sub {font-size:12px;color:var(--muted)}
+
+.chart-box {height:270px;margin-top:20px}
+
+.insight {
+  display:flex;
+  gap:12px;
+  padding:16px 0;
+  border-bottom:1px solid var(--border);
+}
+
+.insight i {color:var(--primary)}
+.insight strong {font-size:12px}
+.insight p {font-size:11px;color:var(--muted);margin-top:5px;line-height:1.6}
+
+.section-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:22px;
+}
+
+.section-head h1 {font-size:24px}
+
+.btn {
+  border:0;
+  background:var(--primary);
+  color:white;
+  padding:11px 17px;
+  border-radius:8px;
+  font-size:12px;
+  font-weight:600;
+}
+
+.btn:hover {opacity:.88}
+
+.table-wrap {overflow-x:auto}
+
+table {width:100%;border-collapse:collapse;min-width:500px}
+th,td {padding:15px 10px;text-align:left;border-bottom:1px solid var(--border);font-size:12px}
+th {color:var(--muted);font-weight:600}
+
+.status {
+  padding:5px 9px;
+  border-radius:20px;
+  font-size:10px;
+  background:#e5f7ef;
+  color:#16a36a;
+}
+
+.status.warning {background:#fff2dc;color:#d58a19}
+.status.danger {background:#ffe8e8;color:#d64c4c}
+
+.form-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+  margin:20px 0;
+}
+
+.field label {
+  display:block;
+  font-size:11px;
+  margin-bottom:7px;
+  color:var(--muted);
+}
+
+.field input,.field select,.field textarea {
+  width:100%;
+  border:1px solid var(--border);
+  padding:12px;
+  border-radius:8px;
+  outline-color:var(--primary);
+  background:var(--card);
+  color:var(--text);
+}
+
+.field textarea {min-height:100px;resize:vertical}
+
+.modal {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#0008;
+  z-index:50;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.modal.show {display:flex}
+
+.modal-content {
+  width:100%;
+  max-width:480px;
+  max-height:90vh;
+  overflow:auto;
+  background:var(--card);
+  padding:25px;
+  border-radius:15px;
+}
+
+.modal-header {
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:20px;
+}
+
+.close {
+  border:0;
+  background:transparent;
+  color:var(--muted);
+}
+
+.chat {
+  min-height:360px;
+  display:flex;
+  flex-direction:column;
+}
+
+.chat-messages {
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  padding:20px 0;
+}
+
+.message {
+  padding:13px;
+  border-radius:12px;
+  max-width:85%;
+  font-size:12px;
+  line-height:1.7;
+}
+
+.message.ai {background:#edf1ff;align-self:flex-start}
+.message.user {background:var(--primary);color:white;align-self:flex-end}
+
+.chat-form {display:flex;gap:10px}
+.chat-form input {
+  flex:1;min-width:0;padding:12px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  background:var(--card);color:var(--text);
+}
+
+.empty {text-align:center;padding:35px;color:var(--muted);font-size:12px}
+
+.mobile-menu {display:none}
+
+body.dark {
+  --bg:#0d1424;
+  --card:#17233d;
+  --text:#f1f5f9;
+  --muted:#a5b4cc;
+  --border:#30405d;
+}
+
+body.dark .stat-icon {background:#263654}
+body.dark .badge {background:#263654}
+body.dark .message.ai {background:#263654;color:white}
+body.dark .search {background:#23324d}
+
+@media(max-width:1050px) {
+  .stats {grid-template-columns:repeat(2,1fr)}
+  .grid {grid-template-columns:1fr}
+}
+
+@media(max-width:700px) {
+  .sidebar {transform:translateX(-100%);transition:.25s}
+  .sidebar.open {transform:translateX(0)}
+  .main {margin-left:0}
+  .mobile-menu {display:block}
+  .topbar {padding:0 15px;gap:10px}
+  .search {width:100%}
+  .content {padding:18px 13px}
+  .welcome h1 {font-size:21px}
+  .stats {gap:10px}
+  .card {padding:14px}
+  .stat-value {font-size:19px}
+  .form-grid {grid-template-columns:1fr}
+}
+</style>
 </head>
-<body class="text-slate-800 pb-16">
 
-  <!-- Top Navbar -->
-  <header class="bg-emerald-900 text-white sticky top-0 z-50 shadow-md">
-    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <div class="bg-emerald-500 text-emerald-950 font-bold w-10 h-10 rounded-xl flex items-center justify-center text-xl">B</div>
-        <div>
-          <h1 class="text-xl font-bold tracking-tight" data-i18n="appTitle">BizPulse AI</h1>
-          <p class="text-xs text-emerald-200" data-i18n="appSub">5-in-1 Smart SME Business Command Center</p>
-        </div>
-      </div>
-      <div class="flex items-center gap-3">
-        <button onclick="toggleLang()" id="langBtn" class="bg-emerald-800 hover:bg-emerald-700 border border-emerald-600 px-3 py-1.5 rounded-lg text-sm font-semibold transition">
-          বাংলায় দেখুন
-        </button>
-        <button onclick="resetDemo()" class="bg-rose-600 hover:bg-rose-500 px-3 py-1.5 rounded-lg text-sm font-semibold transition" data-i18n="resetBtn">
-          Reset Demo
-        </button>
-      </div>
+<body>
+
+<div class="app">
+
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="logo"><i data-lucide="brain-circuit"></i></div>
+    <div>
+      <h2>BizPulse<span> AI</span></h2>
+      <small>Smart SME Platform</small>
     </div>
-  </header>
+  </div>
 
-  <main class="max-w-7xl mx-auto px-4 mt-6 space-y-8">
-    <!-- Executive KPI Overview -->
-    <section class="grid grid-cols-2 md:grid-cols-5 gap-4">
-      <div class="card p-4 border-l-4 border-l-amber-500">
-        <p class="text-xs text-slate-500 font-medium" data-i18n="kpiOwed">Total Owed</p>
-        <p class="text-xl font-bold text-slate-800 mt-1" id="kpiTotalOwed">Tk 0</p>
-      </div>
-      <div class="card p-4 border-l-4 border-l-rose-500">
-        <p class="text-xs text-slate-500 font-medium" data-i18n="kpiOverdue">Overdue Cash</p>
-        <p class="text-xl font-bold text-rose-600 mt-1" id="kpiTotalOverdue">Tk 0</p>
-      </div>
-      <div class="card p-4 border-l-4 border-l-orange-500">
-        <p class="text-xs text-slate-500 font-medium" data-i18n="kpiStock">Low Stock Alerts</p>
-        <p class="text-xl font-bold text-orange-600 mt-1" id="kpiLowStock">0</p>
-      </div>
-      <div class="card p-4 border-l-4 border-l-blue-500">
-        <p class="text-xs text-slate-500 font-medium" data-i18n="kpiLeads">Pending Follow-Ups</p>
-        <p class="text-xl font-bold text-blue-600 mt-1" id="kpiPendingLeads">0</p>
-      </div>
-      <div class="card p-4 border-l-4 border-l-purple-500 col-span-2 md:col-span-1">
-        <p class="text-xs text-slate-500 font-medium" data-i18n="kpiComplaints">Urgent Complaints</p>
-        <p class="text-xl font-bold text-purple-600 mt-1" id="kpiUrgentComplaints">0</p>
-      </div>
-    </section>
+  <p class="menu-label">WORKSPACE</p>
 
-    <!-- PROBLEM 1: CASH FLOW -->
-    <section class="card p-6">
-      <div class="flex flex-wrap justify-between items-center gap-2 border-b pb-4 mb-4">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">Problem 1 of 5</span>
-          <h2 class="text-lg font-bold mt-1" data-i18n="p1Title">Cash Flow: Customer Invoice & Overdue Tracker</h2>
-        </div>
-        <div class="text-sm font-semibold text-emerald-700">
-          <span data-i18n="paidLabel">Total Paid:</span> <span id="totalPaidDisplay">Tk 0</span>
-        </div>
-      </div>
+  <button class="nav-item active" data-page="overview">
+    <i data-lucide="layout-dashboard"></i> Overview
+  </button>
+  <button class="nav-item" data-page="cashflow">
+    <i data-lucide="wallet"></i> Cash Flow
+  </button>
+  <button class="nav-item" data-page="inventory">
+    <i data-lucide="package"></i> Inventory
+  </button>
+  <button class="nav-item" data-page="pricing">
+    <i data-lucide="calculator"></i> Smart Pricing
+  </button>
+  <button class="nav-item" data-page="sales">
+    <i data-lucide="users"></i> Sales & Leads
+  </button>
+  <button class="nav-item" data-page="support">
+    <i data-lucide="message-square"></i> Customer Support
+  </button>
+  <button class="nav-item" data-page="advisor">
+    <i data-lucide="brain-circuit"></i> AI Advisor
+  </button>
 
-      <form onsubmit="addInvoice(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 mb-4">
-        <input type="text" id="invClient" placeholder="Customer Name (e.g., Rahim Traders)" required class="border rounded-lg px-3 py-2 text-sm">
-        <input type="number" id="invAmount" placeholder="Amount in Tk (e.g., 5000)" required min="1" class="border rounded-lg px-3 py-2 text-sm">
-        <select id="invStatus" class="border rounded-lg px-3 py-2 text-sm">
-          <option value="OVERDUE">Overdue (Unpaid Late)</option>
-          <option value="PENDING">Pending (Due Soon)</option>
-          <option value="PAID">Paid</option>
-        </select>
-        <button type="submit" class="bg-emerald-700 hover:bg-emerald-800 text-white font-semibold rounded-lg px-4 py-2 text-sm transition" data-i18n="addInvBtn">+ Add Invoice</button>
-      </form>
+  <div class="sidebar-bottom">
+    <button class="nav-item" id="themeBtn">
+      <i data-lucide="moon"></i> Dark Mode
+    </button>
+    <div class="profile">
+      <div class="avatar">B</div>
+      <div><strong>Business Owner</strong><small>SME Account</small></div>
+    </div>
+  </div>
+</aside>
 
-      <div id="invoiceList" class="space-y-2"></div>
-    </section>
-    <!-- PROBLEM 2: INVENTORY -->
-    <section class="card p-6">
-      <div class="border-b pb-4 mb-4">
-        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">Problem 2 of 5</span>
-        <h2 class="text-lg font-bold mt-1" data-i18n="p2Title">Inventory: Stock & Reorder Alert System</h2>
-      </div>
+<main class="main">
 
-      <form onsubmit="addStockItem(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 mb-4">
-        <input type="text" id="itemName" placeholder="Product Name (e.g., Notebooks)" required class="border rounded-lg px-3 py-2 text-sm">
-        <input type="number" id="itemQty" placeholder="Current Stock (e.g., 12)" required min="0" class="border rounded-lg px-3 py-2 text-sm">
-        <input type="number" id="itemMin" placeholder="Reorder Alert Level (e.g., 10)" required min="1" class="border rounded-lg px-3 py-2 text-sm">
-        <button type="submit" class="bg-emerald-700 hover:bg-emerald-800 text-white font-semibold rounded-lg px-4 py-2 text-sm transition" data-i18n="addStockBtn">+ Add Product</button>
-      </form>
+<header class="topbar">
+  <div style="display:flex;align-items:center;gap:15px;flex:1">
+    <button class="icon-btn mobile-menu" id="menuBtn">
+      <i data-lucide="menu"></i>
+    </button>
+    <div class="search">
+      <i data-lucide="search"></i>
+      <input id="globalSearch" placeholder="Search records...">
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" onclick="alert('Notification center coming soon')">
+      <i data-lucide="bell"></i>
+    </button>
+    <div class="avatar">B</div>
+  </div>
+</header>
 
-      <div id="stockList" class="space-y-2"></div>
-    </section>
+<div class="content">
 
-    <!-- PROBLEM 3: PRICING & BREAK-EVEN -->
-    <section class="card p-6">
-      <div class="border-b pb-4 mb-4">
-        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">Problem 3 of 5</span>
-        <h2 class="text-lg font-bold mt-1" data-i18n="p3Title">Pricing: Smart Price & Break-Even Calculator</h2>
-      </div>
+<!-- OVERVIEW -->
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
-        <div class="space-y-4">
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="text-xs font-semibold text-slate-600">Unit Making Cost (Tk)</label>
-              <input type="number" id="unitCost" value="50" min="1" oninput="calcPricing()" class="w-full border rounded-lg px-3 py-2 text-sm mt-1">
-            </div>
-            <div>
-              <label class="text-xs font-semibold text-slate-600">Monthly Fixed Costs (Tk)</label>
-              <input type="number" id="fixedCost" value="10000" min="0" oninput="calcPricing()" class="w-full border rounded-lg px-3 py-2 text-sm mt-1">
-            </div>
-            <div>
-              <label class="text-xs font-semibold text-slate-600">Your Selling Price (Tk)</label>
-              <input type="number" id="sellPrice" value="100" min="1" oninput="calcPricing()" class="w-full border rounded-lg px-3 py-2 text-sm mt-1">
-            </div>
-            <div>
-              <label class="text-xs font-semibold text-slate-600">Target Profit Margin (%)</label>
-              <input type="number" id="targetMargin" value="40" min="1" max="90" oninput="calcPricing()" class="w-full border rounded-lg px-3 py-2 text-sm mt-1">
-            </div>
-          </div>
+<section class="page active" id="overview">
 
-          <div class="grid grid-cols-3 gap-3 bg-slate-50 p-4 rounded-xl border">
-            <div>
-              <p class="text-xs text-slate-500">Profit / Unit</p>
-              <p class="text-lg font-bold" id="profitPerUnit">Tk 50</p>
-            </div>
-            <div>
-              <p class="text-xs text-slate-500">Break-Even Point</p>
-              <p class="text-lg font-bold text-emerald-700" id="breakEvenUnits">200 units</p>
-            </div>
-            <div>
-              <p class="text-xs text-slate-500">Recommended Price</p>
-              <p class="text-lg font-bold text-blue-700" id="recPrice">Tk 84</p>
-            </div>
-          </div>
-          <p id="pricingWarning" class="text-xs font-semibold text-rose-600 hidden"></p>
-        </div>
+<div class="welcome">
+  <div>
+    <h1>Business Overview</h1>
+    <p>Welcome back! Here's your business performance.</p>
+  </div>
+  <span class="badge">Demo Workspace</span>
+</div>
 
-        <div class="bg-white p-3 rounded-xl border">
-          <canvas id="breakEvenChart" height="180"></canvas>
-        </div>
-      </div>
-    </section>
-    <!-- PROBLEM 4: SALES LEADS -->
-    <section class="card p-6">
-      <div class="border-b pb-4 mb-4">
-        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">Problem 4 of 5</span>
-        <h2 class="text-lg font-bold mt-1" data-i18n="p4Title">Sales: Customer Lead & Follow-Up Tracker</h2>
-      </div>
+<div class="stats">
 
-      <form onsubmit="addLead(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 mb-4">
-        <input type="text" id="leadName" placeholder="Buyer Name (e.g., Nadia Islam)" required class="border rounded-lg px-3 py-2 text-sm">
-        <input type="text" id="leadPhone" placeholder="Phone (e.g., 01711-000000)" required class="border rounded-lg px-3 py-2 text-sm">
-        <input type="text" id="leadNote" placeholder="Inquiry (e.g., Asked wholesale price)" required class="border rounded-lg px-3 py-2 text-sm">
-        <button type="submit" class="bg-emerald-700 hover:bg-emerald-800 text-white font-semibold rounded-lg px-4 py-2 text-sm transition" data-i18n="addLeadBtn">+ Save Lead</button>
-      </form>
+  <div class="card">
+    <div class="stat-head">Total Revenue <i data-lucide="wallet"></i></div>
+    <h2 class="stat-value" id="revenueStat">৳0</h2>
+    <span class="small green">Recorded sales</span>
+  </div>
 
-      <div id="leadList" class="space-y-2"></div>
-    </section>
+  <div class="card">
+    <div class="stat-head">Total Expenses <i data-lucide="receipt"></i></div>
+    <h2 class="stat-value" id="expenseStat">৳0</h2>
+    <span class="small">Recorded expenses</span>
+  </div>
 
-    <!-- PROBLEM 5: CUSTOMER COMPLAINTS -->
-    <section class="card p-6">
-      <div class="border-b pb-4 mb-4">
-        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">Problem 5 of 5</span>
-        <h2 class="text-lg font-bold mt-1" data-i18n="p5Title">Customers: AI Smart Complaint Triage & Reply Desk</h2>
-      </div>
+  <div class="card">
+    <div class="stat-head">Net Profit <i data-lucide="trending-up"></i></div>
+    <h2 class="stat-value" id="profitStat">৳0</h2>
+    <span class="small green">Revenue - Expenses</span>
+  </div>
 
-      <form onsubmit="addMessage(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 mb-4">
-        <input type="text" id="msgSender" placeholder="Customer Name" required class="border rounded-lg px-3 py-2 text-sm">
-        <input type="text" id="msgText" placeholder="Message (e.g., My order arrived broken!)" required class="sm:col-span-2 border rounded-lg px-3 py-2 text-sm">
-        <button type="submit" class="bg-emerald-700 hover:bg-emerald-800 text-white font-semibold rounded-lg px-4 py-2 text-sm transition" data-i18n="analyzeMsgBtn">Analyze & Add</button>
-      </form>
+  <div class="card">
+    <div class="stat-head">Pending Dues <i data-lucide="clock"></i></div>
+    <h2 class="stat-value" id="dueStat">৳0</h2>
+    <span class="small">Unpaid invoices</span>
+  </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div id="messageList" class="space-y-2"></div>
-        <div class="bg-slate-50 border rounded-xl p-4 flex flex-col justify-between">
-          <div>
-            <span class="text-xs font-bold uppercase text-emerald-700">AI Suggested Reply Draft</span>
-            <textarea id="replyDraftBox" rows="4" class="w-full mt-2 border rounded-lg p-3 text-sm bg-white" placeholder="Click any customer message on the left to generate a reply..."></textarea>
-          </div>
-          <button onclick="copyReply()" class="mt-3 self-end bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold px-4 py-2 rounded-lg transition">
-            Copy Reply Text
-          </button>
-        </div>
-      </div>
-    </section>
+</div>
 
-  </main>
-  <script>
-    let currentLang = 'en';
-    const i18n = {
-      en: {
-        appTitle: "BizPulse AI",
-        appSub: "5-in-1 Smart SME Business Command Center",
-        resetBtn: "Reset Demo",
-        kpiOwed: "Total Owed",
-        kpiOverdue: "Overdue Cash",
-        kpiStock: "Low Stock Alerts",
-        kpiLeads: "Pending Follow-Ups",
-        kpiComplaints: "Urgent Complaints",
-        paidLabel: "Total Paid:",
-        p1Title: "Cash Flow: Customer Invoice & Overdue Tracker",
-        p2Title: "Inventory: Stock & Reorder Alert System",
-        p3Title: "Pricing: Smart Price & Break-Even Calculator",
-        p4Title: "Sales: Customer Lead & Follow-Up Tracker",
-        p5Title: "Customers: AI Smart Complaint Triage & Reply Desk",
-        addInvBtn: "+ Add Invoice",
-        addStockBtn: "+ Add Product",
-        addLeadBtn: "+ Save Lead",
-        analyzeMsgBtn: "Analyze & Add"
+<div class="grid">
+
+  <div class="card">
+    <h3>Revenue Analytics</h3>
+    <p class="card-sub">Your recent financial performance</p>
+    <div class="chart-box">
+      <canvas id="revenueChart"></canvas>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Business Insights</h3>
+    <p class="card-sub">Smart operational reminders</p>
+
+    <div class="insight">
+      <i data-lucide="package"></i>
+      <div><strong>Inventory</strong><p id="stockInsight">Review your stock levels regularly.</p></div>
+    </div>
+
+    <div class="insight">
+      <i data-lucide="wallet"></i>
+      <div><strong>Cash Flow</strong><p>Keep track of outstanding customer payments.</p></div>
+    </div>
+
+    <div class="insight">
+      <i data-lucide="brain-circuit"></i>
+      <div><strong>AI Advisor</strong><p>Ask your AI assistant for a business summary.</p></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="card">
+  <h3>Recent Transactions</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Customer</th><th>Amount</th><th>Status</th></tr></thead>
+      <tbody id="recentTransactions"></tbody>
+    </table>
+  </div>
+</div>
+
+</section>
+
+<!-- CASH FLOW -->
+
+<section class="page" id="cashflow">
+  <div class="section-head">
+    <h1>Cash Flow Management</h1>
+    <button class="btn" onclick="openModal('invoiceModal')">+ Add Invoice</button>
+  </div>
+
+  <div class="card">
+    <h3>Invoices & Payments</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Customer</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody id="invoiceTable"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- INVENTORY -->
+
+<section class="page" id="inventory">
+  <div class="section-head">
+    <h1>Inventory Management</h1>
+    <button class="btn" onclick="openModal('productModal')">+ Add Product</button>
+  </div>
+
+  <div class="card">
+    <h3>Product Stock</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Product</th><th>Quantity</th><th>Price</th><th>Stock Status</th></tr></thead>
+        <tbody id="productTable"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+
+<section class="page" id="pricing">
+  <div class="section-head"><h1>Smart Pricing Calculator</h1></div>
+
+  <div class="card">
+    <h3>Calculate Your Selling Price</h3>
+    <div class="form-grid">
+      <div class="field"><label>Product Cost (৳)</label><input type="number" id="cost" value="100"></div>
+      <div class="field"><label>Target Profit Margin (%)</label><input type="number" id="margin" value="25"></div>
+    </div>
+    <button class="btn" onclick="calculatePrice()">Calculate Price</button>
+    <div id="priceResult" style="margin-top:22px"></div>
+  </div>
+</section>
+
+<!-- SALES -->
+
+<section class="page" id="sales">
+  <div class="section-head">
+    <h1>Sales & Leads</h1>
+    <button class="btn" onclick="openModal('leadModal')">+ Add Lead</button>
+  </div>
+  <div class="card">
+    <h3>Customer Leads</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Name</th><th>Interest</th><th>Status</th></tr></thead>
+        <tbody id="leadTable"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- SUPPORT -->
+
+<section class="page" id="support">
+  <div class="section-head">
+    <h1>Customer Support</h1>
+    <button class="btn" onclick="openModal('complaintModal')">+ New Complaint</button>
+  </div>
+  <div class="card">
+    <h3>Customer Complaints</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Customer</th><th>Complaint</th><th>Priority</th><th>AI Suggestion</th></tr></thead>
+        <tbody id="complaintTable"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- AI ADVISOR -->
+
+<section class="page" id="advisor">
+  <div class="section-head"><h1>AI Business Advisor</h1></div>
+  <div class="card chat">
+    <h3><i data-lucide="brain-circuit"></i> Your Business Assistant</h3>
+    <p class="card-sub">Ask questions about your business records.</p>
+
+    <div class="chat-messages" id="chatMessages">
+      <div class="message ai">Hello! I am BizPulse AI. Ask me about your revenue, profit, inventory or customers.</div>
+    </div>
+
+    <form class="chat-form" id="chatForm">
+      <input id="chatInput" placeholder="Ask about your business..." required>
+      <button class="btn">Send</button>
+    </form>
+  </div>
+</section>
+
+</div>
+</main>
+</div>
+
+<!-- INVOICE MODAL -->
+
+<div class="modal" id="invoiceModal">
+<div class="modal-content">
+  <div class="modal-header"><h3>New Invoice</h3><button class="close" onclick="closeModals()">✕</button></div>
+  <form id="invoiceForm">
+    <div class="field"><label>Customer Name</label><input name="customer" required></div>
+    <div class="field" style="margin-top:15px"><label>Amount (৳)</label><input name="amount" type="number" min="1" required></div>
+    <div class="field" style="margin-top:15px"><label>Status</label><select name="status"><option>Paid</option><option>Unpaid</option></select></div>
+    <button class="btn" style="margin-top:20px">Save Invoice</button>
+  </form>
+</div>
+</div>
+
+<!-- PRODUCT MODAL -->
+
+<div class="modal" id="productModal">
+<div class="modal-content">
+  <div class="modal-header"><h3>Add Product</h3><button class="close" onclick="closeModals()">✕</button></div>
+  <form id="productForm">
+    <div class="field"><label>Product Name</label><input name="name" required></div>
+    <div class="form-grid">
+      <div class="field"><label>Quantity</label><input name="quantity" type="number" min="0" required></div>
+      <div class="field"><label>Price (৳)</label><input name="price" type="number" min="0" required></div>
+    </div>
+    <button class="btn">Save Product</button>
+  </form>
+</div>
+</div>
+
+<!-- LEAD MODAL -->
+
+<div class="modal" id="leadModal">
+<div class="modal-content">
+  <div class="modal-header"><h3>New Lead</h3><button class="close" onclick="closeModals()">✕</button></div>
+  <form id="leadForm">
+    <div class="field"><label>Customer Name</label><input name="name" required></div>
+    <div class="field" style="margin-top:15px"><label>Interested Product</label><input name="interest" required></div>
+    <div class="field" style="margin-top:15px"><label>Status</label><select name="status"><option>New</option><option>Contacted</option><option>Interested</option><option>Converted</option></select></div>
+    <button class="btn" style="margin-top:20px">Save Lead</button>
+  </form>
+</div>
+</div>
+
+<!-- COMPLAINT MODAL -->
+
+<div class="modal" id="complaintModal">
+<div class="modal-content">
+  <div class="modal-header"><h3>New Complaint</h3><button class="close" onclick="closeModals()">✕</button></div>
+  <form id="complaintForm">
+    <div class="field"><label>Customer Name</label><input name="customer" required></div>
+    <div class="field" style="margin-top:15px"><label>Complaint</label><textarea name="message" required></textarea></div>
+    <button class="btn" style="margin-top:20px">Analyze Complaint</button>
+  </form>
+</div>
+</div>
+
+<script>
+// STORAGE
+const load = key => {
+  try { return JSON.parse(localStorage.getItem(key)) || []; }
+  catch { return []; }
+};
+
+let invoices = load("bp_invoices");
+let products = load("bp_products");
+let leads = load("bp_leads");
+let complaints = load("bp_complaints");
+
+const save = () => {
+  localStorage.setItem("bp_invoices",JSON.stringify(invoices));
+  localStorage.setItem("bp_products",JSON.stringify(products));
+  localStorage.setItem("bp_leads",JSON.stringify(leads));
+  localStorage.setItem("bp_complaints",JSON.stringify(complaints));
+};
+
+const money = n => "৳"+Number(n).toLocaleString("en-BD");
+
+function openModal(id) {
+  document.getElementById(id).classList.add("show");
+}
+
+function closeModals() {
+  document.querySelectorAll(".modal").forEach(m=>m.classList.remove("show"));
+}
+
+// NAVIGATION
+document.querySelectorAll(".nav-item[data-page]").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    document.querySelectorAll(".nav-item[data-page]").forEach(b=>b.classList.remove("active"));
+    document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+
+    btn.classList.add("active");
+    document.getElementById(btn.dataset.page).classList.add("active");
+
+    document.getElementById("sidebar").classList.remove("open");
+    render();
+  });
+});
+
+document.getElementById("menuBtn").onclick=()=>{
+  document.getElementById("sidebar").classList.toggle("open");
+};
+
+// THEME
+document.getElementById("themeBtn").onclick=()=>{
+  document.body.classList.toggle("dark");
+};
+
+// INVOICES
+document.getElementById("invoiceForm").onsubmit=e=>{
+  e.preventDefault();
+  const f=new FormData(e.target);
+
+  invoices.push({
+    id:Date.now(),
+    customer:f.get("customer"),
+    amount:Number(f.get("amount")),
+    status:f.get("status")
+  });
+
+  save();render();e.target.reset();closeModals();
+};
+
+// PRODUCTS
+document.getElementById("productForm").onsubmit=e=>{
+  e.preventDefault();
+  const f=new FormData(e.target);
+
+  products.push({
+    id:Date.now(),
+    name:f.get("name"),
+    quantity:Number(f.get("quantity")),
+    price:Number(f.get("price"))
+  });
+
+  save();render();e.target.reset();closeModals();
+};
+
+// LEADS
+document.getElementById("leadForm").onsubmit=e=>{
+  e.preventDefault();
+  const f=new FormData(e.target);
+
+  leads.push({
+    id:Date.now(),
+    name:f.get("name"),
+    interest:f.get("interest"),
+    status:f.get("status")
+  });
+
+  save();render();e.target.reset();closeModals();
+};
+
+// COMPLAINTS
+document.getElementById("complaintForm").onsubmit=e=>{
+  e.preventDefault();
+  const f=new FormData(e.target);
+  const message=f.get("message").toLowerCase();
+
+  let category="General";
+  let priority="Medium";
+  let suggestion="Review the customer's issue and contact them.";
+
+  if(/delivery|order|late|ডেলিভারি|অর্ডার/.test(message)){
+    category="Delivery";
+    priority="High";
+    suggestion="Verify order status and provide an update.";
+  } else if(/refund|money|payment|টাকা|রিফান্ড/.test(message)){
+    category="Payment";
+    priority="High";
+    suggestion="Verify payment records and review the refund request.";
+  } else if(/quality|broken|damaged|নষ্ট/.test(message)){
+    category="Product";
+    suggestion="Review product quality and available replacement options.";
+  }
+
+  complaints.push({
+    id:Date.now(),
+    customer:f.get("customer"),
+    message:f.get("message"),
+    category,priority,suggestion
+  });
+
+  save();render();e.target.reset();closeModals();
+};
+
+// PRICING
+function calculatePrice(){
+  const cost=Number(document.getElementById("cost").value);
+  const margin=Number(document.getElementById("margin").value);
+
+  if(cost<0 || margin<0 || margin>=100){
+    alert("Enter valid cost and margin. Margin must be below 100%.");
+    return;
+  }
+
+  const price=cost/(1-margin/100);
+  const profit=price-cost;
+
+  document.getElementById("priceResult").innerHTML=`
+    <div class="insight">
+      <div><strong>Suggested Selling Price: ${money(price.toFixed(2))}</strong>
+      <p>Profit per unit: ${money(profit.toFixed(2))}</p>
+      <p>Target Margin: ${margin}%</p></div>
+    </div>`;
+}
+
+// AI ADVISOR - LOCAL DATA SUMMARY DEMO
+function getLocalAnswer(question){
+  const q=question.toLowerCase();
+
+  const revenue=invoices.filter(x=>x.status==="Paid").reduce((s,x)=>s+x.amount,0);
+  const due=invoices.filter(x=>x.status==="Unpaid").reduce((s,x)=>s+x.amount,0);
+  const stock=products.filter(x=>x.quantity<=5);
+
+  if(/revenue|sales|বিক্রি|আয়/.test(q))
+    return `Recorded paid invoice total: ${money(revenue)}. This is based on your current saved records.`;
+
+  if(/due|unpaid|বাকি/.test(q))
+    return `Total unpaid invoice amount: ${money(due)}.`;
+
+  if(/stock|inventory|পণ্য/.test(q))
+    return stock.length
+      ? `Products with 5 or fewer units: ${stock.map(x=>x.name).join(", ")}.`
+      : "No products currently meet the low-stock threshold of 5 units.";
+
+  if(/profit|লাভ/.test(q))
+    return `Paid revenue is ${money(revenue)}. Add expense tracking to calculate your actual net profit.`;
+
+  if(/complaint|সমস্যা/.test(q))
+    return `You currently have ${complaints.length} recorded customer complaints.`;
+
+  return `Your business currently has ${invoices.length} invoices, ${products.length} products, ${leads.length} leads and ${complaints.length} complaints. Ask me about revenue, dues, inventory or complaints.`;
+}
+
+document.getElementById("chatForm").onsubmit=e=>{
+  e.preventDefault();
+
+  const input=document.getElementById("chatInput");
+  const question=input.value.trim();
+  if(!question)return;
+
+  const messages=document.getElementById("chatMessages");
+
+  const user=document.createElement("div");
+  user.className="message user";
+  user.textContent=question;
+  messages.appendChild(user);
+
+  const answer=document.createElement("div");
+  answer.className="message ai";
+  answer.textContent=getLocalAnswer(question);
+  messages.appendChild(answer);
+
+  input.value="";
+  messages.scrollTop=messages.scrollHeight;
+};
+
+// RENDER TABLES
+function render(){
+  const paid=invoices.filter(x=>x.status==="Paid").reduce((s,x)=>s+x.amount,0);
+  const due=invoices.filter(x=>x.status==="Unpaid").reduce((s,x)=>s+x.amount,0);
+
+  document.getElementById("revenueStat").textContent=money(paid);
+  document.getElementById("expenseStat").textContent=money(0)+"*";
+  document.getElementById("profitStat").textContent=money(paid);
+  document.getElementById("dueStat").textContent=money(due);
+
+  document.getElementById("invoiceTable").innerHTML=invoices.map(x=>`
+    <tr>
+      <td>${escapeHTML(x.customer)}</td>
+      <td>${money(x.amount)}</td>
+      <td><span class="status ${x.status==="Paid"?"":"warning"}">${x.status}</span></td>
+      <td><button class="icon-btn" onclick="deleteItem('invoice',${x.id})">Delete</button></td>
+    </tr>`).join("") || `<tr><td colspan="4" class="empty">No invoices yet</td></tr>`;
+
+  document.getElementById("productTable").innerHTML=products.map(x=>`
+    <tr>
+      <td>${escapeHTML(x.name)}</td>
+      <td>${x.quantity}</td>
+      <td>${money(x.price)}</td>
+      <td><span class="status ${x.quantity<=5?"danger":""}">${x.quantity<=5?"Low Stock":"Available"}</span></td>
+    </tr>`).join("") || `<tr><td colspan="4" class="empty">No products yet</td></tr>`;
+
+  document.getElementById("leadTable").innerHTML=leads.map(x=>`
+    <tr>
+      <td>${escapeHTML(x.name)}</td>
+      <td>${escapeHTML(x.interest)}</td>
+      <td><span class="status">${escapeHTML(x.status)}</span></td>
+    </tr>`).join("") || `<tr><td colspan="3" class="empty">No leads yet</td></tr>`;
+
+  document.getElementById("complaintTable").innerHTML=complaints.map(x=>`
+    <tr>
+      <td>${escapeHTML(x.customer)}</td>
+      <td>${escapeHTML(x.category)}</td>
+      <td><span class="status ${x.priority==="High"?"danger":"warning"}">${x.priority}</span></td>
+      <td>${escapeHTML(x.suggestion)}</td>
+    </tr>`).join("") || `<tr><td colspan="4" class="empty">No complaints yet</td></tr>`;
+
+  document.getElementById("recentTransactions").innerHTML=invoices.slice(-5).reverse().map(x=>`
+    <tr>
+      <td>${escapeHTML(x.customer)}</td>
+      <td>${money(x.amount)}</td>
+      <td><span class="status ${x.status==="Paid"?"":"warning"}">${x.status}</span></td>
+    </tr>`).join("") || `<tr><td colspan="3" class="empty">No transactions yet</td></tr>`;
+
+  document.getElementById("stockInsight").textContent=
+    products.filter(x=>x.quantity<=5).length+" products have low stock.";
+
+  if(window.revenueChart)window.revenueChart.destroy();
+
+  const canvas=document.getElementById("revenueChart");
+  if(canvas){
+    const ctx=canvas.getContext("2d");
+    window.revenueChart=new Chart(ctx,{
+      type:"line",
+      data:{
+        labels:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
+        datasets:[{
+          label:"Paid Revenue",
+          data:[0,0,0,0,0,0,paid],
+          borderColor:"#4263eb",
+          backgroundColor:"rgba(66,99,235,.12)",
+          fill:true,
+          tension:.4
+        }]
       },
-      bn: {
-        appTitle: "বিজপালস AI (BizPulse)",
-        appSub: "ক্ষুদ্র ও মাঝারি ব্যবসার ৫-ইন-১ স্মার্ট ড্যাশবোর্ড",
-        resetBtn: "ডেমো রিসেট",
-        kpiOwed: "মোট বকেয়া (Owed)",
-        kpiOverdue: "মেয়াদোত্তীর্ণ বকেয়া",
-        kpiStock: "স্টক সতর্কতা",
-        kpiLeads: "ফলো-আপ বাকি",
-        kpiComplaints: "জরুরি অভিযোগ",
-        paidLabel: "মোট পরিশোধিত:",
-        p1Title: "১. ক্যাশ ফ্লো: বকেয়া ইনভয়েস ট্র্যাকার",
-        p2Title: "২. ইনভেন্টরি: স্টক ও রি-অর্ডার অ্যালার্ট",
-        p3Title: "৩. প্রাইসিং: বিক্রয়মূল্য ও ব্রেক-ইভেন ক্যালকুলেটর",
-        p4Title: "৪. সেলস: কাস্টমার লিড ও ফলো-আপ ট্র্যাকার",
-        p5Title: "৫. কাস্টমার সাপোর্ট: অভিযোগ শনাক্তকরণ ও রিপ্লাই",
-        addInvBtn: "+ ইনভয়েস যোগ করুন",
-        addStockBtn: "+ পণ্য যোগ করুন",
-        addLeadBtn: "+ লিড সেভ করুন",
-        analyzeMsgBtn: "বিশ্লেষণ ও যোগ করুন"
+      options:{
+        responsive:true,
+        maintainAspectRatio:false,
+        plugins:{legend:{display:false}}
       }
-    };
+    });
+  }
 
-    const defaultData = {
-      invoices: [
-        { id: 1, client: "Invoice 101 — Karwan Bazar Store", amount: 5000, status: "OVERDUE" },
-        { id: 2, client: "Invoice 102 — Uttara Mart", amount: 7000, status: "OVERDUE" },
-        { id: 3, client: "Invoice 103 — Dhanmondi Books", amount: 3000, status: "PAID" }
-      ],
-      stock: [
-        { id: 1, name: "Notebooks (A4)", qty: 7, min: 10 },
-        { id: 2, name: "Ballpoint Pens", qty: 62, min: 20 },
-        { id: 3, name: "Document Folders", qty: 39, min: 15 }
-      ],
-      leads: [
-        { id: 1, name: "Lead A — Tanvir Ahmed", phone: "01712-345678", note: "Asked for wholesale price", status: "FOLLOW_UP" },
-        { id: 2, name: "Lead B — Sumaiya Akter", phone: "01819-876543", note: "Visited the shop yesterday", status: "FOLLOW_UP" },
-        { id: 3, name: "Lead C — Rafiqul Islam", phone: "01911-223344", note: "Called for catalog", status: "CONTACTED" }
-      ],
-      messages: [
-        { id: 1, sender: "Arif", text: "My order arrived broken! Please fix this.", type: "COMPLAINT" },
-        { id: 2, sender: "Mitu", text: "What time do you open tomorrow?", type: "QUESTION" },
-        { id: 3, sender: "Sajid", text: "Great service and fast delivery, thanks!", type: "PRAISE" }
-      ]
-    };
+  lucide.createIcons();
+}
 
-    let state = JSON.parse(localStorage.getItem('bizpulse_state')) || JSON.parse(JSON.stringify(defaultData));
-    let beChart = null;
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+}
 
-    function saveState() {
-      localStorage.setItem('bizpulse_state', JSON.stringify(state));
-      renderAll();
-    }
+function deleteItem(type,id){
+  if(!confirm("Delete this record?"))return;
+  if(type==="invoice")invoices=invoices.filter(x=>x.id!==id);
+  save();render();
+}
 
-    function resetDemo() {
-      state = JSON.parse(JSON.stringify(defaultData));
-      saveState();
-    }
+document.getElementById("globalSearch").addEventListener("input",e=>{
+  const q=e.target.value.toLowerCase();
+  document.querySelectorAll("tbody tr").forEach(row=>{
+    row.style.display=row.textContent.toLowerCase().includes(q)?"":"none";
+  });
+});
 
-    function toggleLang() {
-      currentLang = currentLang === 'en' ? 'bn' : 'en';
-      document.getElementById('langBtn').innerText = currentLang === 'en' ? 'বাংলায় দেখুন' : 'Switch to English';
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (i18n[currentLang][key]) el.innerText = i18n[currentLang][key];
-      });
-    }
+render();
+lucide.createIcons();
+</script>
 
-    // 1. Invoices
-    function addInvoice(e) {
-      e.preventDefault();
-      state.invoices.unshift({
-        id: Date.now(),
-        client: document.getElementById('invClient').value,
-        amount: Number(document.getElementById('invAmount').value),
-        status: document.getElementById('invStatus').value
-      });
-      e.target.reset();
-      saveState();
-    }
-    function markPaid(id) {
-      const inv = state.invoices.find(i => i.id === id);
-      if (inv) inv.status = 'PAID';
-      saveState();
-    }
-
-    // 2. Inventory
-    function addStockItem(e) {
-      e.preventDefault();
-      state.stock.unshift({
-        id: Date.now(),
-        name: document.getElementById('itemName').value,
-        qty: Number(document.getElementById('itemQty').value),
-        min: Number(document.getElementById('itemMin').value)
-      });
-      e.target.reset();
-      saveState();
-    }
-    function updateStock(id, delta) {
-      const item = state.stock.find(s => s.id === id);
-      if (item) item.qty = Math.max(0, item.qty + delta);
-      saveState();
-    }
-
-    // 3. Pricing & Break-Even
-    function calcPricing() {
-      const unitCost = Number(document.getElementById('unitCost').value) || 0;
-      const fixedCost = Number(document.getElementById('fixedCost').value) || 0;
-      const sellPrice = Number(document.getElementById('sellPrice').value) || 0;
-      const margin = Number(document.getElementById('targetMargin').value) || 0;
-
-      const profit = sellPrice - unitCost;
-      const recPrice = margin < 100 ? Math.ceil(unitCost / (1 - margin / 100)) : unitCost * 2;
-      document.getElementById('profitPerUnit').innerText = `Tk ${profit}`;
-      document.getElementById('recPrice').innerText = `Tk ${recPrice}`;
-
-      const warnEl = document.getElementById('pricingWarning');
-      let beUnits = 0;
-
-      if (profit <= 0) {
-        document.getElementById('breakEvenUnits').innerText = "Never (Loss)";
-        warnEl.innerText = "Warning: Selling price does not cover unit making cost!";
-        warnEl.classList.remove('hidden');
-      } else {
-        beUnits = Math.ceil(fixedCost / profit);
-        document.getElementById('breakEvenUnits').innerText = `${beUnits} units`;
-        warnEl.classList.add('hidden');
-      }
-
-      const maxUnits = Math.max(beUnits * 2, 100);
-      const labels = [0, Math.round(maxUnits * 0.25), Math.round(maxUnits * 0.5), Math.round(maxUnits * 0.75), maxUnits];
-      const salesData = labels.map(u => u * sellPrice);
-      const costData = labels.map(u => fixedCost + u * unitCost);
-
-      if (beChart) beChart.destroy();
-      const ctx = document.getElementById('breakEvenChart').getContext('2d');
-      beChart = new Chart(ctx, {
-        type: 'line',
-        data: {
-          labels: labels.map(u => `${u} u`),
-          datasets: [
-            { label: 'Total Sales (Tk)', data: salesData, borderColor: '#059669', backgroundColor: 'rgba(5,150,105,0.1)', tension: 0.1 },
-            { label: 'Total Cost (Tk)', data: costData, borderColor: '#e11d48', backgroundColor: 'rgba(225,29,72,0.1)', tension: 0.1 }
-          ]
-        },
-        options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
-      });
-    }
-    // 4. Leads
-    function addLead(e) {
-      e.preventDefault();
-      state.leads.unshift({
-        id: Date.now(),
-        name: document.getElementById('leadName').value,
-        phone: document.getElementById('leadPhone').value,
-        note: document.getElementById('leadNote').value,
-        status: "FOLLOW_UP"
-      });
-      e.target.reset();
-      saveState();
-    }
-    function markContacted(id) {
-      const lead = state.leads.find(l => l.id === id);
-      if (lead) lead.status = 'CONTACTED';
-      saveState();
-    }
-
-    // 5. Complaints AI Classifier
-    function classifyText(text) {
-      const t = text.toLowerCase();
-      const complaintWords = ['broken', 'late', 'wrong', 'bad', 'damage', 'refund', 'missing', 'worst', 'issue', 'problem', 'ভাঙ্গা', 'নষ্ট', 'দেরি', 'ভুল', 'সমস্যা'];
-      const praiseWords = ['thanks', 'thank', 'great', 'good', 'awesome', 'love', 'fast', 'ধন্যবাদ', 'ভালো', 'দারুণ'];
-      if (complaintWords.some(w => t.includes(w))) return 'COMPLAINT';
-      if (praiseWords.some(w => t.includes(w))) return 'PRAISE';
-      return 'QUESTION';
-    }
-
-    function addMessage(e) {
-      e.preventDefault();
-      const sender = document.getElementById('msgSender').value;
-      const text = document.getElementById('msgText').value;
-      const type = classifyText(text);
-      state.messages.unshift({ id: Date.now(), sender, text, type });
-      e.target.reset();
-      saveState();
-      selectMessage(state.messages[0].id);
-    }
-
-    function selectMessage(id) {
-      const msg = state.messages.find(m => m.id === id);
-      if (!msg) return;
-      let draft = "";
-      if (msg.type === 'COMPLAINT') {
-        draft = `Hello ${msg.sender}, we are truly sorry for the trouble with your order. Please share your order number so we can send a free replacement or resolve this immediately.`;
-      } else if (msg.type === 'PRAISE') {
-        draft = `Thank you so much ${msg.sender}! We are thrilled you had a great experience and look forward to serving you again.`;
-      } else {
-        draft = `Hello ${msg.sender}, thank you for reaching out! Our shop is open daily from 10:00 AM to 9:00 PM. Let us know how we can assist you.`;
-      }
-      document.getElementById('replyDraftBox').value = draft;
-    }
-
-    function copyReply() {
-      const box = document.getElementById('replyDraftBox');
-      box.select();
-      navigator.clipboard.writeText(box.value);
-    }
-
-    function renderAll() {
-      // KPIs & Invoices
-      let totalOwed = 0, totalOverdue = 0, totalPaid = 0;
-      const invHtml = state.invoices.map(inv => {
-        if (inv.status === 'PAID') totalPaid += inv.amount;
-        else {
-          totalOwed += inv.amount;
-          if (inv.status === 'OVERDUE') totalOverdue += inv.amount;
-        }
-        const isOverdue = inv.status === 'OVERDUE';
-        const isPaid = inv.status === 'PAID';
-        return `
-          <div class="flex flex-wrap items-center justify-between p-3 rounded-xl border ${isOverdue ? 'bg-rose-50 border-rose-200' : isPaid ? 'bg-emerald-50/50 border-emerald-200' : 'bg-amber-50 border-amber-200'}">
-            <div>
-              <p class="font-semibold text-sm">${inv.client}</p>
-              <p class="text-xs text-slate-600">Tk ${inv.amount.toLocaleString()}</p>
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="text-xs font-bold px-2.5 py-1 rounded-full ${isOverdue ? 'bg-rose-600 text-white' : isPaid ? 'bg-emerald-600 text-white' : 'bg-amber-500 text-white'}">${inv.status}</span>
-              ${!isPaid ? `<button onclick="markPaid(${inv.id})" class="text-xs bg-white border hover:bg-slate-100 px-2.5 py-1 rounded-lg font-medium">Mark Paid</button>` : ''}
-            </div>
-          </div>`;
-      }).join('');
-      document.getElementById('invoiceList').innerHTML = invHtml;
-      document.getElementById('kpiTotalOwed').innerText = `Tk ${totalOwed.toLocaleString()}`;
-      document.getElementById('kpiTotalOverdue').innerText = `Tk ${totalOverdue.toLocaleString()}`;
-      document.getElementById('totalPaidDisplay').innerText = `Tk ${totalPaid.toLocaleString()}`;
-
-      // Stock
-      let lowStockCount = 0;
-      const stockHtml = state.stock.map(item => {
-        const isLow = item.qty <= item.min;
-        if (isLow) lowStockCount++;
-        return `
-          <div class="flex flex-wrap items-center justify-between p-3 rounded-xl border ${isLow ? 'bg-rose-50 border-rose-200' : 'bg-white'}">
-            <div>
-              <p class="font-semibold text-sm">${item.name}</p>
-              <p class="text-xs text-slate-500">In Stock: <strong>${item.qty}</strong> (Reorder at ≤ ${item.min})</p>
-            </div>
-            <div class="flex items-center gap-2">
-              <button onclick="updateStock(${item.id}, -1)" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 rounded-lg text-xs font-bold">-1 Sale</button>
-              <button onclick="updateStock(${item.id}, 10)" class="px-2.5 py-1 bg-emerald-100 hover:bg-emerald-200 text-emerald-800 rounded-lg text-xs font-bold">+10 Restock</button>
-              <span class="text-xs font-bold px-2.5 py-1 rounded-full ${isLow ? 'bg-rose-600 text-white' : 'bg-emerald-600 text-white'}">${isLow ? 'REORDER' : 'OK'}</span>
-            </div>
-          </div>`;
-      }).join('');
-      document.getElementById('stockList').innerHTML = stockHtml;
-      document.getElementById('kpiLowStock').innerText = lowStockCount;
-
-      // Leads
-      let pendingLeads = 0;
-      const leadHtml = state.leads.map(lead => {
-        const isPending = lead.status === 'FOLLOW_UP';
-        if (isPending) pendingLeads++;
-        return `
-          <div class="flex flex-wrap items-center justify-between p-3 rounded-xl border ${isPending ? 'bg-blue-50/50 border-blue-200' : 'bg-white'}">
-            <div>
-              <p class="font-semibold text-sm">${lead.name} <span class="text-xs font-normal text-slate-500">(${lead.phone})</span></p>
-              <p class="text-xs text-slate-600">${lead.note}</p>
-            </div>
-            <div>
-              ${isPending
-                ? `<button onclick="markContacted(${lead.id})" class="text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded-lg">FOLLOW UP</button>`
-                : `<span class="text-xs font-bold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">CONTACTED</span>`}
-            </div>
-          </div>`;
-      }).join('');
-      document.getElementById('leadList').innerHTML = leadHtml;
-      document.getElementById('kpiPendingLeads').innerText = pendingLeads;
-
-      // Messages (Pin Complaints at top)
-      const sortedMsgs = [...state.messages].sort((a, b) => (a.type === 'COMPLAINT' ? -1 : 1));
-      let complaintCount = 0;
-      const msgHtml = sortedMsgs.map(msg => {
-        const isComp = msg.type === 'COMPLAINT';
-        if (isComp) complaintCount++;
-        return `
-          <div onclick="selectMessage(${msg.id})" class="cursor-pointer p-3 rounded-xl border transition hover:shadow-sm ${isComp ? 'bg-rose-50 border-rose-200' : 'bg-white'}">
-            <div class="flex justify-between items-center mb-1">
-              <span class="font-semibold text-xs text-slate-700">${msg.sender}</span>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${isComp ? 'bg-rose-600 text-white' : msg.type === 'PRAISE' ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-700'}">${msg.type}</span>
-            </div>
-            <p class="text-sm text-slate-800">"${msg.text}"</p>
-          </div>`;
-      }).join('');
-      document.getElementById('messageList').innerHTML = msgHtml;
-      document.getElementById('kpiUrgentComplaints').innerText = complaintCount;
-    }
-
-    renderAll();
-    calcPricing();
-    selectMessage(state.messages[0].id);
-  </script>
 </body>
 </html>
