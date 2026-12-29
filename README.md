@@ -1,7 +1,7 @@
 # BizPulse PRO — 5-in-1 Smart SME Operations Terminal
 
 **Event:** Presidency University Programming Club — Hackathon Week 1  
-**Live Demo:** `https://<your-github-username>.github.io/<your-repo-name>/` *(Update with your GitHub Pages link)*  
+**Live Demo:** https://github.io  
 **Tech Stack:** HTML5, Tailwind CSS, Vanilla JavaScript (ES6+), Chart.js, Browser `localStorage`
 
 ---
@@ -74,7 +74,7 @@ BizPulse PRO unifies all five solutions inside a single **Binance-inspired dark 
 ## 4. How Is the Website Run and Tested?
 
 ### How to Run
-1. **Option A (Live Link):** Open the deployed GitHub Pages URL in any modern web browser.
+1. **Option A (Live Link):** Open [https://github.io](https://github.io) in any modern web browser.
 2. **Option B (Local):** Download or clone this repository and double-click `index.html` to open it directly in Chrome, Edge, Firefox, or Safari—no server or `npm install` required.
 
 ### End-to-End Test Examples (One Per Problem)
